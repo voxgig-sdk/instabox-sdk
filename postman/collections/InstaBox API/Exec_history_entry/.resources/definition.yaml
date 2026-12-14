@@ -1,0 +1,29 @@
+$kind: collection
+id: "5e65ba6e-817c-5053-af96-18e54e2eb65a"
+description: |-
+  A command run in a sandbox through exec, with its exit code and stored output. The list is newest first.
+
+  The **exec_history_entry** entity, which belongs to a machine. Its requests address one record by `{{exec_history_entry_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `command` | string | yes |  |
+  | `cwd` | string |  |  |
+  | `durationMs` | integer | yes |  |
+  | `endedAt` | string | yes |  |
+  | `exitCode` | integer | yes |  |
+  | `id` | string | yes |  |
+  | `machineId` | string | yes |  |
+  | `outputTruncated` | boolean | yes |  |
+  | `signal` | string |  |  |
+  | `startedAt` | string | yes |  |
+  | `status` | string | yes |  |
+  | `stderr` | string |  |  |
+  | `stderrBytes` | integer | yes |  |
+  | `stdout` | string |  |  |
+  | `stdoutBytes` | integer | yes |  |
+  | `streamed` | boolean | yes |  |
+  | `timedOut` | boolean | yes |  |
+  | `truncated` | boolean | yes |  |
+  | `userId` | integer | yes |  |
+order: 8000

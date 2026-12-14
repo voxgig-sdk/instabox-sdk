@@ -1,0 +1,62 @@
+$kind: http-request
+id: "71af8520-08df-5c9f-900e-e0baa544cb46"
+description: |-
+  The `update` operation of **member**.
+
+  SDK: `client.Member().update({ id: 1, org_id: "example", role: "example" })`
+url: "{{base}}/v1/orgs/:id/members/:userId"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this member belongs to.
+  - key: userId
+    value: "{{member_ref01}}"
+    description: The member this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "role": "admin",
+      "createdAt": "Mark01-member_ref01"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      const given = (name) => { const v = pm.variables.get(name); return null != v && "" !== v }
+      const flag = (name, dflt) => given(name) ? "true" === String(pm.variables.get(name)).toLowerCase() : dflt
+      const getonly = flag("getonly", false)
+      const missing = ["base","org_id","member_ref01"].filter((name) => !given(name))
+      if (!given("access_token") && (getonly || !given("apikey"))) missing.unshift("apikey or access_token")
+      const empty = 0 < missing.length && missing.every((name) => given(name + "__empty"))
+      if (getonly && "GET" !== pm.request.method) {
+        console.log("excluded (getonly): " + pm.info.requestName)
+        pm.execution.skipRequest()
+      }
+      else if (empty) {
+        console.log("skipped: " + pm.info.requestName + " has no record to read: the list was empty")
+        pm.execution.skipRequest()
+      }
+      else if (0 < missing.length) {
+        const why = pm.info.requestName + " needs " + missing.join(", ") + ", which no earlier step or variable gave"
+        if (getonly || !flag("strict", true)) console.log((getonly ? "excluded (getonly): " : "blocked: ") + why)
+        else pm.test("blocked: " + why, () => { throw new Error("blocked") })
+        pm.execution.skipRequest()
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("2. Update member: succeeds", () => {
+        pm.expect(pm.response.code, "status").to.be.within(200, 299)
+      })
+      const body = (() => { try { return pm.response.json() } catch (e) { return null } })()
+      const at = (rec, path) => path.split(".").reduce((n, k) => null == n ? n : n[k], rec)
+      pm.test("2. Update member: the record is the one asked for", () => {
+        pm.expect(String(at(body, "id"))).to.eql(String(pm.variables.get("member_ref01")))
+      })
+      if (pm.response.code < 300) pm.variables.set("member_ref01_marked", "Mark01-member_ref01")
+    language: text/javascript
+order: 2000

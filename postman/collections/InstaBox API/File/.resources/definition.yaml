@@ -1,0 +1,23 @@
+$kind: collection
+id: "0b9ca909-eefd-5e03-9781-2a48f6f90fde"
+description: |-
+  A file or directory in a running sandbox, or in a snapshot. list reads a directory's entries, load reads a path whole (a file's text, up to 256 KiB), and update writes a file's bytes.
+
+  The **file** entity, which belongs to a machine and a snapshot. Its requests address one record by `{{file_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `binary` | boolean |  |  |
+  | `content` | string |  |  |
+  | `created` | boolean |  |  |
+  | `entries` | array |  |  |
+  | `modTime` | string |  |  |
+  | `mode` | string | yes |  |
+  | `name` | string |  |  |
+  | `path` | string |  |  |
+  | `sha256` | string |  |  |
+  | `size` | integer | yes |  |
+  | `target` | string |  |  |
+  | `truncated` | boolean |  |  |
+  | `type` | string |  |  |
+order: 13000

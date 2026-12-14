@@ -1,0 +1,20 @@
+$kind: collection
+id: "1f625842-d873-5665-9008-d9bffb1f7f7b"
+description: |-
+  A workspace's machine identity, which its sandboxes can be given. update creates or replaces one by name.
+
+  The **identity** entity, which belongs to a org. Its requests address one record by `{{identity_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `audience` | string | yes |  |
+  | `claimMetadata` | array | yes |  |
+  | `createdAt` | string | yes |  |
+  | `header` | string | yes |  |
+  | `hosts` | array | yes |  |
+  | `id` | string | yes |  |
+  | `name` | string | yes |  |
+  | `orgId` | string | yes |  |
+  | `updatedAt` | string | yes |  |
+  | `version` | integer | yes |  |
+order: 17000

@@ -1,0 +1,18 @@
+$kind: http-request
+id: a4ea66b2-3ae2-56d0-ac85-f91dfdadfa57
+description: |-
+  The `test` action of **webhook**, a route of its `create` operation.
+
+  SDK: `client.Webhook().create({ "org_id": "org_id", "id": "ID", $action: "test" })`
+url: "{{base}}/v1/orgs/:id/webhooks/:webhookId/test"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this webhook belongs to.
+  - key: webhookId
+    value: "{{webhook_id}}"
+    description: The webhook this request addresses.
+order: 6000

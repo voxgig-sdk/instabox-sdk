@@ -1,0 +1,43 @@
+# FileExportFlow
+
+main: kit: flow: FileExportFlow:
+{
+  entity: "export",
+  kind: "file",
+  name: "FileExportFlow",
+  step: [
+    {
+      i: {
+        ref: "export_ref01"
+      }
+
+      m: {
+        org_id: "org01"
+      }
+
+      o: "create"
+    }
+
+    {
+      f: [
+        {
+          action: "download",
+          content: "bytes",
+          dir: "get",
+          via: "slot"
+        }
+      ],
+      i: {
+        ref: "export_ref01",
+        suffix: "_tf0"
+      }
+
+      m: {
+        id: "export01"
+      }
+
+      o: "load"
+    }
+  ],
+  "key$": "FileExportFlow"
+}

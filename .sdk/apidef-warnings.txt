@@ -1,0 +1,4 @@
+{
+  point: "warning"
+  note: "list GET /v1/oauth/authorize reads `body.workspaces`, beside data of the object it is in: declare what it lists in guide.aontu"
+}

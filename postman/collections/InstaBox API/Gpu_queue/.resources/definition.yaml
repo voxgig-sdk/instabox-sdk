@@ -1,0 +1,24 @@
+$kind: collection
+id: a0363e44-ef0b-523b-ab52-3fc4cd68c235
+description: |-
+  A request waiting in the queue for a GPU sandbox; remove cancels it.
+
+  The **gpu_queue** entity. Its requests address one record by `{{gpu_queue_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `cancelling` | boolean |  |  |
+  | `enqueuedAt` | string | yes |  |
+  | `expiresAt` | string | yes |  |
+  | `gpuType` | string | yes |  |
+  | `gpus` | integer | yes |  |
+  | `id` | string | yes |  |
+  | `kind` | string | yes |  |
+  | `machineId` | string | yes |  |
+  | `machineName` | string |  |  |
+  | `orgId` | string | yes |  |
+  | `position` | integer |  |  |
+  | `reason` | string |  |  |
+  | `resolvedAt` | string |  |  |
+  | `state` | string | yes |  |
+order: 16000

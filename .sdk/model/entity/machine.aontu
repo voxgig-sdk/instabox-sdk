@@ -1,0 +1,2302 @@
+# Entity: machine
+
+main: kit: entity: machine: {
+
+  alias: field: {}
+
+  fields: {
+    abuseLock: {
+      h: "Abuse Lock"
+      n: "abuseLock"
+      r: false
+      sh: "With cooldownReason: what the owner is told about the pause behind the lock."
+      t: "`$OBJECT`"
+    }
+    acceptMinimumLease: {
+      h: "Accept Minimum Lease"
+      n: "acceptMinimumLease"
+      r: false
+      sh: "Accepts the Mac lease of a macOS sandbox (the template's `minimumLease`, `GET /v1/templates`): a whole Mac for the org for at least 24 hours, billed whatever the sandbox does."
+      t: "`$BOOLEAN`"
+    }
+    appServices: {
+      h: "App Services"
+      n: "appServices"
+      r: false
+      sh: "Optional services to start for the selected app template."
+      t: "`$ARRAY`"
+    }
+    appTemplateId: {
+      h: "App Template Id"
+      n: "appTemplateId"
+      r: false
+      sh: "A released app template from the Dashboard catalog."
+      t: "`$STRING`"
+    }
+    apply: {
+      h: "Apply"
+      n: "apply"
+      r: false
+      sh: "`restart`: a running or paused sandbox whose change needs a stop is stopped, resized and started again by one `resize` operation (`202`); see the operation."
+      t: "`$STRING`"
+    }
+    archiveAt: {
+      fo: "date-time"
+      h: "Archive At"
+      n: "archiveAt"
+      r: false
+      sh: "When the sandbox is stopped if it is running (set at creation with `archiveSeconds`): its files are kept and a start brings it back."
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    archiveSeconds: {
+      h: "Archive Seconds"
+      n: "archiveSeconds"
+      r: false
+      sh: "Sets `archiveAt` to now plus this many seconds: the sandbox is stopped then if it is running."
+      t: "`$INTEGER`"
+    }
+    autoSuspendAfterSeconds: {
+      h: "Auto Suspend After Seconds"
+      n: "autoSuspendAfterSeconds"
+      op: {
+        create: {
+          req: false
+          type: "`$INTEGER`"
+        }
+        update: {
+          req: false
+          type: "`$INTEGER`"
+        }
+      }
+      r: true
+      sh: "The running sandbox is paused once it has been idle this many seconds (no agent working, no terminal input or output, little CPU); null: off."
+      t: [
+        "`$ONE`"
+        [
+          "`$INTEGER`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    autoSuspendedAt: {
+      fo: "date-time"
+      h: "Auto Suspended At"
+      n: "autoSuspendedAt"
+      r: false
+      sh: "When the sandbox was queued to pause automatically; a successful automatic resume or its next explicit operation clears it."
+      t: "`$STRING`"
+    }
+    cancelScheduled: {
+      h: "Cancel Scheduled"
+      n: "cancelScheduled"
+      r: false
+      sh: "`true` clears a stop or delete scheduled for the end of a macOS sandbox's Mac lease minimum (`archiveAt` and `deleteAt`)."
+      t: "`$BOOLEAN`"
+    }
+    ciJob: {
+      h: "Ci Job"
+      n: "ciJob"
+      r: false
+      sh: "Set on a sandbox instabox made for a GitHub Actions job (`runs-on: instabox-medium` and the other sizes): it is deleted when the job ends, and nobody can open it."
+      t: "`$OBJECT`"
+    }
+    cooldownReason: {
+      h: "Cooldown Reason"
+      n: "cooldownReason"
+      r: false
+      sh: "`admin_hold` while an admin holds the sandbox to move it to another host (`admin machines suspend --hold`)."
+      t: "`$STRING`"
+    }
+    cooldownUntil: {
+      fo: "date-time"
+      h: "Cooldown Until"
+      n: "cooldownUntil"
+      r: true
+      sh: "All wake paths are refused until this deadline, including admin actions: after a max-run suspension, or the 24-hour lock of an automatic abuse check's pause (cooldownReason)."
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    createdAt: {
+      fo: "date-time"
+      h: "Created At"
+      n: "createdAt"
+      r: true
+      t: "`$STRING`"
+    }
+    createdByApp: {
+      h: "Created By App"
+      n: "createdByApp"
+      r: false
+      sh: "The OAuth app that created the sandbox, with a token of a person's grant (docs/oauth-apps.md)."
+      t: "`$OBJECT`"
+    }
+    deleteAfterSeconds: {
+      h: "Delete After Seconds"
+      n: "deleteAfterSeconds"
+      r: false
+      sh: "Sets `deleteAt` to now plus this many seconds (60-86400, else 400): the sandbox is then deleted, whatever its state, so it cannot outlive a client that died (`instabox run` sets it)."
+      t: "`$INTEGER`"
+    }
+    deleteAt: {
+      fo: "date-time"
+      h: "Delete At"
+      n: "deleteAt"
+      r: false
+      sh: "When the sandbox is deleted, whatever its state (set at creation with `deleteAfterSeconds`)."
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    desiredState: {
+      h: "Desired State"
+      n: "desiredState"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "Default: running."
+      t: "`$STRING`"
+    }
+    directSecrets: {
+      h: "Direct Secrets"
+      n: "directSecrets"
+      r: false
+      sh: "Direct (delivery env) Secrets from this org, each as a variable and/or a home file."
+      t: "`$ARRAY`"
+    }
+    earlyAllowanceEnded: {
+      h: "Early Allowance Ended"
+      n: "earlyAllowanceEnded"
+      r: false
+      ro: true
+      sh: "Set on a stopped or paused free sandbox that cannot be started because its org's early free-sandbox allowance ended and as many free sandboxes as the standard limit allows are running: a start is refused (`402 early_allowance_ended`)…"
+      t: "`$BOOLEAN`"
+    }
+    env: {
+      h: "Env"
+      n: "env"
+      r: false
+      sh: "Environment variables for the whole sandbox: every login shell exports them (exec, SSH, the terminal and what they start), from the first command on and again after each start and resume."
+      t: "`$OBJECT`"
+    }
+    envNames: {
+      h: "Env Names"
+      n: "envNames"
+      r: false
+      sh: "The names of the sandbox's create-time `env`, sorted."
+      t: "`$ARRAY`"
+    }
+    envSecrets: {
+      h: "Env Secrets"
+      n: "envSecrets"
+      r: false
+      sh: "Explicit env Secret names from this org; omitted or [] selects none."
+      t: "`$ARRAY`"
+    }
+    error: {
+      h: "Error"
+      n: "error"
+      op: {
+        create: {
+          req: true
+          type: "`$ANY`"
+        }
+      }
+      r: false
+      t: "`$ANY`"
+    }
+    failFast: {
+      h: "Fail Fast"
+      n: "failFast"
+      r: false
+      sh: "When no host has room for the sandbox right now, refuse the create at once with `503 no_capacity` (`retryable`; nothing is created, there is no operation and the `Idempotency-Key` is not kept) instead of answering 202 with an operation…"
+      t: "`$BOOLEAN`"
+    }
+    forkInherited: {
+      h: "Fork Inherited"
+      n: "forkInherited"
+      r: false
+      sh: "On the answer to `POST /v1/machines/{id}/fork`: the control host that took it keeps the source's delete deadline, idle auto-suspend, max run and metadata, and takes `autoSuspendAfterSeconds` and `maxRunMinutes`."
+      t: "`$BOOLEAN`"
+    }
+    forkMade: {
+      h: "Fork Made"
+      n: "forkMade"
+      r: false
+      sh: "On the create of a fork that asked for `elsewhere`, once it succeeded: how it was made."
+      t: "`$STRING`"
+    }
+    free: {
+      h: "Free"
+      n: "free"
+      r: false
+      ro: true
+      sh: "A free-tier org's sandbox (docs/pricing.md): never billed, pauses after 30 idle minutes (another `autoSuspendAfterSeconds` is refused with 403)."
+      t: "`$BOOLEAN`"
+    }
+    gpu: {
+      h: "Gpu"
+      n: "gpu"
+      r: false
+      sh: "GPUs for the sandbox: `TYPE` (one GPU) or `TYPE:COUNT`, such as `l4` or `l4:2`, a type of the GPU template's `gpuTypes` (`GET /v1/templates`)."
+      t: "`$STRING`"
+    }
+    gpuRuntimeExpiredMinutes: {
+      h: "Gpu Runtime Expired Minutes"
+      n: "gpuRuntimeExpiredMinutes"
+      r: false
+      ro: true
+      sh: "The runtime limit that ended the GPU sandbox's run."
+      t: "`$INTEGER`"
+    }
+    guestUser: {
+      h: "Guest User"
+      n: "guestUser"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      ro: true
+      sh: "The Linux user in the sandbox that SSH sessions, exec and the terminal log in as, fixed at create: the `guestUser` the create named, else `user` (a create from a snapshot: the snapshot's user)."
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    identities: {
+      h: "Identities"
+      n: "identities"
+      r: false
+      sh: "Machine identities of this org the sandbox selects (instabox create --identity)."
+      t: "`$ARRAY`"
+    }
+    image: {
+      de: true
+      h: "Image"
+      n: "image"
+      r: false
+      sh: "Deprecated: `snapshot`, under its old name (same value)."
+      t: "`$ANY`"
+    }
+    imageId: {
+      de: true
+      h: "Image Id"
+      n: "imageId"
+      r: false
+      sh: "Deprecated: `snapshotId` under its old name (both: they must be equal)."
+      t: "`$STRING`"
+    }
+    lastError: {
+      h: "Last Error"
+      n: "lastError"
+      r: false
+      t: "`$OBJECT`"
+    }
+    lastOom: {
+      h: "Last Oom"
+      n: "lastOom"
+      r: false
+      sh: "The newest OOM kill (absent until one is seen, or when the kernel log no longer held it)."
+      t: "`$OBJECT`"
+    }
+    lease: {
+      h: "Lease"
+      n: "lease"
+      r: false
+      sh: "The Mac lease a macOS sandbox runs under."
+      t: "`$ANY`"
+    }
+    machine: {
+      h: "Machine"
+      n: "machine"
+      r: false
+      sh: "The sandbox as it is when `GET /v1/operations/{id}` is read."
+      t: "`$ANY`"
+    }
+    machineId: {
+      h: "Machine Id"
+      n: "machineId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    maxRunMinutes: {
+      h: "Max Run Minutes"
+      n: "maxRunMinutes"
+      op: {
+        create: {
+          req: false
+          type: "`$INTEGER`"
+        }
+        update: {
+          req: false
+          type: "`$INTEGER`"
+        }
+      }
+      r: true
+      sh: "Maximum continuous runtime in minutes."
+      t: "`$INTEGER`"
+    }
+    memMiB: {
+      h: "Mem Mi B"
+      n: "memMiB"
+      r: false
+      sh: "Like vcpus: the memory (MiB) of one of your sizes, such as 8192 with vcpus 4; 0 or a negative is `400 bad_request`."
+      t: "`$INTEGER`"
+    }
+    metadata: {
+      h: "Metadata"
+      n: "metadata"
+      op: {
+        create: {
+          req: false
+          type: "`$OBJECT`"
+        }
+        update: {
+          req: false
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: true
+      sh: "String labels."
+      t: "`$OBJECT`"
+    }
+    model: {
+      de: true
+      h: "Model"
+      n: "model"
+      r: false
+      sh: "Ignored: every Mac is the same."
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "1-63 lowercase letters, digits or `-`, starting with a letter or digit; unique among the org's sandboxes."
+      t: "`$STRING`"
+    }
+    networkPolicy: {
+      h: "Network Policy"
+      n: "networkPolicy"
+      r: false
+      sh: "The sandbox's outbound network policy."
+      t: "`$OBJECT`"
+    }
+    oomKills: {
+      fo: "int64"
+      h: "Oom Kills"
+      n: "oomKills"
+      r: false
+      ro: true
+      sh: "Processes the sandbox's kernel OOM killer killed since the sandbox was created (out of memory, or a memory cgroup's limit)."
+      t: "`$INTEGER`"
+    }
+    operationId: {
+      h: "Operation Id"
+      n: "operationId"
+      r: true
+      sh: "The active operation, if any."
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    orgId: {
+      h: "Org Id"
+      n: "orgId"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      ro: true
+      sh: "The org the sandbox counts against (docs/orgs.md)."
+      t: "`$STRING`"
+    }
+    persistentDiskGiB: {
+      h: "Persistent Disk Gi B"
+      n: "persistentDiskGiB"
+      r: false
+      sh: "Storage (`/data`) size in GiB."
+      t: "`$INTEGER`"
+    }
+    phase: {
+      h: "Phase"
+      n: "phase"
+      r: false
+      sh: "Free text progress, e.g."
+      t: "`$STRING`"
+    }
+    pool: {
+      h: "Pool"
+      n: "pool"
+      r: false
+      sh: "Admins only: the host pool to place the sandbox in and no other (docs/hybrid-pools.md), \"default\" included."
+      t: "`$STRING`"
+    }
+    queue: {
+      h: "Queue"
+      n: "queue"
+      r: false
+      sh: "The sandbox's live GPU queue entry: a create or start with `queue` found no GPU of its type free, so the sandbox waits, `stopped` and holding no GPU, for one."
+      t: "`$OBJECT`"
+    }
+    readyAt: {
+      fo: "date-time"
+      h: "Ready At"
+      n: "readyAt"
+      r: false
+      ro: true
+      sh: "When the running sandbox last became ready (`runtime.ready` turned true: SSH, exec and files work)."
+      t: "`$STRING`"
+    }
+    revision: {
+      fo: "int64"
+      h: "Revision"
+      n: "revision"
+      r: true
+      sh: "Increases with each accepted change."
+      t: "`$INTEGER`"
+    }
+    rootDiskGiB: {
+      h: "Root Disk Gi B"
+      n: "rootDiskGiB"
+      r: false
+      sh: "System files size in GiB."
+      t: "`$INTEGER`"
+    }
+    runStartedAt: {
+      fo: "date-time"
+      h: "Run Started At"
+      n: "runStartedAt"
+      r: true
+      sh: "Start of the current continuous run, conservatively initialized on a first error observation too; resets only after confirmed sleep."
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    runtime: {
+      h: "Runtime"
+      n: "runtime"
+      r: true
+      t: "`$OBJECT`"
+    }
+    scheduledAt: {
+      fo: "date-time"
+      h: "Scheduled At"
+      n: "scheduledAt"
+      r: false
+      sh: "The stop or delete of a macOS sandbox inside its Mac lease's minimum is not done now but at this time (the sandbox's `archiveAt` or `deleteAt`); the operation is `succeeded`."
+      t: "`$STRING`"
+    }
+    secrets: {
+      h: "Secrets"
+      n: "secrets"
+      r: false
+      sh: "Proxy Secrets from this org."
+      t: "`$ANY`"
+      union: {
+        branches: 2
+        count: 1
+        depth: 0
+      }
+    }
+    snapshot: {
+      h: "Snapshot"
+      n: "snapshot"
+      r: false
+      t: "`$OBJECT`"
+    }
+    snapshotId: {
+      h: "Snapshot Id"
+      n: "snapshotId"
+      r: false
+      sh: "Create from this snapshot of yours: its system files and storage (empty storage for a system-files-only snapshot)."
+      t: "`$STRING`"
+    }
+    spec: {
+      h: "Spec"
+      n: "spec"
+      r: true
+      sh: "A sandbox's size."
+      t: "`$OBJECT`"
+    }
+    state: {
+      h: "State"
+      n: "state"
+      r: true
+      sh: "`succeeded` and `failed` are terminal."
+      t: "`$STRING`"
+    }
+    storage: {
+      h: "Storage"
+      n: "storage"
+      r: true
+      sh: "The sandbox's storage (`/data`, where HOME lives; `/` on macOS, whose disk is the root volume)."
+      t: "`$OBJECT`"
+    }
+    suspendable: {
+      h: "Suspendable"
+      n: "suspendable"
+      r: false
+      sh: "false: the sandbox cannot be paused, since its hosts keep no memory of a running sandbox (macOS)."
+      t: "`$BOOLEAN`"
+    }
+    template: {
+      h: "Template"
+      n: "template"
+      r: true
+      t: "`$OBJECT`"
+    }
+    templateId: {
+      h: "Template Id"
+      n: "templateId"
+      r: false
+      sh: "The template to create from (`GET /v1/templates`, one with `creatable` true), optionally with a version as `id@version` (e.g."
+      t: "`$STRING`"
+    }
+    templateVersion: {
+      h: "Template Version"
+      n: "templateVersion"
+      r: false
+      sh: "Default: the version `GET /v1/templates` marks `latest`."
+      t: "`$STRING`"
+    }
+    trigger: {
+      h: "Trigger"
+      n: "trigger"
+      r: false
+      sh: "Set when instabox started the operation itself: `idle` (paused when idle), `max_run` (maximum continuous runtime), `memory_pressure` (paused, its processes kept, because the host it ran on was running out of memory; the next use wakes it,…"
+      t: "`$STRING`"
+    }
+    twin: {
+      h: "Twin"
+      n: "twin"
+      r: false
+      sh: "On the answer to a half-size macOS create that opened a Mac: the second sandbox the create made on it (a Mac runs two sandboxes of half its size)."
+      t: "`$ANY`"
+    }
+    type: {
+      h: "Type"
+      n: "type"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    updatedAt: {
+      fo: "date-time"
+      h: "Updated At"
+      n: "updatedAt"
+      r: true
+      t: "`$STRING`"
+    }
+    vault: {
+      h: "Vault"
+      n: "vault"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
+      r: true
+      sh: "Whether legacy Vault delivery is enabled."
+      t: "`$BOOLEAN`"
+    }
+    vcpus: {
+      h: "Vcpus"
+      n: "vcpus"
+      r: false
+      sh: "Absent: the default size (4 vCPUs, 8 GiB memory; `limits.machineSpec`)."
+      t: "`$INTEGER`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "machine"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "publicKey"
+            "ttlSeconds"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/connections"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/connections"
+          q: {
+            "$action": "connections"
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "connections"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "acceptMinimumLease"
+            "autoSuspendAfterSeconds"
+            "deleteAfterSeconds"
+            "directSecrets"
+            "elsewhere"
+            "envSecrets"
+            "maxRunMinutes"
+            "memMiB"
+            "metadata"
+            "name"
+            "networkPolicy"
+            "secrets"
+            "vcpus"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/fork"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/fork"
+          q: {
+            "$action": "fork"
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "fork"
+            }
+          ]
+          t: {
+            req: {
+              acceptMinimumLease: "`reqdata.accept_minimum_lease`"
+              autoSuspendAfterSeconds: "`reqdata.auto_suspend_after_second`"
+              deleteAfterSeconds: "`reqdata.delete_after_second`"
+              directSecrets: "`reqdata.direct_secret`"
+              elsewhere: "`reqdata.elsewhere`"
+              envSecrets: "`reqdata.env_secret`"
+              maxRunMinutes: "`reqdata.max_run_minute`"
+              memMiB: "`reqdata.mem_mi_b`"
+              metadata: "`reqdata.metadata`"
+              name: "`reqdata.name`"
+              networkPolicy: "`reqdata.network_policy`"
+              secrets: "`reqdata.secret`"
+              vcpus: "`reqdata.vcpus`"
+            }
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "acceptMinimumLease"
+            "desiredState"
+            "snapshotId"
+            "timeoutSeconds"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/restore"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/restore"
+          q: {
+            "$action": "restore"
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "restore"
+            }
+          ]
+          t: {
+            req: {
+              acceptMinimumLease: "`reqdata.accept_minimum_lease`"
+              desiredState: "`reqdata.desired_state`"
+              snapshotId: "`reqdata.snapshot_id`"
+              timeoutSeconds: "`reqdata.timeout_second`"
+            }
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "vault"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/resume"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/resume"
+          q: {
+            "$action": "resume"
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "resume"
+            }
+          ]
+          t: {
+            req: {
+              vault: "`reqdata.vault`"
+            }
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "acceptMinimumLease"
+            "host"
+            "memMiB"
+            "queue"
+            "rescue"
+            "vault"
+            "vcpus"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/start"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/start"
+          q: {
+            "$action": "start"
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "start"
+            }
+          ]
+          t: {
+            req: {
+              acceptMinimumLease: "`reqdata.accept_minimum_lease`"
+              host: "`reqdata.host`"
+              memMiB: "`reqdata.mem_mi_b`"
+              queue: "`reqdata.queue`"
+              rescue: "`reqdata.rescue`"
+              vault: "`reqdata.vault`"
+              vcpus: "`reqdata.vcpus`"
+            }
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "discardMemory"
+            "now"
+            "timeoutSeconds"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/stop"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "now"
+                or: "now"
+                r: false
+                style: "form"
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/stop"
+          q: {
+            "$action": "stop"
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "stop"
+            }
+          ]
+          t: {
+            req: {
+              discardMemory: "`reqdata.discard_memory`"
+              now: "`reqdata.now`"
+              timeoutSeconds: "`reqdata.timeout_second`"
+            }
+            res: "`body`"
+          }
+        }
+        {
+          bf: false
+          co: {
+            id: "POST /v1/machines/{id}/suspend"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/suspend"
+          q: {
+            "$action": "suspend"
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "suspend"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "acceptMinimumLease"
+            "appServices"
+            "appTemplateId"
+            "archiveSeconds"
+            "autoSuspendAfterSeconds"
+            "deleteAfterSeconds"
+            "desiredState"
+            "directSecrets"
+            "env"
+            "envSecrets"
+            "failFast"
+            "gpu"
+            "guestUser"
+            "identities"
+            "imageId"
+            "maxRunMinutes"
+            "memMiB"
+            "metadata"
+            "model"
+            "name"
+            "networkPolicy"
+            "orgId"
+            "persistentDiskGiB"
+            "pool"
+            "queue"
+            "rootDiskGiB"
+            "secrets"
+            "snapshotId"
+            "templateId"
+            "templateVersion"
+            "vault"
+            "vcpus"
+          ]
+          co: {
+            id: "POST /v1/machines"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines"
+          q: {
+            exist: [
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+          ]
+          t: {
+            req: {
+              acceptMinimumLease: "`reqdata.accept_minimum_lease`"
+              appServices: "`reqdata.app_service`"
+              appTemplateId: "`reqdata.app_template_id`"
+              archiveSeconds: "`reqdata.archive_second`"
+              autoSuspendAfterSeconds: "`reqdata.auto_suspend_after_second`"
+              deleteAfterSeconds: "`reqdata.delete_after_second`"
+              desiredState: "`reqdata.desired_state`"
+              directSecrets: "`reqdata.direct_secret`"
+              env: "`reqdata.env`"
+              envSecrets: "`reqdata.env_secret`"
+              failFast: "`reqdata.fail_fast`"
+              gpu: "`reqdata.gpu`"
+              guestUser: "`reqdata.guest_user`"
+              identities: "`reqdata.identity`"
+              imageId: "`reqdata.image_id`"
+              maxRunMinutes: "`reqdata.max_run_minute`"
+              memMiB: "`reqdata.mem_mi_b`"
+              metadata: "`reqdata.metadata`"
+              model: "`reqdata.model`"
+              name: "`reqdata.name`"
+              networkPolicy: "`reqdata.network_policy`"
+              orgId: "`reqdata.org_id`"
+              persistentDiskGiB: "`reqdata.persistent_disk_gi_b`"
+              pool: "`reqdata.pool`"
+              queue: "`reqdata.queue`"
+              rootDiskGiB: "`reqdata.root_disk_gi_b`"
+              secrets: "`reqdata.secret`"
+              snapshotId: "`reqdata.snapshot_id`"
+              templateId: "`reqdata.template_id`"
+              templateVersion: "`reqdata.template_version`"
+              vault: "`reqdata.vault`"
+              vcpus: "`reqdata.vcpus`"
+            }
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "kind"
+            "requireTicket"
+            "webUrl"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/access"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/access"
+          q: {
+            "$action": "access"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "access"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "service"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/app/open"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/app/open"
+          q: {
+            "$action": "app_open"
+            exist: [
+              "id"
+            ]
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "app"
+            }
+            {
+              lit: "open"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /v1/machines/{id}/app/retry"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/app/retry"
+          q: {
+            "$action": "app_retry"
+            exist: [
+              "id"
+            ]
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "app"
+            }
+            {
+              lit: "retry"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "action"
+            "height"
+            "width"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/desktop"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/desktop"
+          q: {
+            "$action": "desktop"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "desktop"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "ttlSeconds"
+            "viewOnly"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/desktop/stream"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/desktop/stream"
+          q: {
+            "$action": "desktop_stream"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "desktop"
+            }
+            {
+              lit: "stream"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "argv"
+            "cmd"
+            "cwd"
+            "envs"
+            "historyCommand"
+            "noHistory"
+            "secretEnvs"
+            "stdin"
+            "timeoutSeconds"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/exec"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/exec"
+          q: {
+            "$action": "exec"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            alternatives: [
+              {
+                kind: "raw"
+                media: "text/event-stream"
+              }
+            ]
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "exec"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "POST /v1/machines/{id}/port-agent"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/port-agent"
+          q: {
+            "$action": "port_agent"
+            exist: [
+              "id"
+            ]
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "port-agent"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: false
+          co: {
+            id: "POST /v1/machines/{id}/wake"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/wake"
+          q: {
+            "$action": "wake"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "wake"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "cursor"
+                or: "cursor"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "metadata"
+                or: "metadata"
+                r: false
+                style: "form"
+                t: "`$ARRAY`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+          ]
+          t: {
+            page: {
+              cursor: "`body.nextCursor`"
+            }
+            req: "`reqdata`"
+            res: "`body.machines`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /v1/machines/{id}/connection-info"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/connection-info"
+          q: {
+            "$action": "connection_info"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "connection-info"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /v1/machines/{id}/disk"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/disk"
+          q: {
+            "$action": "disk"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "disk"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /v1/machines/{id}/usage"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "from"
+                or: "from"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "to"
+                or: "to"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/usage"
+          q: {
+            "$action": "usage"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "usage"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /v1/machines/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+              {
+                explode: false
+                k: "header"
+                n: "x_confirm_delete"
+                or: "X-Confirm-Delete"
+                r: false
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "now"
+                or: "now"
+                r: false
+                style: "form"
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/v1/machines/{id}"
+          q: {
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /v1/machines/{id}/desktop/stream"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/v1/machines/{id}/desktop/stream"
+          q: {
+            "$action": "desktop_stream"
+            exist: [
+              "id"
+            ]
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "desktop"
+            }
+            {
+              lit: "stream"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "DELETE /v1/machines/{id}/ssh-tokens"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/v1/machines/{id}/ssh-tokens"
+          q: {
+            "$action": "ssh_tokens"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "ssh-tokens"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          bf: [
+            "apply"
+            "autoSuspendAfterSeconds"
+            "cancelScheduled"
+            "maxRunMinutes"
+            "memMiB"
+            "metadata"
+            "name"
+            "networkPolicy"
+            "persistentDiskGiB"
+            "rootDiskGiB"
+            "vault"
+            "vcpus"
+          ]
+          co: {
+            id: "PATCH /v1/machines/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/v1/machines/{id}"
+          q: {
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: {
+              apply: "`reqdata.apply`"
+              autoSuspendAfterSeconds: "`reqdata.auto_suspend_after_second`"
+              cancelScheduled: "`reqdata.cancel_scheduled`"
+              maxRunMinutes: "`reqdata.max_run_minute`"
+              memMiB: "`reqdata.mem_mi_b`"
+              metadata: "`reqdata.metadata`"
+              name: "`reqdata.name`"
+              networkPolicy: "`reqdata.network_policy`"
+              persistentDiskGiB: "`reqdata.persistent_disk_gi_b`"
+              rootDiskGiB: "`reqdata.root_disk_gi_b`"
+              vault: "`reqdata.vault`"
+              vcpus: "`reqdata.vcpus`"
+            }
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "field", via: "appTemplateId", entity: path("$.main.kit.entity.app_template") }]
+      [{ kind: "field", via: "operationId", entity: path("$.main.kit.entity.operation") }]
+      [{ kind: "field", via: "orgId", entity: path("$.main.kit.entity.org") }]
+      [{ kind: "field", via: "templateId", entity: path("$.main.kit.entity.template") }]
+    ]
+  }
+
+}

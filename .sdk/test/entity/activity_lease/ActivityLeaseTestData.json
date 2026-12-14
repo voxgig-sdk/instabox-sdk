@@ -1,0 +1,48 @@
+{
+  "existing": {
+    "activity_lease": {
+      "ACTIVITY_LEASE00": {
+        "expiresAt": "s28",
+        "id": "ACTIVITY_LEASE00",
+        "machineId": "s2a",
+        "ttlSeconds": 43,
+        "machine_id": "MACHINE01"
+      },
+      "ACTIVITY_LEASE01": {
+        "expiresAt": "s50",
+        "id": "ACTIVITY_LEASE01",
+        "machineId": "s52",
+        "ttlSeconds": 83,
+        "machine_id": "MACHINE01"
+      },
+      "ACTIVITY_LEASE02": {
+        "expiresAt": "s78",
+        "id": "ACTIVITY_LEASE02",
+        "machineId": "s7a",
+        "ttlSeconds": 123,
+        "machine_id": "MACHINE01"
+      }
+    }
+  },
+  "new": {
+    "activity_lease": {
+      "activity_lease_ref01": {
+        "expiresAt": "sa0",
+        "machineId": "sa2",
+        "ttlSeconds": 163
+      }
+    }
+  },
+  "requests": {
+    "DELETE /v1/machines/{id}/activity-leases/{leaseID}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "PUT /v1/machines/{id}/activity-leases/{leaseID}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

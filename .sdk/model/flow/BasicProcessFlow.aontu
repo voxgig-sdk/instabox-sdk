@@ -1,0 +1,26 @@
+# BasicProcessFlow
+
+main: kit: flow: BasicProcessFlow:
+{
+  entity: "process",
+  kind: "basic",
+  name: "BasicProcessFlow",
+  step: [
+    {
+      m: {
+        machine_id: "machine01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "process_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicProcessFlow"
+}

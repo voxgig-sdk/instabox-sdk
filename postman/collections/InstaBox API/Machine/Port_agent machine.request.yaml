@@ -1,0 +1,15 @@
+$kind: http-request
+id: "08bf5b8b-3627-5546-8435-e9d401938130"
+description: |-
+  The `port_agent` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", $action: "port_agent" })`
+url: "{{base}}/v1/machines/:id/port-agent"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+order: 15000

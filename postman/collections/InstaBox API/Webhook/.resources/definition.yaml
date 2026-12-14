@@ -1,0 +1,21 @@
+$kind: collection
+id: "145fccfd-74ef-501d-96bd-b9060c9ad387"
+description: |-
+  A workspace's webhook endpoint. The rotate action gives it a new signing secret, and the test action queues a test event.
+
+  The **webhook** entity, which belongs to a org. Its requests address one record by `{{webhook_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `createdAt` | string | yes |  |
+  | `description` | string | yes |  |
+  | `disabledReason` | string |  |  |
+  | `enabled` | boolean | yes |  |
+  | `events` | array | yes |  |
+  | `failingSince` | string |  |  |
+  | `id` | string | yes |  |
+  | `orgId` | string | yes |  |
+  | `secret` | string |  |  |
+  | `updatedAt` | string | yes |  |
+  | `url` | string | yes |  |
+order: 6000

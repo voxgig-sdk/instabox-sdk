@@ -1,0 +1,35 @@
+$kind: http-request
+id: "87693fc3-5445-5a61-af57-5ae1651cfc65"
+description: |-
+  The `create` operation of **upload_url**.
+
+  SDK: `client.UploadUrl().create({ machine_id: "example", path: "example" })`
+url: "{{base}}/v1/machines/:id/files/upload-url"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this upload_url belongs to.
+body:
+  type: json
+  content: |-
+    {
+      "expiresInSeconds": 1,
+      "mode": "example",
+      "parents": true,
+      "path": "example"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const body = (() => { try { return pm.response.json() } catch (e) { return null } })()
+      const at = (rec, path) => path.split(".").reduce((n, k) => null == n ? n : n[k], rec)
+      const rec = body
+      if (pm.response.code < 300 && null != rec) {
+        if (null != at(rec, "id")) pm.collectionVariables.set("upload_url_id", String(at(rec, "id")))
+      }
+    language: text/javascript
+order: 1000

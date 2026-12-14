@@ -1,0 +1,30 @@
+$kind: http-request
+id: d94e8611-340d-5605-82ce-b420f9732aad
+description: |-
+  The `update` operation of **webhook**.
+
+  SDK: `client.Webhook().update({ id: "example", org_id: "example", description: "example" })`
+url: "{{base}}/v1/orgs/:id/webhooks/:webhookId"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this webhook belongs to.
+  - key: webhookId
+    value: "{{webhook_id}}"
+    description: The webhook this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "description": "example",
+      "enabled": true,
+      "events": [
+        "sandbox.created"
+      ],
+      "url": "https://example.com"
+    }
+order: 4000

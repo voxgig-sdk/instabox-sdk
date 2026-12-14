@@ -1,0 +1,11 @@
+$kind: http-request
+id: "064437ff-1378-5b5b-9458-52b4bc4833d0"
+description: |-
+  The `load` operation of **me**.
+
+  SDK: `client.Me().load()`
+url: "{{base}}/v1/me"
+method: GET
+headers:
+  Accept: application/json
+order: 1000

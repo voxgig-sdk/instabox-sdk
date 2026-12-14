@@ -1,0 +1,4 @@
+$kind: collection
+id: df76faae-9b77-553b-bcce-7c18f9ab0270
+description: "The `BasicExecHistoryEntryFlow` flow of **exec_history_entry**."
+order: 7000

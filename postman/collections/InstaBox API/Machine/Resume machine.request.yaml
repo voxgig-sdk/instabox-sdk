@@ -1,0 +1,23 @@
+$kind: http-request
+id: efa48dcb-aa67-5115-8f12-a49b7f721134
+description: |-
+  The `resume` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", "idempotency_key": "idempotency_key", $action: "resume" })`
+url: "{{base}}/v1/machines/:id/resume"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "vault": true
+    }
+order: 17000

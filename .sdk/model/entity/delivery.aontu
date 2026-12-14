@@ -1,0 +1,296 @@
+# Entity: delivery
+
+main: kit: entity: delivery: {
+
+  alias: field: {}
+
+  fields: {
+    attemptLog: {
+      h: "Attempt Log"
+      n: "attemptLog"
+      r: true
+      t: "`$ARRAY`"
+    }
+    attempts: {
+      h: "Attempts"
+      n: "attempts"
+      r: true
+      t: "`$INTEGER`"
+    }
+    createdAt: {
+      fo: "date-time"
+      h: "Created At"
+      n: "createdAt"
+      r: true
+      t: "`$STRING`"
+    }
+    eventId: {
+      h: "Event Id"
+      n: "eventId"
+      r: true
+      t: "`$STRING`"
+    }
+    eventType: {
+      h: "Event Type"
+      n: "eventType"
+      r: true
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    lastAttemptAt: {
+      fo: "date-time"
+      h: "Last Attempt At"
+      n: "lastAttemptAt"
+      r: false
+      t: "`$STRING`"
+    }
+    lastError: {
+      h: "Last Error"
+      n: "lastError"
+      r: false
+      t: "`$STRING`"
+    }
+    lastStatus: {
+      h: "Last Status"
+      n: "lastStatus"
+      r: false
+      t: "`$INTEGER`"
+    }
+    nextAttemptAt: {
+      fo: "date-time"
+      h: "Next Attempt At"
+      n: "nextAttemptAt"
+      r: false
+      sh: "Pending only."
+      t: "`$STRING`"
+    }
+    payload: {
+      h: "Payload"
+      n: "payload"
+      r: true
+      sh: "The body of every webhook request."
+      t: "`$OBJECT`"
+    }
+    retryable: {
+      h: "Retryable"
+      n: "retryable"
+      r: true
+      sh: "Whether POST .../retry would queue this delivery now: false while it is pending, and once its event is too old to retry (409 operation_conflict otherwise)."
+      t: "`$BOOLEAN`"
+    }
+    state: {
+      h: "State"
+      n: "state"
+      r: true
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "delivery"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/orgs/{id}/webhooks/{webhookId}/deliveries"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "org_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "webhook_id"
+                or: "webhookId"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "cursor"
+                or: "cursor"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                ex: 20
+                explode: true
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/orgs/{id}/webhooks/{webhookId}/deliveries"
+          q: {
+            exist: [
+              "org_id"
+              "webhook_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "org_id"
+              webhookId: "webhook_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "webhooks"
+            }
+            {
+              var: "webhook_id"
+            }
+            {
+              lit: "deliveries"
+            }
+          ]
+          t: {
+            page: {
+              cursor: "`body.nextCursor`"
+            }
+            req: "`reqdata`"
+            res: "`body.items`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "POST /v1/orgs/{id}/webhooks/{webhookId}/deliveries/{deliveryId}/retry"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "deliveryId"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "org_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "webhook_id"
+                or: "webhookId"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/orgs/{id}/webhooks/{webhookId}/deliveries/{deliveryId}/retry"
+          q: {
+            "$action": "retry"
+            exist: [
+              "id"
+              "org_id"
+              "webhook_id"
+            ]
+          }
+          r: {
+            param: {
+              deliveryId: "id"
+              id: "org_id"
+              webhookId: "webhook_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "webhooks"
+            }
+            {
+              var: "webhook_id"
+            }
+            {
+              lit: "deliveries"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "retry"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.org") } { kind: "param", entity: path("$.main.kit.entity.webhook") }]
+    ]
+  }
+
+}

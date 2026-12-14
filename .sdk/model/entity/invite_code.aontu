@@ -1,0 +1,183 @@
+# Entity: invite_code
+
+main: kit: entity: invite_code: {
+
+  alias: field: {}
+
+  fields: {
+    code: {
+      h: "Code"
+      n: "code"
+      r: true
+      sh: "The code to hand out."
+      t: "`$STRING`"
+    }
+    createdAt: {
+      fo: "date-time"
+      h: "Created At"
+      n: "createdAt"
+      r: true
+      t: "`$STRING`"
+    }
+    maxUses: {
+      h: "Max Uses"
+      n: "maxUses"
+      r: true
+      sh: "How many people the workspace's codes let in together."
+      t: "`$INTEGER`"
+    }
+    redeemers: {
+      h: "Redeemers"
+      n: "redeemers"
+      r: true
+      sh: "Who joined with any of the workspace's codes and when, oldest first."
+      t: "`$ARRAY`"
+    }
+    state: {
+      h: "State"
+      n: "state"
+      r: true
+      sh: "`used`: nobody else can join with it."
+      t: "`$STRING`"
+    }
+    useCount: {
+      h: "Use Count"
+      n: "useCount"
+      r: true
+      sh: "How many people joined with any of the workspace's codes."
+      t: "`$INTEGER`"
+    }
+  }
+
+  name: "invite_code"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/orgs/{id}/invite-code"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "org_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/orgs/{id}/invite-code"
+          q: {
+            exist: [
+              "org_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "org_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "invite-code"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "POST /v1/orgs/{id}/invite-code/regenerate"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "org_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/orgs/{id}/invite-code/regenerate"
+          q: {
+            "$action": "regenerate"
+            exist: [
+              "org_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "org_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "invite-code"
+            }
+            {
+              lit: "regenerate"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.org") }]
+    ]
+  }
+
+}

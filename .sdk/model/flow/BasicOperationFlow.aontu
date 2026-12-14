@@ -1,0 +1,32 @@
+# BasicOperationFlow
+
+main: kit: flow: BasicOperationFlow:
+{
+  entity: "operation",
+  kind: "basic",
+  name: "BasicOperationFlow",
+  step: [
+    {
+      i: {
+        ref: "operation_ref01",
+        srcdatavar: "operation_ref01_data",
+        suffix: "_dt0"
+      }
+
+      m: {
+        id: "operation01"
+      }
+
+      o: "load",
+      v: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-operation_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicOperationFlow"
+}

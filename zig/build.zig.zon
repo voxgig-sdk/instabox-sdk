@@ -1,0 +1,19 @@
+.{
+    .name = .instabox_sdk,
+    .version = "0.0.1",
+    .fingerprint = 0x52fdb56c26dce923,
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "root.zig",
+        "core",
+        "entity",
+        "feature",
+        "utility",
+        "test",
+        "LICENSE",
+        "README.md",
+        "REFERENCE.md",
+    },
+}

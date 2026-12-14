@@ -1,0 +1,25 @@
+$kind: http-request
+id: "22639c1a-8a89-51e5-80db-eb0da947cbc0"
+description: |-
+  The `update` operation of **activity_lease**.
+
+  SDK: `client.ActivityLease().update({ id: "example", machine_id: "example", ttlSeconds: 1 })`
+url: "{{base}}/v1/machines/:id/activity-leases/:leaseID"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this activity_lease belongs to.
+  - key: leaseID
+    value: "{{activity_lease_id}}"
+    description: The activity_lease this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "ttlSeconds": 300
+    }
+order: 1000

@@ -1,0 +1,22 @@
+# BasicGpuQueueFlow
+
+main: kit: flow: BasicGpuQueueFlow:
+{
+  entity: "gpu_queue",
+  kind: "basic",
+  name: "BasicGpuQueueFlow",
+  step: [
+    {
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "gpu_queue_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicGpuQueueFlow"
+}

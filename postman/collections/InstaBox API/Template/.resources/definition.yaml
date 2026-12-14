@@ -1,0 +1,35 @@
+$kind: collection
+id: "324e35d6-d0cf-5d2f-980d-cac904faec5e"
+description: |-
+  A template a sandbox can be created from.
+
+  The **template** entity. Its requests address one record by `{{template_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `arch` | string | yes |  |
+  | `capabilities` | array |  |  |
+  | `creatable` | boolean |  |  |
+  | `default` | boolean |  |  |
+  | `defaultSpec` | object | yes |  |
+  | `description` | string |  |  |
+  | `digest` | string | yes |  |
+  | `gpu` | boolean |  |  |
+  | `gpuMode` | string |  |  |
+  | `gpuTypes` | array |  |  |
+  | `hidden` | boolean |  |  |
+  | `id` | string | yes |  |
+  | `kernel` | string |  |  |
+  | `latest` | boolean |  |  |
+  | `minimumLease` | any |  |  |
+  | `os` | string |  |  |
+  | `ownSize` | boolean |  |  |
+  | `pool` | string |  |  |
+  | `preboot` | boolean |  |  |
+  | `prebootSpecs` | array |  |  |
+  | `restricted` | boolean |  |  |
+  | `runtime` | object |  |  |
+  | `sizes` | array |  |  |
+  | `staged` | boolean |  |  |
+  | `version` | string | yes |  |
+order: 35000

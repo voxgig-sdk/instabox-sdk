@@ -1,0 +1,27 @@
+$kind: http-request
+id: bc8f35f5-0469-5a2f-b4e4-997a460986ea
+description: |-
+  The `update` operation of **file**.
+
+  SDK: `client.File().update({ machine_id: "example", path: "example", binary: true })`
+url: "{{base}}/v1/machines/:id/files?path={{file_id}}"
+method: PUT
+headers:
+  Accept: application/json
+queryParams:
+  - key: mode
+    value: ""
+    disabled: true
+  - key: parents
+    value: "false"
+    disabled: true
+  - key: path
+    value: "{{file_id}}"
+  - key: token
+    value: ""
+    disabled: true
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this file belongs to.
+order: 4000

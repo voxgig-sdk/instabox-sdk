@@ -1,0 +1,16 @@
+$kind: collection
+id: "93df8103-ded8-5cdb-b1ca-8e87cd6c5eb6"
+description: |-
+  A sandbox or snapshot of a workspace that the caller can export, with its newest export.
+
+  The **export_source** entity, which belongs to a org. Its requests address one record by `{{export_source_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `dataSizeBytes` | integer | yes |  |
+  | `export` | object |  |  |
+  | `exportable` | boolean |  |  |
+  | `id` | string | yes |  |
+  | `kind` | string | yes |  |
+  | `name` | string | yes |  |
+order: 10000

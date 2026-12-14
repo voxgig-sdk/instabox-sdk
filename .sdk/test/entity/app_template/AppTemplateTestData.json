@@ -1,0 +1,68 @@
+{
+  "existing": {
+    "app_template": {
+      "APP_TEMPLATE00": {
+        "authorGithub": "s6e",
+        "authors": [],
+        "availableGpu": "s70",
+        "extras": [],
+        "gpus": [],
+        "id": "APP_TEMPLATE00",
+        "installCount": 116,
+        "installScope": "s75",
+        "kind": "s76",
+        "recipeUrl": "s77",
+        "title": "s78"
+      },
+      "APP_TEMPLATE01": {
+        "authorGithub": "sdc",
+        "authors": [],
+        "availableGpu": "sde",
+        "extras": [],
+        "gpus": [],
+        "id": "APP_TEMPLATE01",
+        "installCount": 226,
+        "installScope": "se3",
+        "kind": "se4",
+        "recipeUrl": "se5",
+        "title": "se6"
+      },
+      "APP_TEMPLATE02": {
+        "authorGithub": "s14a",
+        "authors": [],
+        "availableGpu": "s14c",
+        "extras": [],
+        "gpus": [],
+        "id": "APP_TEMPLATE02",
+        "installCount": 336,
+        "installScope": "s151",
+        "kind": "s152",
+        "recipeUrl": "s153",
+        "title": "s154"
+      }
+    }
+  },
+  "new": {
+    "app_template": {
+      "app_template_ref01": {
+        "authorGithub": "s1b8",
+        "authors": [],
+        "availableGpu": "s1ba",
+        "extras": [],
+        "gpus": [],
+        "installCount": 446,
+        "installScope": "s1bf",
+        "kind": "s1c0",
+        "recipeUrl": "s1c1",
+        "title": "s1c2"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/app-templates": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

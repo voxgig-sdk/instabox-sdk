@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Template | InstaBox API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="../index.html">InstaBox API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/instabox-sdk">voxgig-sdk/instabox-sdk</a></div></header>
+<div class="site-notice" role="note"></div>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">InstaBox API</a></details>
+<details open><summary>API</summary><a href="../api/index.html">API overview</a>
+<a href="../api/activity_lease.html">ActivityLease</a>
+<a href="../api/app.html">App</a>
+<a href="../api/app_template.html">AppTemplate</a>
+<a href="../api/delivery.html">Delivery</a>
+<a href="../api/exec_history_entry.html">ExecHistoryEntry</a>
+<a href="../api/export.html">Export</a>
+<a href="../api/export_source.html">ExportSource</a>
+<a href="../api/feedback_report.html">FeedbackReport</a>
+<a href="../api/file.html">File</a>
+<a href="../api/github_job.html">GithubJob</a>
+<a href="../api/github_job_stat.html">GithubJobStat</a>
+<a href="../api/gpu_queue.html">GpuQueue</a>
+<a href="../api/identity.html">Identity</a>
+<a href="../api/invite.html">Invite</a>
+<a href="../api/invite_code.html">InviteCode</a>
+<a href="../api/mac_queue.html">MacQueue</a>
+<a href="../api/machine.html">Machine</a>
+<a href="../api/machine_identity.html">MachineIdentity</a>
+<a href="../api/machine_log.html">MachineLog</a>
+<a href="../api/machine_metric.html">MachineMetric</a>
+<a href="../api/machine_secret.html">MachineSecret</a>
+<a href="../api/machine_vault.html">MachineVault</a>
+<a href="../api/me.html">Me</a>
+<a href="../api/member.html">Member</a>
+<a href="../api/oom_claim.html">OomClaim</a>
+<a href="../api/operation.html">Operation</a>
+<a href="../api/org.html">Org</a>
+<a href="../api/port.html">Port</a>
+<a href="../api/process.html">Process</a>
+<a href="../api/secret.html">Secret</a>
+<a href="../api/secret_import.html">SecretImport</a>
+<a href="../api/snapshot.html">Snapshot</a>
+<a href="../api/ssh_token.html">SshToken</a>
+<a aria-current="page" href="../api/template.html">Template</a><div class="nav-sections"><a class="nav-section" href="#get-v1templates">GET /v1/templates</a></div>
+<a href="../api/upload_url.html">UploadUrl</a>
+<a href="../api/usage.html">Usage</a>
+<a href="../api/usage_machine.html">UsageMachine</a>
+<a href="../api/webhook.html">Webhook</a></details>
+<details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
+<a href="../guides/first-call.html">Make your first API call</a>
+<a href="../guides/errors.html">Handle errors</a>
+<a href="../guides/concepts.html">Entities, SDKs, and tools</a></details>
+<details><summary>SDKs</summary><a href="../sdks/csharp.html">C#</a>
+<a href="../sdks/go.html">Go</a>
+<a href="../sdks/lua.html">Lua</a>
+<a href="../sdks/php.html">PHP</a>
+<a href="../sdks/postman.html">Postman collections</a>
+<a href="../sdks/py.html">Python</a>
+<a href="../sdks/rb.html">Ruby</a>
+<a href="../sdks/swift.html">Swift</a>
+<a href="../sdks/ts.html">TypeScript</a>
+<a href="../sdks/zig.html">Zig</a></details>
+<details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
+<a href="../tools/go-mcp.html">Go MCP server</a></details>
+<details><summary>Features</summary><a href="../features/debug.html">Debug capture</a>
+<a href="../features/idempotency.html">Idempotency</a>
+<a href="../features/metrics.html">Metrics</a>
+<a href="../features/paging.html">Paging</a>
+<a href="../features/ratelimit.html">Rate limiting</a>
+<a href="../features/retry.html">Retry</a>
+<a href="../features/secrets.html">Secrets</a>
+<a href="../features/test.html">Test transport</a>
+<a href="../features/timeout.html">Timeout</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="template">Template</h1>
+<p>A template a sandbox can be created from.</p>
+<h2 id="operations">Operations</h2>
+<p>Every route this entity exposes. Each route links to its own reference on this page.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Route</th>
+<th>SDK operation</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-v1templates"><code>/v1/templates</code></a></td>
+<td><code>list</code></td>
+<td>Templates</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<p>One example per SDK, generated from the API model. The argument names are the parameters and fields of this entity, and the values are placeholders. The examples are not compiled or executed.</p>
+<h3 id="go">Go</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/go.html#set-up-the-client">Go setup</a>, then call the operations:</p>
+<pre><code class="language-go">templates, err := client.Template(nil).List(nil, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(templates)
+</code></pre>
+<h3 id="lua">Lua</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/lua.html#set-up-the-client">Lua setup</a>, then call the operations:</p>
+<pre><code class="language-lua">local templates, err = client:Template():list()
+</code></pre>
+<h3 id="php">PHP</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/php.html#set-up-the-client">PHP setup</a>, then call the operations:</p>
+<pre><code class="language-php">$templates = $client-&gt;Template()-&gt;list();
+</code></pre>
+<h3 id="python">Python</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/py.html#set-up-the-client">Python setup</a>, then call the operations:</p>
+<pre><code class="language-py">templates = client.Template().list()
+</code></pre>
+<h3 id="ruby">Ruby</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/rb.html#set-up-the-client">Ruby setup</a>, then call the operations:</p>
+<pre><code class="language-rb">templates = client.Template.list()
+</code></pre>
+<h3 id="typescript">TypeScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/ts.html#set-up-the-client">TypeScript setup</a>, then call the operations:</p>
+<pre><code class="language-ts">const templates = await client.Template().list()
+</code></pre>
+<h2 id="fields">Fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>arch</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Arch</td>
+</tr>
+<tr>
+<td><code>capabilities</code></td>
+<td><code>array</code></td>
+<td>No</td>
+<td><code>identity-reset</code>: its sandboxes can be snapshotted.</td>
+</tr>
+<tr>
+<td><code>creatable</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether a create may name this template (<code>POST /v1/machines</code> <code>templateId</code>): false for a <code>hidden</code> one, which is refused with <code>400</code>.</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>This is the version a create naming neither <code>templateId</code> nor <code>snapshotId</code> gets (the <code>latest</code> agent-browser).</td>
+</tr>
+<tr>
+<td><code>defaultSpec</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>A sandbox's size.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Description</td>
+</tr>
+<tr>
+<td><code>digest</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>sha256:&lt;rootfs sha&gt;</td>
+</tr>
+<tr>
+<td><code>gpu</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>A GPU template: a create from it needs <code>gpu</code> (CreateMachineRequest), and a create with <code>gpu</code> takes only a GPU template.</td>
+</tr>
+<tr>
+<td><code>gpuMode</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>On a GPU template, how its sandboxes run: <code>vm</code> (gVisor on a cloud GPU VM) or <code>metal</code> (a VM with whole GPUs on bare metal).</td>
+</tr>
+<tr>
+<td><code>gpuTypes</code></td>
+<td><code>array</code></td>
+<td>No</td>
+<td>On a GPU template, the GPU types a create from it may ask for.</td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>This template is no longer offered for new sandboxes: a create naming it is refused.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Id</td>
+</tr>
+<tr>
+<td><code>kernel</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The guest kernel this version runs, <code>sha256:&amp;lt;hex&amp;gt;</code>: every sandbox created from it is pinned to that kernel for its whole life (cold boots, snapshots, restores and moves never use another) and is placed only on hosts that have it.</td>
+</tr>
+<tr>
+<td><code>latest</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>This is the version a create naming this <code>templateId</code> without a <code>templateVersion</code> gets: set on one creatable version per id.</td>
+</tr>
+<tr>
+<td><code>minimumLease</code></td>
+<td><code>any</code></td>
+<td>No</td>
+<td>On a macOS template: a sandbox from it leases a whole Mac to its org for at least <code>hours</code>, and a create needs <code>acceptMinimumLease</code> (CreateMachineRequest).</td>
+</tr>
+<tr>
+<td><code>os</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The template's guest OS.</td>
+</tr>
+<tr>
+<td><code>ownSize</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>This template has its own size: <code>defaultSpec</code> is the only size a sandbox created from it gets in the org listed for (<code>orgId</code>), whatever the plan's sizes.</td>
+</tr>
+<tr>
+<td><code>pool</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Where every sandbox of this version runs (<code>mac</code> for macOS); its <code>defaultSpec</code> and <code>sizes</code> are then the sizes such a sandbox gets, whatever the plan's sizes and vCPU limit.</td>
+</tr>
+<tr>
+<td><code>preboot</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>New sandboxes of this template version start faster: they come from an already booted copy, one per <code>prebootSpecs</code> entry (absent: its <code>defaultSpec</code>).</td>
+</tr>
+<tr>
+<td><code>prebootSpecs</code></td>
+<td><code>array</code></td>
+<td>No</td>
+<td>The sizes <code>preboot</code> applies to.</td>
+</tr>
+<tr>
+<td><code>restricted</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>An internal test: only the accounts the operator listed, and admins, see it in this list or can create from it (a create by anyone else answers as for an unknown template).</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>Software baked into the template, for example</td>
+</tr>
+<tr>
+<td><code>sizes</code></td>
+<td><code>array</code></td>
+<td>No</td>
+<td>A pool template's sizes besides <code>defaultSpec</code> (<code>vcpus</code> and <code>memMiB</code>; the disks are <code>defaultSpec</code>'s).</td>
+</tr>
+<tr>
+<td><code>staged</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>A new version on its way to the hosts: a create may name it with <code>templateVersion</code>.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Version</td>
+</tr>
+</tbody>
+</table>
+<h2 id="list">list</h2>
+<h3 id="get-v1templates" class="operation" data-method="get"><code>GET</code> /v1/templates</h3>
+<p>Operation ID: <code>listTemplates</code>.</p>
+<p>Authentication: bearer token (<code>bearerAuth</code>) or API key in the header (<code>apiKey</code>) or API key in the cookie (<code>sessionCookie</code>).</p>
+<h4 id="parameters">Parameters</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orgId</code></td>
+<td><code>query</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The org whose sizes the list shows (one of yours; <code>404</code> otherwise). Default: the API key's org, else your personal org. A template with its own size there (<code>ownSize</code>) lists that size as <code>defaultSpec</code>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses">Responses</h4>
+<h5 id="200-templates" class="status" data-status="2xx">200: Templates</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>templates</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>templates[].arch</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>templates[].capabilities</code></td>
+<td><code>array of enum: identity-reset, root-grow, orca, activity</code></td>
+<td>No</td>
+<td><code>identity-reset</code>: its sandboxes can be snapshotted. <code>root-grow</code>: an admin can grow its sandboxes' sizes. <code>orca</code>: its sandboxes run an Orca runtime (<code>POST /v1/machines/&amp;#123;id&amp;#125;/orca-connections</code>). <code>activity</code>: it ships activity probes for its agents, so pausing when idle (<code>autoSuspendAfterSeconds</code>) sees them working; without it, terminal and CPU activity alone count.</td>
+</tr>
+<tr>
+<td><code>templates[].creatable</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether a create may name this template (<code>POST /v1/machines</code> <code>templateId</code>): false for a <code>hidden</code> one, which is refused with <code>400</code>. The org's plan may still refuse a creatable one (<code>403 template_not_allowed</code>; the free plan creates from agent-browser, android, omarchy or ci only). Absent on servers older than this field: use <code>!hidden</code>.</td>
+</tr>
+<tr>
+<td><code>templates[].default</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>This is the version a create naming neither <code>templateId</code> nor <code>snapshotId</code> gets (the <code>latest</code> agent-browser). Absent on servers older than this field.</td>
+</tr>
+<tr>
+<td><code>templates[].defaultSpec</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>A sandbox's size.</td>
+</tr>
+<tr>
+<td><code>templates[].defaultSpec.gpuType</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GPU type of its GPUs (<code>GET /v1/templates</code> <code>gpuTypes</code>); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>templates[].defaultSpec.gpus</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>GPUs of <code>gpuType</code> the sandbox has (<code>gpu</code> on create); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>templates[].defaultSpec.memMiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Memory in MiB.</td>
+</tr>
+<tr>
+<td><code>templates[].defaultSpec.persistentDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Disk (<code>/data</code>) size in GiB.</td>
+</tr>
+<tr>
+<td><code>templates[].defaultSpec.rootDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>System disk size in GiB, set by the template (only admins change it); absent: the template's.</td>
+</tr>
+<tr>
+<td><code>templates[].defaultSpec.vcpus</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>templates[].description</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>templates[].digest</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>sha256:&lt;rootfs sha&gt;</td>
+</tr>
+<tr>
+<td><code>templates[].gpu</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>A GPU template: a create from it needs <code>gpu</code> (CreateMachineRequest), and a create with <code>gpu</code> takes only a GPU template. GPU sandboxes are for paid plans.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuMode</code></td>
+<td><code>enum: vm, metal</code></td>
+<td>No</td>
+<td>On a GPU template, how its sandboxes run: <code>vm</code> (gVisor on a cloud GPU VM) or <code>metal</code> (a VM with whole GPUs on bare metal). It decides which GPU types <code>gpuTypes</code> lists; absent means <code>vm</code>.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>On a GPU template, the GPU types a create from it may ask for. Absent on every other template.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].counts</code></td>
+<td><code>array of integer</code></td>
+<td>No</td>
+<td>The GPU counts a create may ask for, ascending: the powers of two up to <code>maxPerMachine</code> (1, 2 and 4 for a type whose hosts have 4 GPUs), so every host's GPUs split evenly. Any other count is <code>400 bad_request</code> naming these.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].default</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>This template is the one a create with this GPU type and no <code>templateId</code> gets. A type is listed on every GPU template of its mode, and is the default of one.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].maxPerMachine</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The largest GPU count a create may ask for.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].memGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>GPU memory per GPU in GiB.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].model</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].queued</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>How many GPUs of this type wait in the GPU queue now (queued requests, not yet starting): the line a create or start with <code>queue</code> joins. Absent while the server has no GPU queue.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].sizes</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The sizes a create may pick, per GPU: a sandbox with N GPUs gets N times the vCPUs and memory and the disk once. A create that names no size gets the first.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].sizes[].gpuType</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GPU type of its GPUs (<code>GET /v1/templates</code> <code>gpuTypes</code>); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].sizes[].gpus</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>GPUs of <code>gpuType</code> the sandbox has (<code>gpu</code> on create); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].sizes[].memMiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Memory in MiB.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].sizes[].persistentDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Disk (<code>/data</code>) size in GiB.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].sizes[].rootDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>System disk size in GiB, set by the template (only admins change it); absent: the template's.</td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].sizes[].vcpus</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>templates[].gpuTypes[].type</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>What <code>gpu</code> names on create.</td>
+</tr>
+<tr>
+<td><code>templates[].hidden</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>This template is no longer offered for new sandboxes: a create naming it is refused. It is still listed so that sandboxes and snapshots built on it keep showing its size and capabilities.</td>
+</tr>
+<tr>
+<td><code>templates[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>templates[].kernel</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The guest kernel this version runs, <code>sha256:&amp;lt;hex&amp;gt;</code>: every sandbox created from it is pinned to that kernel for its whole life (cold boots, snapshots, restores and moves never use another) and is placed only on hosts that have it. Absent: the host's default kernel (every template before this field).</td>
+</tr>
+<tr>
+<td><code>templates[].latest</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>This is the version a create naming this <code>templateId</code> without a <code>templateVersion</code> gets: set on one creatable version per id. Absent on servers older than this field: the last listed version of the id, when it is creatable (a hidden one: none).</td>
+</tr>
+<tr>
+<td><code>templates[].minimumLease</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>On a macOS template: a sandbox from it leases a whole Mac to its org for at least <code>hours</code>, and a create needs <code>acceptMinimumLease</code> (CreateMachineRequest). Absent on every other template.</td>
+</tr>
+<tr>
+<td><code>templates[].os</code></td>
+<td><code>enum: linux, macos, windows</code></td>
+<td>No</td>
+<td>The template's guest OS. Absent (an older server): linux.</td>
+</tr>
+<tr>
+<td><code>templates[].ownSize</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>This template has its own size: <code>defaultSpec</code> is the only size a sandbox created from it gets in the org listed for (<code>orgId</code>), whatever the plan's sizes. A create naming another size is <code>400 spec_not_allowed</code>. Absent: the plan's sizes apply.</td>
+</tr>
+<tr>
+<td><code>templates[].pool</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Where every sandbox of this version runs (<code>mac</code> for macOS); its <code>defaultSpec</code> and <code>sizes</code> are then the sizes such a sandbox gets, whatever the plan's sizes and vCPU limit. Absent: the default placement and the server's sandbox size.</td>
+</tr>
+<tr>
+<td><code>templates[].preboot</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>New sandboxes of this template version start faster: they come from an already booted copy, one per <code>prebootSpecs</code> entry (absent: its <code>defaultSpec</code>). Otherwise, or when no such copy is ready, the sandbox boots as usual.</td>
+</tr>
+<tr>
+<td><code>templates[].prebootSpecs</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The sizes <code>preboot</code> applies to. Absent: <code>defaultSpec</code> only.</td>
+</tr>
+<tr>
+<td><code>templates[].prebootSpecs[].gpuType</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GPU type of its GPUs (<code>GET /v1/templates</code> <code>gpuTypes</code>); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>templates[].prebootSpecs[].gpus</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>GPUs of <code>gpuType</code> the sandbox has (<code>gpu</code> on create); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>templates[].prebootSpecs[].memMiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Memory in MiB.</td>
+</tr>
+<tr>
+<td><code>templates[].prebootSpecs[].persistentDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Disk (<code>/data</code>) size in GiB.</td>
+</tr>
+<tr>
+<td><code>templates[].prebootSpecs[].rootDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>System disk size in GiB, set by the template (only admins change it); absent: the template's.</td>
+</tr>
+<tr>
+<td><code>templates[].prebootSpecs[].vcpus</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>templates[].restricted</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>An internal test: only the accounts the operator listed, and admins, see it in this list or can create from it (a create by anyone else answers as for an unknown template). Sandboxes that exist keep working for their owners.</td>
+</tr>
+<tr>
+<td><code>templates[].runtime</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>Software baked into the template, for example {&quot;herdr&quot;:&quot;0.9.3&quot;}.</td>
+</tr>
+<tr>
+<td><code>templates[].sizes</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>A pool template's sizes besides <code>defaultSpec</code> (<code>vcpus</code> and <code>memMiB</code>; the disks are <code>defaultSpec</code>'s). A create names one with <code>vcpus</code> and <code>memMiB</code>; leaving the size out gets <code>defaultSpec</code>.</td>
+</tr>
+<tr>
+<td><code>templates[].sizes[].gpuType</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GPU type of its GPUs (<code>GET /v1/templates</code> <code>gpuTypes</code>); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>templates[].sizes[].gpus</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>GPUs of <code>gpuType</code> the sandbox has (<code>gpu</code> on create); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>templates[].sizes[].memMiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Memory in MiB.</td>
+</tr>
+<tr>
+<td><code>templates[].sizes[].persistentDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Disk (<code>/data</code>) size in GiB.</td>
+</tr>
+<tr>
+<td><code>templates[].sizes[].rootDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>System disk size in GiB, set by the template (only admins change it); absent: the template's.</td>
+</tr>
+<tr>
+<td><code>templates[].sizes[].vcpus</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>templates[].staged</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>A new version on its way to the hosts: a create may name it with <code>templateVersion</code>. A create without one gets it only once no host holds the current latest version any more; the operator's promote makes it the latest.</td>
+</tr>
+<tr>
+<td><code>templates[].version</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-a-credential-401-has-its-own-code-missing_key-malformed_key-invalid_key-expired_key-revoked_key-or-session_expired-with-hint-and-docs-older-servers-sent-unauthenticated-api_key_expired-or-api_key_revoked-other-401s-refresh-tokens-tickets-are-unauthenticated-for-a-missing-or-bad-api-key-or-access-token-the-message-ends-with-how-to-get-a-key-session-and-refresh-token-401s-say-to-sign-in-again-instead-for-example-create-an-api-key-at-httpsdashboardinstaboxshapi-keys-and-send-it-as-quotauthorization-bearer-ltkeygtquot-or-quotx-api-key-ltkeygtquot" class="status" data-status="4xx">401: A credential 401 has its own code: <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code> or <code>session_expired</code>, with <code>hint</code> and <code>docs</code> (older servers sent <code>unauthenticated</code>, <code>api_key_expired</code> or <code>api_key_revoked</code>). Other 401s (refresh tokens, tickets) are <code>unauthenticated</code>. For a missing or bad API key or access token the message ends with how to get a key (session and refresh-token 401s say to sign in again instead), for example <code>create an API key at https://dashboard.instabox.sh/api-keys and send it as &amp;quot;Authorization: Bearer &amp;lt;key&amp;gt;&amp;quot; or &amp;quot;X-API-Key: &amp;lt;key&amp;gt;&amp;quot;</code></h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="403-permission_denied-the-user-is-not-allowed-not-on-the-allowlist-or-not-the-owner-or-an-api-key-was-used-where-only-a-sign-in-session-is-missing_scope-the-api-key-lacks-the-route39s-scope-requiredscopes-names-it-older-servers-sent-insufficient_scope" class="status" data-status="4xx">403: <code>permission_denied</code>: the user is not allowed (not on the allowlist, or not the owner), or an API key was used where only a sign-in session is; <code>missing_scope</code>: the API key lacks the route's scope (<code>requiredScopes</code> names it; older servers sent <code>insufficient_scope</code>)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+</main></div>
+<script src="../assets/search.js" defer></script></body></html>

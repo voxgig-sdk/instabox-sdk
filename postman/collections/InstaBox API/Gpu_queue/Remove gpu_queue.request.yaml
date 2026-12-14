@@ -1,0 +1,23 @@
+$kind: http-request
+id: b5925983-27ec-55ca-a702-3d806f4d5f90
+description: |-
+  The `remove` operation of **gpu_queue**.
+
+  SDK: `client.GpuQueue().remove({ id: "example_id" })`
+url: "{{base}}/v1/gpu-queue/:id"
+method: DELETE
+headers:
+  Accept: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+pathVariables:
+  - key: id
+    value: "{{gpu_queue_id}}"
+    description: The gpu_queue this request addresses.
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code < 300) {
+        pm.collectionVariables.unset("gpu_queue_id")
+      }
+    language: text/javascript
+order: 2000

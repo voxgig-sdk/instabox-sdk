@@ -1,0 +1,14 @@
+$kind: collection
+id: "2786f3ca-f2ab-5316-a863-70ddba18b8c8"
+description: |-
+  A lease that keeps a sandbox awake for a bounded time while a task runs in it: update sets or renews it, and remove releases it.
+
+  The **activity_lease** entity, which belongs to a machine. Its requests address one record by `{{activity_lease_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `expiresAt` | string | yes |  |
+  | `id` | string | yes |  |
+  | `machineId` | string | yes |  |
+  | `ttlSeconds` | integer |  |  |
+order: 2000

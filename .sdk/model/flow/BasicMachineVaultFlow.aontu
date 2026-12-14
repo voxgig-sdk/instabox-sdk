@@ -1,0 +1,51 @@
+# BasicMachineVaultFlow
+
+main: kit: flow: BasicMachineVaultFlow:
+{
+  entity: "machine_vault",
+  kind: "basic",
+  name: "BasicMachineVaultFlow",
+  step: [
+    {
+      i: {
+        ref: "machine_vault_ref01",
+        srcdatavar: "machine_vault_ref01_data",
+        suffix: "_up0",
+        textfield: "at"
+      }
+
+      o: "update",
+      s: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-machine_vault_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "machine_vault_ref01",
+        srcdatavar: "machine_vault_ref01_data",
+        suffix: "_dt0"
+      }
+
+      m: {
+        id: "machine_vault01"
+      }
+
+      o: "load",
+      v: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-machine_vault_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicMachineVaultFlow"
+}

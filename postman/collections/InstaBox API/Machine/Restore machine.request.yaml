@@ -1,0 +1,26 @@
+$kind: http-request
+id: ad24bec3-29d5-51aa-a83c-6c8a63f22e65
+description: |-
+  The `restore` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", "idempotency_key": "idempotency_key", $action: "restore" })`
+url: "{{base}}/v1/machines/:id/restore"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "acceptMinimumLease": true,
+      "desiredState": "running",
+      "snapshotId": "example",
+      "timeoutSeconds": 1
+    }
+order: 16000

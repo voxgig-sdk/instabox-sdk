@@ -1,0 +1,34 @@
+# FileFileFlow
+
+main: kit: flow: FileFileFlow:
+{
+  entity: "file",
+  kind: "file",
+  name: "FileFileFlow",
+  step: [
+    {
+      a: false,
+      f: [
+        {
+          action: "",
+          content: "bytes",
+          dir: "put",
+          seed: 1,
+          size: 512,
+          via: "body"
+        }
+      ],
+      i: {
+        ref: "file_ref01",
+        suffix: "_tf0"
+      }
+
+      m: {
+        id: "file01"
+      }
+
+      o: "update"
+    }
+  ],
+  "key$": "FileFileFlow"
+}

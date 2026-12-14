@@ -1,0 +1,4 @@
+$kind: collection
+id: "1e5c3e4b-00a2-58fd-a992-92a59b495a59"
+description: "The `BasicActivityLeaseFlow` flow of **activity_lease**."
+order: 2000

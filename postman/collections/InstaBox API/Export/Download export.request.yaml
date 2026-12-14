@@ -1,0 +1,15 @@
+$kind: http-request
+id: "52d5b0cb-a794-5c49-8f23-53a19076efd4"
+description: |-
+  The `download` action of **export**, a route of its `load` operation.
+
+  SDK: `client.Export().load({ "id": "ID", $action: "download" })`
+url: "{{base}}/v1/exports/:id/download"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{export_id}}"
+    description: The export this request addresses.
+order: 3000

@@ -1,0 +1,22 @@
+# BasicUploadUrlFlow
+
+main: kit: flow: BasicUploadUrlFlow:
+{
+  entity: "upload_url",
+  kind: "basic",
+  name: "BasicUploadUrlFlow",
+  step: [
+    {
+      i: {
+        ref: "upload_url_ref01"
+      }
+
+      m: {
+        machine_id: "machine01"
+      }
+
+      o: "create"
+    }
+  ],
+  "key$": "BasicUploadUrlFlow"
+}

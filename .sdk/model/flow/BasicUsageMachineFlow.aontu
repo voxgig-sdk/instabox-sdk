@@ -1,0 +1,22 @@
+# BasicUsageMachineFlow
+
+main: kit: flow: BasicUsageMachineFlow:
+{
+  entity: "usage_machine",
+  kind: "basic",
+  name: "BasicUsageMachineFlow",
+  step: [
+    {
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "usage_machine_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicUsageMachineFlow"
+}

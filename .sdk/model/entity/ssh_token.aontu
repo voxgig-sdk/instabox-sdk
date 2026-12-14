@@ -1,0 +1,373 @@
+# Entity: ssh_token
+
+main: kit: entity: ssh_token: {
+
+  alias: field: {}
+
+  fields: {
+    background: {
+      h: "Background"
+      n: "background"
+      r: false
+      sh: "True for a background token."
+      t: "`$BOOLEAN`"
+    }
+    backgroundActive: {
+      h: "Background Active"
+      n: "backgroundActive"
+      r: false
+      sh: "True when instabox applies background tokens to this sandbox now, so this token's connections do not wake it or keep it awake."
+      t: "`$BOOLEAN`"
+    }
+    command: {
+      h: "Command"
+      n: "command"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "`ssh -p <port> <token>@<host>` (without `-p` on port 22)."
+      t: "`$STRING`"
+    }
+    createdAt: {
+      fo: "date-time"
+      h: "Created At"
+      n: "createdAt"
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    expiresAt: {
+      fo: "date-time"
+      h: "Expires At"
+      n: "expiresAt"
+      r: false
+      sh: "Absent: the token does not expire (`noExpiry`)."
+      t: "`$STRING`"
+    }
+    host: {
+      h: "Host"
+      n: "host"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "With `port`, `token`, `command` and `moshCommand`: set only in a sign-in session, for a valid token the caller made, when the server kept it (a vault key is configured)."
+      t: "`$STRING`"
+    }
+    hostKeyFingerprint: {
+      h: "Host Key Fingerprint"
+      n: "hostKeyFingerprint"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "SHA256 fingerprint of the SSH server's host key, which ssh asks to confirm on the first connection."
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "Connection ID (`cn_…`) of the token's grant."
+      t: "`$STRING`"
+    }
+    machineId: {
+      h: "Machine Id"
+      n: "machineId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    moshCommand: {
+      h: "Mosh Command"
+      n: "moshCommand"
+      r: false
+      sh: "The same login with mosh: `mosh --ssh=\"ssh -p <port>\" <token>@<host>` (`mosh <token>@<host>` on port 22)."
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "Optional display name; whitespace is trimmed, at most 100 UTF-8 bytes."
+      t: "`$STRING`"
+    }
+    noExpiry: {
+      h: "No Expiry"
+      n: "noExpiry"
+      r: false
+      sh: "A token that works until it is revoked: the reply has no `expiresAt`."
+      t: "`$BOOLEAN`"
+    }
+    port: {
+      h: "Port"
+      n: "port"
+      op: {
+        create: {
+          req: true
+          type: "`$INTEGER`"
+        }
+      }
+      r: false
+      t: "`$INTEGER`"
+    }
+    revokedAt: {
+      fo: "date-time"
+      h: "Revoked At"
+      n: "revokedAt"
+      r: false
+      t: "`$STRING`"
+    }
+    token: {
+      h: "Token"
+      n: "token"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "`ibssh_` and 26 lowercase base32 characters (128 bits): the SSH user name."
+      t: "`$STRING`"
+    }
+    ttlSeconds: {
+      h: "Ttl Seconds"
+      n: "ttlSeconds"
+      r: false
+      sh: "Default 604800 (7 days), max 2592000 (30 days)."
+      t: "`$INTEGER`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "ssh_token"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "background"
+            "name"
+            "noExpiry"
+            "ttlSeconds"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/ssh-tokens"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/ssh-tokens"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "ssh-tokens"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}/ssh-tokens"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/ssh-tokens"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "ssh-tokens"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.tokens`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /v1/machines/{id}/ssh-tokens/{tokenID}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "tokenID"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/v1/machines/{id}/ssh-tokens/{tokenID}"
+          q: {
+            exist: [
+              "id"
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+              tokenID: "id"
+            }
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "ssh-tokens"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") }]
+    ]
+  }
+
+}

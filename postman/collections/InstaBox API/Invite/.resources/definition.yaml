@@ -1,0 +1,20 @@
+$kind: collection
+id: "1394512f-d93e-5963-a0b3-b2866e4f26e1"
+description: |-
+  An email invite to join a workspace; the resend action sends it again. For the owner and admins.
+
+  The **invite** entity, which belongs to a org. Its requests address one record by `{{invite_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `createdAt` | string | yes |  |
+  | `createdBy` | integer | yes |  |
+  | `email` | string |  |  |
+  | `expiresAt` | string | yes |  |
+  | `id` | string | yes |  |
+  | `orgId` | string | yes |  |
+  | `redeemedAt` | string |  |  |
+  | `redeemedBy` | integer |  |  |
+  | `revokedAt` | string |  |  |
+  | `role` | string | yes |  |
+order: 18000

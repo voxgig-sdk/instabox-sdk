@@ -1,0 +1,19 @@
+$kind: collection
+id: cc8d8835-fbe8-5f39-b9ed-7e6a0afb1b3f
+description: |-
+  What the Vault writes into a sandbox; update writes the current items into it now.
+
+  The **machine_vault** entity, which belongs to a machine. Its requests address one record by `{{machine_vault_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `applied` | any |  |  |
+  | `at` | string |  |  |
+  | `enabled` | boolean |  |  |
+  | `env` | array |  |  |
+  | `error` | string |  |  |
+  | `files` | array |  |  |
+  | `items` | array |  |  |
+  | `kept` | array |  |  |
+  | `removed` | array |  |  |
+order: 25000

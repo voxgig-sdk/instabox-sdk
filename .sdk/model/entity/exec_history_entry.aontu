@@ -1,0 +1,309 @@
+# Entity: exec_history_entry
+
+main: kit: entity: exec_history_entry: {
+
+  alias: field: {}
+
+  fields: {
+    command: {
+      h: "Command"
+      n: "command"
+      r: true
+      sh: "The request's `cmd`, its `argv` quoted for a shell, or its `historyCommand`; cut at 4096 bytes."
+      t: "`$STRING`"
+    }
+    cwd: {
+      h: "Cwd"
+      n: "cwd"
+      r: false
+      sh: "The request's `cwd` (absent: HOME)."
+      t: "`$STRING`"
+    }
+    durationMs: {
+      fo: "int64"
+      h: "Duration Ms"
+      n: "durationMs"
+      r: true
+      t: "`$INTEGER`"
+    }
+    endedAt: {
+      fo: "date-time"
+      h: "Ended At"
+      n: "endedAt"
+      r: true
+      t: "`$STRING`"
+    }
+    exitCode: {
+      h: "Exit Code"
+      n: "exitCode"
+      r: true
+      sh: "The `ExecResult`'s exit code; -1 for `lost`, `cancelled` and `unreachable`."
+      t: "`$INTEGER`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "Command ID (`ex_…`)."
+      t: "`$STRING`"
+    }
+    machineId: {
+      h: "Machine Id"
+      n: "machineId"
+      r: true
+      t: "`$STRING`"
+    }
+    outputTruncated: {
+      h: "Output Truncated"
+      n: "outputTruncated"
+      r: true
+      sh: "The stored output is cut: the history keeps the first 64 KiB of each stream."
+      t: "`$BOOLEAN`"
+    }
+    signal: {
+      h: "Signal"
+      n: "signal"
+      r: false
+      sh: "The signal that killed the command, as the sandbox named it (absent otherwise)."
+      t: "`$STRING`"
+    }
+    startedAt: {
+      fo: "date-time"
+      h: "Started At"
+      n: "startedAt"
+      r: true
+      t: "`$STRING`"
+    }
+    status: {
+      h: "Status"
+      n: "status"
+      r: true
+      sh: "How the command ended: `exited` (exit code reported; `signal` set if a signal killed it), `timed_out` (killed after `timeoutSeconds`), `lost` (the connection to the sandbox ended before the exit status; it may have run), `cancelled` (the…"
+      t: "`$STRING`"
+    }
+    stderr: {
+      h: "Stderr"
+      n: "stderr"
+      r: false
+      sh: "The stored stderr (`GET /v1/machines/{id}/history/{execId}` only)."
+      t: "`$STRING`"
+    }
+    stderrBytes: {
+      h: "Stderr Bytes"
+      n: "stderrBytes"
+      r: true
+      sh: "Size of the stored stderr."
+      t: "`$INTEGER`"
+    }
+    stdout: {
+      h: "Stdout"
+      n: "stdout"
+      r: false
+      sh: "The stored stdout (`GET /v1/machines/{id}/history/{execId}` only)."
+      t: "`$STRING`"
+    }
+    stdoutBytes: {
+      h: "Stdout Bytes"
+      n: "stdoutBytes"
+      r: true
+      sh: "Size of the stored stdout."
+      t: "`$INTEGER`"
+    }
+    streamed: {
+      h: "Streamed"
+      n: "streamed"
+      r: true
+      sh: "The client streamed the output (`Accept: text/event-stream`)."
+      t: "`$BOOLEAN`"
+    }
+    timedOut: {
+      h: "Timed Out"
+      n: "timedOut"
+      r: true
+      t: "`$BOOLEAN`"
+    }
+    truncated: {
+      h: "Truncated"
+      n: "truncated"
+      r: true
+      sh: "The exec's result had its output cut at 1 MiB per stream (never for a streamed exec)."
+      t: "`$BOOLEAN`"
+    }
+    userId: {
+      fo: "int64"
+      h: "User Id"
+      n: "userId"
+      r: true
+      sh: "The account that ran it."
+      t: "`$INTEGER`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "exec_history_entry"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}/history"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "cursor"
+                or: "cursor"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/history"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "history"
+            }
+          ]
+          t: {
+            page: {
+              cursor: "`body.nextCursor`"
+            }
+            req: "`reqdata`"
+            res: "`body.commands`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}/history/{execId}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "execId"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/history/{execId}"
+          q: {
+            exist: [
+              "id"
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              execId: "id"
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "history"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") }]
+    ]
+  }
+
+}

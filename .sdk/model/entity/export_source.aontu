@@ -1,0 +1,124 @@
+# Entity: export_source
+
+main: kit: entity: export_source: {
+
+  alias: field: {}
+
+  fields: {
+    dataSizeBytes: {
+      fo: "int64"
+      h: "Data Size Bytes"
+      n: "dataSizeBytes"
+      r: true
+      sh: "The size of its `/data` disk."
+      t: "`$INTEGER`"
+    }
+    export: {
+      h: "Export"
+      n: "export"
+      r: false
+      sh: "A `.tar.gz` of a sandbox's or a snapshot's `/data` disk (home and workspace), built from the disk's saved copy while its workspace is paused or disabled."
+      t: "`$OBJECT`"
+    }
+    exportable: {
+      h: "Exportable"
+      n: "exportable"
+      r: false
+      sh: "True when it can be exported now: its workspace can (the list's `exportable`), or, for a sandbox, an abuse check locked it."
+      t: "`$BOOLEAN`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    kind: {
+      h: "Kind"
+      n: "kind"
+      r: true
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: true
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "export_source"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/orgs/{id}/exports"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "org_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/orgs/{id}/exports"
+          q: {
+            exist: [
+              "org_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "org_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "exports"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.sources`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.org") }]
+    ]
+  }
+
+}

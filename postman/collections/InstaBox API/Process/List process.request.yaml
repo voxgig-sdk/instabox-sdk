@@ -1,0 +1,29 @@
+$kind: http-request
+id: "9d45398d-1ca4-58ea-a178-07a50554470b"
+description: |-
+  The `list` operation of **process**.
+
+  SDK: `client.Process().list({ machine_id: "example" })`
+url: "{{base}}/v1/machines/:id/processes"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: all
+    value: ""
+    disabled: true
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this process belongs to.
+scripts:
+  - type: afterResponse
+    code: |-
+      const body = (() => { try { return pm.response.json() } catch (e) { return null } })()
+      const at = (rec, path) => path.split(".").reduce((n, k) => null == n ? n : n[k], rec)
+      const rec = (body?.["processes"] || [])[0]
+      if (pm.response.code < 300 && null != rec) {
+        if (null != at(rec, "id") && !pm.collectionVariables.get("process_id")) pm.collectionVariables.set("process_id", String(at(rec, "id")))
+      }
+    language: text/javascript
+order: 1000

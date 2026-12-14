@@ -1,0 +1,63 @@
+{
+  "existing": {
+    "machine_log": {
+      "MACHINE_LOG00": {
+        "console": "s50",
+        "consoleReset": false,
+        "consoleTruncated": true,
+        "consoleUnavailable": "s53",
+        "cursor": 84,
+        "machineId": "s55",
+        "operations": [],
+        "state": "s57",
+        "machine_id": "MACHINE01",
+        "id": "MACHINE_LOG00"
+      },
+      "MACHINE_LOG01": {
+        "console": "sa0",
+        "consoleReset": false,
+        "consoleTruncated": true,
+        "consoleUnavailable": "sa3",
+        "cursor": 164,
+        "machineId": "sa5",
+        "operations": [],
+        "state": "sa7",
+        "machine_id": "MACHINE01",
+        "id": "MACHINE_LOG01"
+      },
+      "MACHINE_LOG02": {
+        "console": "sf0",
+        "consoleReset": false,
+        "consoleTruncated": true,
+        "consoleUnavailable": "sf3",
+        "cursor": 244,
+        "machineId": "sf5",
+        "operations": [],
+        "state": "sf7",
+        "machine_id": "MACHINE01",
+        "id": "MACHINE_LOG02"
+      }
+    }
+  },
+  "new": {
+    "machine_log": {
+      "machine_log_ref01": {
+        "console": "s140",
+        "consoleReset": false,
+        "consoleTruncated": true,
+        "consoleUnavailable": "s143",
+        "cursor": 324,
+        "machineId": "s145",
+        "operations": [],
+        "state": "s147"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/machines/{id}/logs": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

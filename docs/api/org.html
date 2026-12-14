@@ -1,0 +1,3367 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Org | InstaBox API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="../index.html">InstaBox API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/instabox-sdk">voxgig-sdk/instabox-sdk</a></div></header>
+<div class="site-notice" role="note"></div>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">InstaBox API</a></details>
+<details open><summary>API</summary><a href="../api/index.html">API overview</a>
+<a href="../api/activity_lease.html">ActivityLease</a>
+<a href="../api/app.html">App</a>
+<a href="../api/app_template.html">AppTemplate</a>
+<a href="../api/delivery.html">Delivery</a>
+<a href="../api/exec_history_entry.html">ExecHistoryEntry</a>
+<a href="../api/export.html">Export</a>
+<a href="../api/export_source.html">ExportSource</a>
+<a href="../api/feedback_report.html">FeedbackReport</a>
+<a href="../api/file.html">File</a>
+<a href="../api/github_job.html">GithubJob</a>
+<a href="../api/github_job_stat.html">GithubJobStat</a>
+<a href="../api/gpu_queue.html">GpuQueue</a>
+<a href="../api/identity.html">Identity</a>
+<a href="../api/invite.html">Invite</a>
+<a href="../api/invite_code.html">InviteCode</a>
+<a href="../api/mac_queue.html">MacQueue</a>
+<a href="../api/machine.html">Machine</a>
+<a href="../api/machine_identity.html">MachineIdentity</a>
+<a href="../api/machine_log.html">MachineLog</a>
+<a href="../api/machine_metric.html">MachineMetric</a>
+<a href="../api/machine_secret.html">MachineSecret</a>
+<a href="../api/machine_vault.html">MachineVault</a>
+<a href="../api/me.html">Me</a>
+<a href="../api/member.html">Member</a>
+<a href="../api/oom_claim.html">OomClaim</a>
+<a href="../api/operation.html">Operation</a>
+<a aria-current="page" href="../api/org.html">Org</a><div class="nav-sections"><a class="nav-section" href="#get-v1orgs">GET /v1/orgs</a>
+<a class="nav-section" href="#get-v1orgsid">GET /v1/orgs/{id}</a>
+<a class="nav-section" href="#patch-v1orgsid">PATCH /v1/orgs/{id}</a></div>
+<a href="../api/port.html">Port</a>
+<a href="../api/process.html">Process</a>
+<a href="../api/secret.html">Secret</a>
+<a href="../api/secret_import.html">SecretImport</a>
+<a href="../api/snapshot.html">Snapshot</a>
+<a href="../api/ssh_token.html">SshToken</a>
+<a href="../api/template.html">Template</a>
+<a href="../api/upload_url.html">UploadUrl</a>
+<a href="../api/usage.html">Usage</a>
+<a href="../api/usage_machine.html">UsageMachine</a>
+<a href="../api/webhook.html">Webhook</a></details>
+<details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
+<a href="../guides/first-call.html">Make your first API call</a>
+<a href="../guides/errors.html">Handle errors</a>
+<a href="../guides/concepts.html">Entities, SDKs, and tools</a></details>
+<details><summary>SDKs</summary><a href="../sdks/csharp.html">C#</a>
+<a href="../sdks/go.html">Go</a>
+<a href="../sdks/lua.html">Lua</a>
+<a href="../sdks/php.html">PHP</a>
+<a href="../sdks/postman.html">Postman collections</a>
+<a href="../sdks/py.html">Python</a>
+<a href="../sdks/rb.html">Ruby</a>
+<a href="../sdks/swift.html">Swift</a>
+<a href="../sdks/ts.html">TypeScript</a>
+<a href="../sdks/zig.html">Zig</a></details>
+<details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
+<a href="../tools/go-mcp.html">Go MCP server</a></details>
+<details><summary>Features</summary><a href="../features/debug.html">Debug capture</a>
+<a href="../features/idempotency.html">Idempotency</a>
+<a href="../features/metrics.html">Metrics</a>
+<a href="../features/paging.html">Paging</a>
+<a href="../features/ratelimit.html">Rate limiting</a>
+<a href="../features/retry.html">Retry</a>
+<a href="../features/secrets.html">Secrets</a>
+<a href="../features/test.html">Test transport</a>
+<a href="../features/timeout.html">Timeout</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="org">Org</h1>
+<p>A workspace (an org) you belong to, with its limits and this month's usage.</p>
+<h2 id="operations">Operations</h2>
+<p>Every route this entity exposes. Each route links to its own reference on this page.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Route</th>
+<th>SDK operation</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-v1orgs"><code>/v1/orgs</code></a></td>
+<td><code>list</code></td>
+<td>Your orgs, with your role in each</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-v1orgsid"><code>/v1/orgs/{id}</code></a></td>
+<td><code>load</code></td>
+<td>The org</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><a href="#patch-v1orgsid"><code>/v1/orgs/{id}</code></a></td>
+<td><code>update</code></td>
+<td>The org</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<p>One example per SDK, generated from the API model. The argument names are the parameters and fields of this entity, and the values are placeholders. The examples are not compiled or executed.</p>
+<h3 id="go">Go</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/go.html#set-up-the-client">Go setup</a>, then call the operations:</p>
+<pre><code class="language-go">orgs, err := client.Org(nil).List(nil, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(orgs)
+org, err := client.Org(nil).Load(map[string]any{&quot;id&quot;: &quot;example_id&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(org)
+updated, err := client.Org(nil).Update(map[string]any{&quot;id&quot;: &quot;example_id&quot;, &quot;name&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(updated)
+</code></pre>
+<h3 id="lua">Lua</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/lua.html#set-up-the-client">Lua setup</a>, then call the operations:</p>
+<pre><code class="language-lua">local orgs, err = client:Org():list()
+local org, err = client:Org():load({ id = &quot;example_id&quot; })
+local updated, err = client:Org():update({ id = &quot;example_id&quot;, name = &quot;example&quot; })
+</code></pre>
+<h3 id="php">PHP</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/php.html#set-up-the-client">PHP setup</a>, then call the operations:</p>
+<pre><code class="language-php">$orgs = $client-&gt;Org()-&gt;list();
+$org = $client-&gt;Org()-&gt;load([&quot;id&quot; =&gt; &quot;example_id&quot;]);
+$updated = $client-&gt;Org()-&gt;update([&quot;id&quot; =&gt; &quot;example_id&quot;, &quot;name&quot; =&gt; &quot;example&quot;]);
+</code></pre>
+<h3 id="python">Python</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/py.html#set-up-the-client">Python setup</a>, then call the operations:</p>
+<pre><code class="language-py">orgs = client.Org().list()
+org = client.Org().load({&quot;id&quot;: &quot;example_id&quot;})
+updated = client.Org().update({&quot;id&quot;: &quot;example_id&quot;, &quot;name&quot;: &quot;example&quot;})
+</code></pre>
+<h3 id="ruby">Ruby</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/rb.html#set-up-the-client">Ruby setup</a>, then call the operations:</p>
+<pre><code class="language-rb">orgs = client.Org.list()
+org = client.Org.load({ &quot;id&quot; =&gt; &quot;example_id&quot; })
+updated = client.Org.update({ &quot;id&quot; =&gt; &quot;example_id&quot;, &quot;name&quot; =&gt; &quot;example&quot; })
+</code></pre>
+<h3 id="typescript">TypeScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/ts.html#set-up-the-client">TypeScript setup</a>, then call the operations:</p>
+<pre><code class="language-ts">const orgs = await client.Org().list()
+const org = await client.Org().load({ id: &quot;example_id&quot; })
+const updated = await client.Org().update({ id: &quot;example_id&quot;, name: &quot;example&quot; })
+</code></pre>
+<h2 id="fields">Fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allowedSpecs</code></td>
+<td><code>array</code></td>
+<td>No</td>
+<td>The sizes that may be created in the org, the default first (its plan's, then any an admin granted the org).</td>
+</tr>
+<tr>
+<td><code>billing</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's Stripe subscription (docs/pricing.md); absent when it never had one.</td>
+</tr>
+<tr>
+<td><code>cardMissingAt</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Set while a workspace has no card on file.</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Created At</td>
+</tr>
+<tr>
+<td><code>disabledAt</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Set while the workspace cannot be used: its plan ended (cancelled, unpaid, or its credits ran out).</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Id</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td><code>personal</code>: the account's own org, made when it signed up, on any tier but with no other members: it takes no invites.</td>
+</tr>
+<tr>
+<td><code>limits</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>Limits</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Name</td>
+</tr>
+<tr>
+<td><code>personal</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td><code>kind</code> is <code>personal</code>.</td>
+</tr>
+<tr>
+<td><code>purgeAt</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Set on a disabled workspace: when its sandboxes and snapshots are deleted.</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Your role in the org.</td>
+</tr>
+<tr>
+<td><code>tier</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Tier</td>
+</tr>
+<tr>
+<td><code>usage</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's usage this calendar month (UTC) as the hourly rating job priced it: running time by sandbox size, the allocated disk (<code>/data</code>) of the paid sandboxes beyond the plan's included disk, and egress beyond the plan's free egress a…</td>
+</tr>
+</tbody>
+</table>
+<h2 id="list">list</h2>
+<h3 id="get-v1orgs" class="operation" data-method="get"><code>GET</code> /v1/orgs</h3>
+<p>Operation ID: <code>listOrgs</code>.</p>
+<p>Authentication: bearer token (<code>bearerAuth</code>) or API key in the header (<code>apiKey</code>) or API key in the cookie (<code>sessionCookie</code>).</p>
+<h4 id="responses">Responses</h4>
+<h5 id="200-your-orgs-with-your-role-in-each" class="status" data-status="2xx">200: Your orgs, with your role in each</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orgs</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].allowedSpecs</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The sizes that may be created in the org, the default first (its plan's, then any an admin granted the org).</td>
+</tr>
+<tr>
+<td><code>orgs[].allowedSpecs[].gpuType</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GPU type of its GPUs (<code>GET /v1/templates</code> <code>gpuTypes</code>); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>orgs[].allowedSpecs[].gpus</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>GPUs of <code>gpuType</code> the sandbox has (<code>gpu</code> on create); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>orgs[].allowedSpecs[].memMiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Memory in MiB.</td>
+</tr>
+<tr>
+<td><code>orgs[].allowedSpecs[].persistentDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Disk (<code>/data</code>) size in GiB.</td>
+</tr>
+<tr>
+<td><code>orgs[].allowedSpecs[].rootDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>System disk size in GiB, set by the template (only admins change it); absent: the template's.</td>
+</tr>
+<tr>
+<td><code>orgs[].allowedSpecs[].vcpus</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].billing</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's Stripe subscription (docs/pricing.md); absent when it never had one.</td>
+</tr>
+<tr>
+<td><code>orgs[].billing.cancelAtPeriodEnd</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>The subscription ends at periodEnd.</td>
+</tr>
+<tr>
+<td><code>orgs[].billing.funding</code></td>
+<td><code>enum: stripe, credits</code></td>
+<td>No</td>
+<td>What pays the plan: a Stripe subscription, or the org's credits (renewed by the server on the 1st).</td>
+</tr>
+<tr>
+<td><code>orgs[].billing.graceUntil</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When a paused subscription ends if still unpaid: 45 days after the first failed charge (the next billing pass ends it).</td>
+</tr>
+<tr>
+<td><code>orgs[].billing.pastDueSince</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].billing.periodEnd</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].billing.periodStart</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].billing.scheduledTier</code></td>
+<td><code>enum: pro, builder, team</code></td>
+<td>No</td>
+<td>A lower tier that applies at the next renewal.</td>
+</tr>
+<tr>
+<td><code>orgs[].billing.status</code></td>
+<td><code>enum: incomplete, active, past_due, canceled</code></td>
+<td>Yes</td>
+<td><code>incomplete</code>: Checkout not completed; <code>past_due</code>: a charge failed and the plan is paused until every unpaid invoice is paid: the org's sandboxes are suspended and none may start, and a personal org is on Free meanwhile. Unpaid at <code>graceUntil</code>, the subscription ends.</td>
+</tr>
+<tr>
+<td><code>orgs[].billing.subscribed</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>A Stripe subscription exists.</td>
+</tr>
+<tr>
+<td><code>orgs[].billing.tier</code></td>
+<td><code>enum: pro, builder, team, enterprise</code></td>
+<td>Yes</td>
+<td>The subscribed tier.</td>
+</tr>
+<tr>
+<td><code>orgs[].billing.unpaidInvoiceIds</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>Stripe invoices whose charge failed and are still open; until they are paid (the billing portal) the org cannot subscribe again, and a subscription it completed meanwhile does not take effect.</td>
+</tr>
+<tr>
+<td><code>orgs[].cardMissingAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Set while a workspace has no card on file. On the free tier its sandboxes then answer <code>402 payment_method_required</code> and running ones are paused (<code>trigger: payment_method</code>); they run again once one is added (<code>POST /v1/orgs/&amp;#123;id&amp;#125;/billing/checkout</code> with no tier, or the portal).</td>
+</tr>
+<tr>
+<td><code>orgs[].createdAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].disabledAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Set while the workspace cannot be used: its plan ended (cancelled, unpaid, or its credits ran out). Its sandboxes answer <code>402 subscription_required</code>; they and its snapshots are deleted 30 days later unless it subscribes again.</td>
+</tr>
+<tr>
+<td><code>orgs[].id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].kind</code></td>
+<td><code>enum: personal, workspace</code></td>
+<td>Yes</td>
+<td><code>personal</code>: the account's own org, made when it signed up, on any tier but with no other members: it takes no invites. <code>workspace</code>: an org to share, on any tier; on the free tier it needs a card on file and has up to <code>limits.maxMembers</code> members.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].limits.alwaysOn</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the plan's sandboxes may turn idle auto-suspend off.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.earlyAllowanceEnded</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>True when the org's early free-sandbox allowance (five, until 2026-12-01 00:00 UTC) has ended and it has more free sandboxes than <code>freeSandboxes</code>: only that many may run, the others are paused and a start of one is refused (<code>402 early_allowance_ended</code>). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.extraStarts</code></td>
+<td><code>enum: pay, fail</code></td>
+<td>No</td>
+<td>What a create past the plan's included starts does (start quotas): <code>fail</code> (the default), it is refused; <code>pay</code> (an owner or admin turns it on), it is charged as an extra start. A paid org's, with billing on; while the plan's start quota is a preview, shown to instabox admins only.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.extraStartsDailyCapUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The daily spending limit on extra starts: once the UTC day's paid extra starts cost this much, a create past the included starts is refused until 00:00 UTC (<code>429</code>, reason <code>extra_starts_daily_cap</code>). Absent: no daily limit. Shown with <code>extraStarts</code>.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.freeSandboxHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The free sandboxes' running time a month when the server caps it; 0: no cap.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.freeSandboxes</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The free tier's sandbox allowance (never billed): limits.maxMachinesPerUser, or an admin's override on the org.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.maxDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>How far its owner may grow a sandbox's disk (<code>/data</code>), in GiB (free 20, fixed: it neither grows nor shrinks; pro 200; builder 500; team and enterprise 1024); a disk already past it is kept. 0: no limit.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.maxMachines</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Sandboxes the org may have, in any state: on the free tier its allowance (<code>freeSandboxes</code>, never billed), on a paid plan the plan's count, every one billed; 0: no limit. An org over it keeps what it has but creates nothing more.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.maxMembers</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Members the org may have, its owner and pending invites included; 0: no limit (a personal org: 1).</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.maxRunning</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Paid sandboxes that may run at once; 0: no limit.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.maxSnapshots</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Live snapshots the org may have; 0: no limit.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.maxStoredGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Cap on the disk (<code>/data</code>) allocated to the org's live sandboxes, in GiB: new sandboxes and snapshots in the org are refused (<code>429 quota_exceeded</code>) while it is over. 0: no limit.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.maxVCPUs</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The largest sandbox size the plan offers, by vCPUs.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.monthlyCreditUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Always 0 (kept for older clients); the free sandbox has hours, not a credit.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.overageAlert</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether a paid org's owner and admins are emailed once a month when usage goes beyond what the month includes (pay as you go).</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.spendCapUSD</code></td>
+<td><code>number,null</code></td>
+<td>Yes</td>
+<td>A paid org's cap on this month's usage beyond its allowance (<code>PATCH /v1/orgs/&amp;#123;id&amp;#125;/billing</code>); null when none, 0 when nothing beyond the allowance is allowed.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.startsPerMinute</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Sandbox starts (create, start, resume, wake) the org may make a minute; 0: no limit.</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.thresholdBillingUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Usage beyond what the month includes is charged to the card each time what is not charged yet reaches this, rather than all at the month's end; absent when only at the end, and for an org that is not charged so (credits-funded, no subscription, or a plan without a monthly fee).</td>
+</tr>
+<tr>
+<td><code>orgs[].limits.usageAlertPercent</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>A paid org's usage alert: its owner and admins are emailed once a month when usage reaches this share of what the month includes (the allowance plus the credits); 0: off. Absent where no email would go out: the free tier, billing off, no active or past-due subscription, or a plan without a monthly fee (enterprise) and no credits.</td>
+</tr>
+<tr>
+<td><code>orgs[].name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].personal</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td><code>kind</code> is <code>personal</code>.</td>
+</tr>
+<tr>
+<td><code>orgs[].purgeAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Set on a disabled workspace: when its sandboxes and snapshots are deleted. Until then its people can download their <code>/data</code> (<code>POST /v1/orgs/&amp;#123;id&amp;#125;/exports</code>).</td>
+</tr>
+<tr>
+<td><code>orgs[].role</code></td>
+<td><code>enum: owner, admin, member</code></td>
+<td>No</td>
+<td>Your role in the org.</td>
+</tr>
+<tr>
+<td><code>orgs[].tier</code></td>
+<td><code>enum: free, pro, builder, team, enterprise</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's usage this calendar month (UTC) as the hourly rating job priced it: running time by sandbox size, the allocated disk (<code>/data</code>) of the paid sandboxes beyond the plan's included disk, and egress beyond the plan's free egress a month, up to <code>ratedUntil</code>. Snapshots and the system disk are not billed.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.allocatedDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The <code>/data</code> of all the org's live sandboxes, free ones included, in GiB: what <code>limits.maxStoredGiB</code> is checked against.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.allowanceUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Usage the month includes: the free credit, or what the subscription paid for.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.billableDiskGiB</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The disk being billed now: the sum over the org's paid sandboxes of their allocated <code>/data</code> (less <code>freeDiskGiBPerSandbox</code> each, 0 by default), less <code>includedDiskGiB</code>; 0 while the org is past due or disabled (nothing is rated then), and without sandboxes of an earlier account life.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.chargedUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Usage beyond the allowance already charged this month (threshold billing); the month's end bills overageUSD less it.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.costUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>This month's usage so far, at the prices in force when rated.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.creditRemainingUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The allowance left.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.creditsExpireAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When the earliest of the credits expires.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.creditsUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>What the org's unexpired credits have left: they pay a plan's fee and usage beyond the allowance (docs/pricing.md, Credits).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.creditsUsedUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>What credits paid this month.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.egressGiB</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Egress to the public internet beyond the plan's free egress this month (metered per machine, rated hourly).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.egressUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.extraStarts</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>This month's paid extra starts, as rated (in costUSD). Absent without any.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.extraStartsUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Their price: the extra starts part of costUSD.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.freeDiskGiBPerSandbox</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The <code>/data</code> of each paid sandbox that is not billed, in GiB: 0 by default (every allocated GiB is billed); an operator may configure more. Absent from older servers, which did not bill the first 20 GiB.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.freeMachines</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Of them, the free sandboxes (never billed).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.freeSandboxHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The free sandboxes' running time this month.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.gpu</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>This month's GPU time by GPU type, rated per GPU-hour while the sandboxes run (in costUSD). Absent while the org has no GPU usage this month.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.gpu[].gpuHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>GPU-hours (running time times GPUs).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.gpu[].hourUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The current price per GPU-hour (0: not priced).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.gpu[].model</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.gpu[].type</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.gpu[].usd</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.gpuUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The sum of <code>gpu</code>'s <code>usd</code>: the GPU part of costUSD.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.includedDiskGiB</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The disk the org's plan includes, all its paid sandboxes' <code>/data</code> together, in GiB (Pro 200, Builder 1024, Team 5120, Enterprise 0): each hour that much is not billed. Absent from older servers, which included none.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.machines</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Live sandboxes now.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.macos</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>This month's Mac use (leased Macs, every pool together, and macOS GitHub Actions jobs), rated per Mac-hour while a lease is open, on top of the sandboxes' vCPUs and memory (in costUSD). Absent while the org has no Mac lease this month.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.macos[].hourUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The current price per Mac-hour.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.macos[].macHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Hours of leased Macs.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.macos[].pool</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td><code>mac</code> for leased Macs, every pool together; <code>ci</code> and <code>ci-large</code> for macOS GitHub Actions jobs.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.macos[].usd</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.macosUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The sum of <code>macos</code>'s <code>usd</code>: the macOS part of costUSD.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.memGiBHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.memUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The memory part of compute.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.overageUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Usage beyond the allowance (billed at month end on a paid tier).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.periodEnd</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.periodStart</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.ratedUntil</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>The rating job's cursor.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.remainingUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>What may still be used before the org is stopped; 0 when there is no limit or nothing is left (see <code>limits</code>).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.running</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The paid sandboxes running or starting now: what <code>limits.maxRunning</code> is checked against when a sandbox is created, started or resumed.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.runtimeUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Compute: <code>vcpuUSD</code> plus <code>memUSD</code>.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.snapshots</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Live snapshots now.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's start quota and its creates now; absent when its plan has none, and for a caller who is not an instabox admin while the plan's quota is a preview.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.days</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>This month's UTC days that had paid extra starts, oldest first; their sum is <code>extraMonth</code> and <code>extraMonthUSD</code>. Absent without any.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.days[].date</code></td>
+<td><code>string (date)</code></td>
+<td>Yes</td>
+<td>The day (UTC), <code>YYYY-MM-DD</code>.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.days[].extraStarts</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The paid extra starts that day.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.days[].extraStartsUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Their price.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.enforced</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the quota refuses or charges your creates. false: it is shown before it takes effect, so you can see your starts and set <code>extraStarts</code>; until then no create is refused or charged by it (<code>max</code> and <code>nextStartUSD</code> are what applies once it does). Absent from older servers: enforced.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.extraDay</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Paid extra starts in the UTC day so far (from 00:00 UTC).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.extraDayCapUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The daily spending limit on extra starts (<code>limits.extraStartsDailyCapUSD</code>); absent: none.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.extraDayUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Their price.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.extraMonth</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Paid extra starts this month (UTC).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.extraMonthUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Their price.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.extraStartUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The plan's price of an extra start, whatever windows it is over, charged once. It applies only in windows that charge (<code>charge</code>); with none, nothing is charged whatever it is.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.extraStarts</code></td>
+<td><code>enum: pay, fail</code></td>
+<td>Yes</td>
+<td>The org's setting (<code>limits.extraStarts</code>).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.nextStartUSD</code></td>
+<td><code>number,null</code></td>
+<td>Yes</td>
+<td>What the org's next create would cost: 0 when included; null when it would be refused.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.startsMonth</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Every sandbox create of the org this month, extra or not; absent when not known.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.unlimited</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the plan has no start quota (Enterprise): <code>windows</code> are the UTC day, hour and minute with the org's creates in each (<code>used</code>) and no limit (<code>included</code> 0, no <code>max</code>, nothing charged). Shown to instabox admins while the plans' quotas are a preview. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.windows</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The plan's windows with included creates, the day first.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.windows[].calendar</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the window is a calendar UTC day (counted from 00:00 UTC, reset at midnight UTC) rather than sliding: true on <code>day</code>. Absent from older servers, whose day was the last 24 hours.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.windows[].charge</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether a create past <code>included</code> is a paid extra start rather than refused.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.windows[].freesAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>While the window is full (<code>used</code> at <code>max</code>): when a create can be made again (the day's: the next 00:00 UTC).</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.windows[].included</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The creates the plan includes in the window.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.windows[].max</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>The most creates the window allows: <code>included</code> when it does not charge or extra starts fail; when it charges and the org pays, the plan's most with extra starts (<code>maxWhenCharging</code>). Absent: no limit, every create past <code>included</code> being a paid extra start.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.windows[].used</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The org's creates in the window, extra starts included.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.starts.windows[].window</code></td>
+<td><code>enum: day, hour, minute</code></td>
+<td>Yes</td>
+<td>The UTC day so far (from 00:00 UTC, reset at midnight UTC), or the last 60 minutes or 60 seconds.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.storageComputedAt</code></td>
+<td><code>string,null (date-time)</code></td>
+<td>Yes</td>
+<td>Deprecated: always null.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.storageGiBHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Allocated disk (<code>/data</code>) of the paid sandboxes (less <code>freeDiskGiBPerSandbox</code> each, 0 by default) beyond the plan's <code>includedDiskGiB</code> each hour, in GiB-hours.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.storageUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.storedBytes</code></td>
+<td><code>integer,null (int64)</code></td>
+<td>Yes</td>
+<td>Deprecated: always null. Storage is billed on allocated disk, not stored bytes; use <code>billableDiskGiB</code>.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.usageCreditsUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The part of creditsUsedUSD that paid usage beyond the allowance this month (not a plan fee); threshold billing charges overageUSD less chargedUSD and it.</td>
+</tr>
+<tr>
+<td><code>orgs[].usage.vcpuHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgs[].usage.vcpuUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The vCPU part of compute.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-a-credential-401-has-its-own-code-missing_key-malformed_key-invalid_key-expired_key-revoked_key-or-session_expired-with-hint-and-docs-older-servers-sent-unauthenticated-api_key_expired-or-api_key_revoked-other-401s-refresh-tokens-tickets-are-unauthenticated-for-a-missing-or-bad-api-key-or-access-token-the-message-ends-with-how-to-get-a-key-session-and-refresh-token-401s-say-to-sign-in-again-instead-for-example-create-an-api-key-at-httpsdashboardinstaboxshapi-keys-and-send-it-as-quotauthorization-bearer-ltkeygtquot-or-quotx-api-key-ltkeygtquot" class="status" data-status="4xx">401: A credential 401 has its own code: <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code> or <code>session_expired</code>, with <code>hint</code> and <code>docs</code> (older servers sent <code>unauthenticated</code>, <code>api_key_expired</code> or <code>api_key_revoked</code>). Other 401s (refresh tokens, tickets) are <code>unauthenticated</code>. For a missing or bad API key or access token the message ends with how to get a key (session and refresh-token 401s say to sign in again instead), for example <code>create an API key at https://dashboard.instabox.sh/api-keys and send it as &amp;quot;Authorization: Bearer &amp;lt;key&amp;gt;&amp;quot; or &amp;quot;X-API-Key: &amp;lt;key&amp;gt;&amp;quot;</code></h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="load">load</h2>
+<h3 id="get-v1orgsid" class="operation" data-method="get"><code>GET</code> /v1/orgs/{id}</h3>
+<p>Operation ID: <code>getOrg</code>.</p>
+<p>Authentication: bearer token (<code>bearerAuth</code>) or API key in the header (<code>apiKey</code>) or API key in the cookie (<code>sessionCookie</code>).</p>
+<h4 id="parameters">Parameters</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Org ID (<code>org_</code>...).</td>
+</tr>
+<tr>
+<td><code>period</code></td>
+<td><code>query</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>A billing month, YYYY-MM, from the month the org was created through this one (this month when absent).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-1">Responses</h4>
+<h5 id="200-the-org" class="status" data-status="2xx">200: The org</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allowedSpecs</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The sizes that may be created in the org, the default first (its plan's, then any an admin granted the org).</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].gpuType</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GPU type of its GPUs (<code>GET /v1/templates</code> <code>gpuTypes</code>); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].gpus</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>GPUs of <code>gpuType</code> the sandbox has (<code>gpu</code> on create); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].memMiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Memory in MiB.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].persistentDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Disk (<code>/data</code>) size in GiB.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].rootDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>System disk size in GiB, set by the template (only admins change it); absent: the template's.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].vcpus</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's Stripe subscription (docs/pricing.md); absent when it never had one.</td>
+</tr>
+<tr>
+<td><code>billing.cancelAtPeriodEnd</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>The subscription ends at periodEnd.</td>
+</tr>
+<tr>
+<td><code>billing.funding</code></td>
+<td><code>enum: stripe, credits</code></td>
+<td>No</td>
+<td>What pays the plan: a Stripe subscription, or the org's credits (renewed by the server on the 1st).</td>
+</tr>
+<tr>
+<td><code>billing.graceUntil</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When a paused subscription ends if still unpaid: 45 days after the first failed charge (the next billing pass ends it).</td>
+</tr>
+<tr>
+<td><code>billing.pastDueSince</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing.periodEnd</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing.periodStart</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing.scheduledTier</code></td>
+<td><code>enum: pro, builder, team</code></td>
+<td>No</td>
+<td>A lower tier that applies at the next renewal.</td>
+</tr>
+<tr>
+<td><code>billing.status</code></td>
+<td><code>enum: incomplete, active, past_due, canceled</code></td>
+<td>Yes</td>
+<td><code>incomplete</code>: Checkout not completed; <code>past_due</code>: a charge failed and the plan is paused until every unpaid invoice is paid: the org's sandboxes are suspended and none may start, and a personal org is on Free meanwhile. Unpaid at <code>graceUntil</code>, the subscription ends.</td>
+</tr>
+<tr>
+<td><code>billing.subscribed</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>A Stripe subscription exists.</td>
+</tr>
+<tr>
+<td><code>billing.tier</code></td>
+<td><code>enum: pro, builder, team, enterprise</code></td>
+<td>Yes</td>
+<td>The subscribed tier.</td>
+</tr>
+<tr>
+<td><code>billing.unpaidInvoiceIds</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>Stripe invoices whose charge failed and are still open; until they are paid (the billing portal) the org cannot subscribe again, and a subscription it completed meanwhile does not take effect.</td>
+</tr>
+<tr>
+<td><code>cardMissingAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Set while a workspace has no card on file. On the free tier its sandboxes then answer <code>402 payment_method_required</code> and running ones are paused (<code>trigger: payment_method</code>); they run again once one is added (<code>POST /v1/orgs/&amp;#123;id&amp;#125;/billing/checkout</code> with no tier, or the portal).</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>disabledAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Set while the workspace cannot be used: its plan ended (cancelled, unpaid, or its credits ran out). Its sandboxes answer <code>402 subscription_required</code>; they and its snapshots are deleted 30 days later unless it subscribes again.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>enum: personal, workspace</code></td>
+<td>Yes</td>
+<td><code>personal</code>: the account's own org, made when it signed up, on any tier but with no other members: it takes no invites. <code>workspace</code>: an org to share, on any tier; on the free tier it needs a card on file and has up to <code>limits.maxMembers</code> members.</td>
+</tr>
+<tr>
+<td><code>limits</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>limits.alwaysOn</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the plan's sandboxes may turn idle auto-suspend off.</td>
+</tr>
+<tr>
+<td><code>limits.earlyAllowanceEnded</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>True when the org's early free-sandbox allowance (five, until 2026-12-01 00:00 UTC) has ended and it has more free sandboxes than <code>freeSandboxes</code>: only that many may run, the others are paused and a start of one is refused (<code>402 early_allowance_ended</code>). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>limits.extraStarts</code></td>
+<td><code>enum: pay, fail</code></td>
+<td>No</td>
+<td>What a create past the plan's included starts does (start quotas): <code>fail</code> (the default), it is refused; <code>pay</code> (an owner or admin turns it on), it is charged as an extra start. A paid org's, with billing on; while the plan's start quota is a preview, shown to instabox admins only.</td>
+</tr>
+<tr>
+<td><code>limits.extraStartsDailyCapUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The daily spending limit on extra starts: once the UTC day's paid extra starts cost this much, a create past the included starts is refused until 00:00 UTC (<code>429</code>, reason <code>extra_starts_daily_cap</code>). Absent: no daily limit. Shown with <code>extraStarts</code>.</td>
+</tr>
+<tr>
+<td><code>limits.freeSandboxHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The free sandboxes' running time a month when the server caps it; 0: no cap.</td>
+</tr>
+<tr>
+<td><code>limits.freeSandboxes</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The free tier's sandbox allowance (never billed): limits.maxMachinesPerUser, or an admin's override on the org.</td>
+</tr>
+<tr>
+<td><code>limits.maxDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>How far its owner may grow a sandbox's disk (<code>/data</code>), in GiB (free 20, fixed: it neither grows nor shrinks; pro 200; builder 500; team and enterprise 1024); a disk already past it is kept. 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.maxMachines</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Sandboxes the org may have, in any state: on the free tier its allowance (<code>freeSandboxes</code>, never billed), on a paid plan the plan's count, every one billed; 0: no limit. An org over it keeps what it has but creates nothing more.</td>
+</tr>
+<tr>
+<td><code>limits.maxMembers</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Members the org may have, its owner and pending invites included; 0: no limit (a personal org: 1).</td>
+</tr>
+<tr>
+<td><code>limits.maxRunning</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Paid sandboxes that may run at once; 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.maxSnapshots</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Live snapshots the org may have; 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.maxStoredGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Cap on the disk (<code>/data</code>) allocated to the org's live sandboxes, in GiB: new sandboxes and snapshots in the org are refused (<code>429 quota_exceeded</code>) while it is over. 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.maxVCPUs</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The largest sandbox size the plan offers, by vCPUs.</td>
+</tr>
+<tr>
+<td><code>limits.monthlyCreditUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Always 0 (kept for older clients); the free sandbox has hours, not a credit.</td>
+</tr>
+<tr>
+<td><code>limits.overageAlert</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether a paid org's owner and admins are emailed once a month when usage goes beyond what the month includes (pay as you go).</td>
+</tr>
+<tr>
+<td><code>limits.spendCapUSD</code></td>
+<td><code>number,null</code></td>
+<td>Yes</td>
+<td>A paid org's cap on this month's usage beyond its allowance (<code>PATCH /v1/orgs/&amp;#123;id&amp;#125;/billing</code>); null when none, 0 when nothing beyond the allowance is allowed.</td>
+</tr>
+<tr>
+<td><code>limits.startsPerMinute</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Sandbox starts (create, start, resume, wake) the org may make a minute; 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.thresholdBillingUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Usage beyond what the month includes is charged to the card each time what is not charged yet reaches this, rather than all at the month's end; absent when only at the end, and for an org that is not charged so (credits-funded, no subscription, or a plan without a monthly fee).</td>
+</tr>
+<tr>
+<td><code>limits.usageAlertPercent</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>A paid org's usage alert: its owner and admins are emailed once a month when usage reaches this share of what the month includes (the allowance plus the credits); 0: off. Absent where no email would go out: the free tier, billing off, no active or past-due subscription, or a plan without a monthly fee (enterprise) and no credits.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>personal</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td><code>kind</code> is <code>personal</code>.</td>
+</tr>
+<tr>
+<td><code>purgeAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Set on a disabled workspace: when its sandboxes and snapshots are deleted. Until then its people can download their <code>/data</code> (<code>POST /v1/orgs/&amp;#123;id&amp;#125;/exports</code>).</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>enum: owner, admin, member</code></td>
+<td>No</td>
+<td>Your role in the org.</td>
+</tr>
+<tr>
+<td><code>tier</code></td>
+<td><code>enum: free, pro, builder, team, enterprise</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's usage this calendar month (UTC) as the hourly rating job priced it: running time by sandbox size, the allocated disk (<code>/data</code>) of the paid sandboxes beyond the plan's included disk, and egress beyond the plan's free egress a month, up to <code>ratedUntil</code>. Snapshots and the system disk are not billed.</td>
+</tr>
+<tr>
+<td><code>usage.allocatedDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The <code>/data</code> of all the org's live sandboxes, free ones included, in GiB: what <code>limits.maxStoredGiB</code> is checked against.</td>
+</tr>
+<tr>
+<td><code>usage.allowanceUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Usage the month includes: the free credit, or what the subscription paid for.</td>
+</tr>
+<tr>
+<td><code>usage.billableDiskGiB</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The disk being billed now: the sum over the org's paid sandboxes of their allocated <code>/data</code> (less <code>freeDiskGiBPerSandbox</code> each, 0 by default), less <code>includedDiskGiB</code>; 0 while the org is past due or disabled (nothing is rated then), and without sandboxes of an earlier account life.</td>
+</tr>
+<tr>
+<td><code>usage.chargedUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Usage beyond the allowance already charged this month (threshold billing); the month's end bills overageUSD less it.</td>
+</tr>
+<tr>
+<td><code>usage.costUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>This month's usage so far, at the prices in force when rated.</td>
+</tr>
+<tr>
+<td><code>usage.creditRemainingUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The allowance left.</td>
+</tr>
+<tr>
+<td><code>usage.creditsExpireAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When the earliest of the credits expires.</td>
+</tr>
+<tr>
+<td><code>usage.creditsUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>What the org's unexpired credits have left: they pay a plan's fee and usage beyond the allowance (docs/pricing.md, Credits).</td>
+</tr>
+<tr>
+<td><code>usage.creditsUsedUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>What credits paid this month.</td>
+</tr>
+<tr>
+<td><code>usage.egressGiB</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Egress to the public internet beyond the plan's free egress this month (metered per machine, rated hourly).</td>
+</tr>
+<tr>
+<td><code>usage.egressUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.extraStarts</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>This month's paid extra starts, as rated (in costUSD). Absent without any.</td>
+</tr>
+<tr>
+<td><code>usage.extraStartsUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Their price: the extra starts part of costUSD.</td>
+</tr>
+<tr>
+<td><code>usage.freeDiskGiBPerSandbox</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The <code>/data</code> of each paid sandbox that is not billed, in GiB: 0 by default (every allocated GiB is billed); an operator may configure more. Absent from older servers, which did not bill the first 20 GiB.</td>
+</tr>
+<tr>
+<td><code>usage.freeMachines</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Of them, the free sandboxes (never billed).</td>
+</tr>
+<tr>
+<td><code>usage.freeSandboxHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The free sandboxes' running time this month.</td>
+</tr>
+<tr>
+<td><code>usage.gpu</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>This month's GPU time by GPU type, rated per GPU-hour while the sandboxes run (in costUSD). Absent while the org has no GPU usage this month.</td>
+</tr>
+<tr>
+<td><code>usage.gpu[].gpuHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>GPU-hours (running time times GPUs).</td>
+</tr>
+<tr>
+<td><code>usage.gpu[].hourUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The current price per GPU-hour (0: not priced).</td>
+</tr>
+<tr>
+<td><code>usage.gpu[].model</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.gpu[].type</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.gpu[].usd</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.gpuUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The sum of <code>gpu</code>'s <code>usd</code>: the GPU part of costUSD.</td>
+</tr>
+<tr>
+<td><code>usage.includedDiskGiB</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The disk the org's plan includes, all its paid sandboxes' <code>/data</code> together, in GiB (Pro 200, Builder 1024, Team 5120, Enterprise 0): each hour that much is not billed. Absent from older servers, which included none.</td>
+</tr>
+<tr>
+<td><code>usage.machines</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Live sandboxes now.</td>
+</tr>
+<tr>
+<td><code>usage.macos</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>This month's Mac use (leased Macs, every pool together, and macOS GitHub Actions jobs), rated per Mac-hour while a lease is open, on top of the sandboxes' vCPUs and memory (in costUSD). Absent while the org has no Mac lease this month.</td>
+</tr>
+<tr>
+<td><code>usage.macos[].hourUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The current price per Mac-hour.</td>
+</tr>
+<tr>
+<td><code>usage.macos[].macHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Hours of leased Macs.</td>
+</tr>
+<tr>
+<td><code>usage.macos[].pool</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td><code>mac</code> for leased Macs, every pool together; <code>ci</code> and <code>ci-large</code> for macOS GitHub Actions jobs.</td>
+</tr>
+<tr>
+<td><code>usage.macos[].usd</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.macosUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The sum of <code>macos</code>'s <code>usd</code>: the macOS part of costUSD.</td>
+</tr>
+<tr>
+<td><code>usage.memGiBHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.memUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The memory part of compute.</td>
+</tr>
+<tr>
+<td><code>usage.overageUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Usage beyond the allowance (billed at month end on a paid tier).</td>
+</tr>
+<tr>
+<td><code>usage.periodEnd</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.periodStart</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.ratedUntil</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>The rating job's cursor.</td>
+</tr>
+<tr>
+<td><code>usage.remainingUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>What may still be used before the org is stopped; 0 when there is no limit or nothing is left (see <code>limits</code>).</td>
+</tr>
+<tr>
+<td><code>usage.running</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The paid sandboxes running or starting now: what <code>limits.maxRunning</code> is checked against when a sandbox is created, started or resumed.</td>
+</tr>
+<tr>
+<td><code>usage.runtimeUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Compute: <code>vcpuUSD</code> plus <code>memUSD</code>.</td>
+</tr>
+<tr>
+<td><code>usage.snapshots</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Live snapshots now.</td>
+</tr>
+<tr>
+<td><code>usage.starts</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's start quota and its creates now; absent when its plan has none, and for a caller who is not an instabox admin while the plan's quota is a preview.</td>
+</tr>
+<tr>
+<td><code>usage.starts.days</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>This month's UTC days that had paid extra starts, oldest first; their sum is <code>extraMonth</code> and <code>extraMonthUSD</code>. Absent without any.</td>
+</tr>
+<tr>
+<td><code>usage.starts.days[].date</code></td>
+<td><code>string (date)</code></td>
+<td>Yes</td>
+<td>The day (UTC), <code>YYYY-MM-DD</code>.</td>
+</tr>
+<tr>
+<td><code>usage.starts.days[].extraStarts</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The paid extra starts that day.</td>
+</tr>
+<tr>
+<td><code>usage.starts.days[].extraStartsUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Their price.</td>
+</tr>
+<tr>
+<td><code>usage.starts.enforced</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the quota refuses or charges your creates. false: it is shown before it takes effect, so you can see your starts and set <code>extraStarts</code>; until then no create is refused or charged by it (<code>max</code> and <code>nextStartUSD</code> are what applies once it does). Absent from older servers: enforced.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraDay</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Paid extra starts in the UTC day so far (from 00:00 UTC).</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraDayCapUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The daily spending limit on extra starts (<code>limits.extraStartsDailyCapUSD</code>); absent: none.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraDayUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Their price.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraMonth</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Paid extra starts this month (UTC).</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraMonthUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Their price.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraStartUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The plan's price of an extra start, whatever windows it is over, charged once. It applies only in windows that charge (<code>charge</code>); with none, nothing is charged whatever it is.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraStarts</code></td>
+<td><code>enum: pay, fail</code></td>
+<td>Yes</td>
+<td>The org's setting (<code>limits.extraStarts</code>).</td>
+</tr>
+<tr>
+<td><code>usage.starts.nextStartUSD</code></td>
+<td><code>number,null</code></td>
+<td>Yes</td>
+<td>What the org's next create would cost: 0 when included; null when it would be refused.</td>
+</tr>
+<tr>
+<td><code>usage.starts.startsMonth</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Every sandbox create of the org this month, extra or not; absent when not known.</td>
+</tr>
+<tr>
+<td><code>usage.starts.unlimited</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the plan has no start quota (Enterprise): <code>windows</code> are the UTC day, hour and minute with the org's creates in each (<code>used</code>) and no limit (<code>included</code> 0, no <code>max</code>, nothing charged). Shown to instabox admins while the plans' quotas are a preview. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The plan's windows with included creates, the day first.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].calendar</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the window is a calendar UTC day (counted from 00:00 UTC, reset at midnight UTC) rather than sliding: true on <code>day</code>. Absent from older servers, whose day was the last 24 hours.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].charge</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether a create past <code>included</code> is a paid extra start rather than refused.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].freesAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>While the window is full (<code>used</code> at <code>max</code>): when a create can be made again (the day's: the next 00:00 UTC).</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].included</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The creates the plan includes in the window.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].max</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>The most creates the window allows: <code>included</code> when it does not charge or extra starts fail; when it charges and the org pays, the plan's most with extra starts (<code>maxWhenCharging</code>). Absent: no limit, every create past <code>included</code> being a paid extra start.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].used</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The org's creates in the window, extra starts included.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].window</code></td>
+<td><code>enum: day, hour, minute</code></td>
+<td>Yes</td>
+<td>The UTC day so far (from 00:00 UTC, reset at midnight UTC), or the last 60 minutes or 60 seconds.</td>
+</tr>
+<tr>
+<td><code>usage.storageComputedAt</code></td>
+<td><code>string,null (date-time)</code></td>
+<td>Yes</td>
+<td>Deprecated: always null.</td>
+</tr>
+<tr>
+<td><code>usage.storageGiBHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Allocated disk (<code>/data</code>) of the paid sandboxes (less <code>freeDiskGiBPerSandbox</code> each, 0 by default) beyond the plan's <code>includedDiskGiB</code> each hour, in GiB-hours.</td>
+</tr>
+<tr>
+<td><code>usage.storageUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.storedBytes</code></td>
+<td><code>integer,null (int64)</code></td>
+<td>Yes</td>
+<td>Deprecated: always null. Storage is billed on allocated disk, not stored bytes; use <code>billableDiskGiB</code>.</td>
+</tr>
+<tr>
+<td><code>usage.usageCreditsUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The part of creditsUsedUSD that paid usage beyond the allowance this month (not a plan fee); threshold billing charges overageUSD less chargedUSD and it.</td>
+</tr>
+<tr>
+<td><code>usage.vcpuHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.vcpuUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The vCPU part of compute.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-bad_request-invalid-input-or-missing-idempotency-key-unknown_field-a-body-key-that-is-no-field-of-the-request39s-schema-create-fork-restore-start-stop-suspend-resume-wake-and-patch-of-a-sandbox-the-message-names-it-and-the-closest-known-field-did-you-mean-quottemplateidquot-and-lists-the-known-ones-nothing-is-changed-spec_not_allowed-sandbox-sizes-are-fixed-4-vcpus-8-gib-memory-by-default-limitsmachinespec-and-the-request-names-another-size-create-create-from-a-snapshot-or-someone-other-than-an-admin-tries-to-grow-the-disk-of-a-free-sandbox-or-of-a-sandbox-whose-owner-may-not-resize-disks-on-patch-v1machines123id125-it-is-also-a-vcpusmemmib-size-the-workspace39s-plan-does-not-offer-the-message-lists-the-plan39s-sizes-or-any-new-size-for-a-free-sandbox-whose-size-is-fixed-the-message-gives-the-size-the-sandbox-gets-leaving-the-size-fields-out-always-works-invalid_guest_user-a-create39s-guestuser-is-not-a-valid-linux-user-name-or-is-reserved-root-instabox-the-debian-base-system39s-users-and-groups-such-as-sudo-systemd--vault_unavailable-503-a-vault-item-was-sealed-under-a-master-key-this-server-does-not-have-docsvaultmd" class="status" data-status="4xx">400: <code>bad_request</code>: invalid input or missing Idempotency-Key. <code>unknown_field</code>: a body key that is no field of the request's schema (create, fork, restore, start, stop, suspend, resume, wake and <code>PATCH</code> of a sandbox); the message names it and the closest known field (<code>did you mean &amp;quot;templateId&amp;quot;?</code>) and lists the known ones. Nothing is changed. <code>spec_not_allowed</code>: sandbox sizes are fixed (4 vCPUs, 8 GiB memory by default; <code>limits.machineSpec</code>) and the request names another size (create, create from a snapshot), or someone other than an admin tries to grow the disk of a free sandbox or of a sandbox whose owner may not resize disks. On <code>PATCH /v1/machines/&amp;#123;id&amp;#125;</code> it is also a <code>vcpus</code>/<code>memMiB</code> size the workspace's plan does not offer (the message lists the plan's sizes) or any new size for a free sandbox, whose size is fixed. The message gives the size the sandbox gets; leaving the size fields out always works. <code>invalid_guest_user</code>: a create's <code>guestUser</code> is not a valid Linux user name or is reserved (<code>root</code>, <code>instabox</code>, the Debian base system's users and groups such as <code>sudo</code>, <code>systemd-*</code>). <code>vault_unavailable</code> (503): a Vault item was sealed under a master key this server does not have (docs/vault.md)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-a-credential-401-has-its-own-code-missing_key-malformed_key-invalid_key-expired_key-revoked_key-or-session_expired-with-hint-and-docs-older-servers-sent-unauthenticated-api_key_expired-or-api_key_revoked-other-401s-refresh-tokens-tickets-are-unauthenticated-for-a-missing-or-bad-api-key-or-access-token-the-message-ends-with-how-to-get-a-key-session-and-refresh-token-401s-say-to-sign-in-again-instead-for-example-create-an-api-key-at-httpsdashboardinstaboxshapi-keys-and-send-it-as-quotauthorization-bearer-ltkeygtquot-or-quotx-api-key-ltkeygtquot-1" class="status" data-status="4xx">401: A credential 401 has its own code: <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code> or <code>session_expired</code>, with <code>hint</code> and <code>docs</code> (older servers sent <code>unauthenticated</code>, <code>api_key_expired</code> or <code>api_key_revoked</code>). Other 401s (refresh tokens, tickets) are <code>unauthenticated</code>. For a missing or bad API key or access token the message ends with how to get a key (session and refresh-token 401s say to sign in again instead), for example <code>create an API key at https://dashboard.instabox.sh/api-keys and send it as &amp;quot;Authorization: Bearer &amp;lt;key&amp;gt;&amp;quot; or &amp;quot;X-API-Key: &amp;lt;key&amp;gt;&amp;quot;</code></h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="404-not_found-no-such-resource-also-for-deleted-sandboxes" class="status" data-status="4xx">404: <code>not_found</code>: no such resource (also for deleted sandboxes)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="update">update</h2>
+<h3 id="patch-v1orgsid" class="operation" data-method="patch"><code>PATCH</code> /v1/orgs/{id}</h3>
+<p>Operation ID: <code>updateOrg</code>.</p>
+<p>Authentication: bearer token (<code>bearerAuth</code>) or API key in the header (<code>apiKey</code>) or API key in the cookie (<code>sessionCookie</code>).</p>
+<h4 id="parameters-1">Parameters</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Org ID (<code>org_</code>...).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="request-body">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-2">Responses</h4>
+<h5 id="200-the-org-1" class="status" data-status="2xx">200: The org</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allowedSpecs</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>The sizes that may be created in the org, the default first (its plan's, then any an admin granted the org).</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].gpuType</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GPU type of its GPUs (<code>GET /v1/templates</code> <code>gpuTypes</code>); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].gpus</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>GPUs of <code>gpuType</code> the sandbox has (<code>gpu</code> on create); absent on a sandbox without one.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].memMiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Memory in MiB.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].persistentDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Disk (<code>/data</code>) size in GiB.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].rootDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>System disk size in GiB, set by the template (only admins change it); absent: the template's.</td>
+</tr>
+<tr>
+<td><code>allowedSpecs[].vcpus</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's Stripe subscription (docs/pricing.md); absent when it never had one.</td>
+</tr>
+<tr>
+<td><code>billing.cancelAtPeriodEnd</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>The subscription ends at periodEnd.</td>
+</tr>
+<tr>
+<td><code>billing.funding</code></td>
+<td><code>enum: stripe, credits</code></td>
+<td>No</td>
+<td>What pays the plan: a Stripe subscription, or the org's credits (renewed by the server on the 1st).</td>
+</tr>
+<tr>
+<td><code>billing.graceUntil</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When a paused subscription ends if still unpaid: 45 days after the first failed charge (the next billing pass ends it).</td>
+</tr>
+<tr>
+<td><code>billing.pastDueSince</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing.periodEnd</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing.periodStart</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>billing.scheduledTier</code></td>
+<td><code>enum: pro, builder, team</code></td>
+<td>No</td>
+<td>A lower tier that applies at the next renewal.</td>
+</tr>
+<tr>
+<td><code>billing.status</code></td>
+<td><code>enum: incomplete, active, past_due, canceled</code></td>
+<td>Yes</td>
+<td><code>incomplete</code>: Checkout not completed; <code>past_due</code>: a charge failed and the plan is paused until every unpaid invoice is paid: the org's sandboxes are suspended and none may start, and a personal org is on Free meanwhile. Unpaid at <code>graceUntil</code>, the subscription ends.</td>
+</tr>
+<tr>
+<td><code>billing.subscribed</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>A Stripe subscription exists.</td>
+</tr>
+<tr>
+<td><code>billing.tier</code></td>
+<td><code>enum: pro, builder, team, enterprise</code></td>
+<td>Yes</td>
+<td>The subscribed tier.</td>
+</tr>
+<tr>
+<td><code>billing.unpaidInvoiceIds</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>Stripe invoices whose charge failed and are still open; until they are paid (the billing portal) the org cannot subscribe again, and a subscription it completed meanwhile does not take effect.</td>
+</tr>
+<tr>
+<td><code>cardMissingAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Set while a workspace has no card on file. On the free tier its sandboxes then answer <code>402 payment_method_required</code> and running ones are paused (<code>trigger: payment_method</code>); they run again once one is added (<code>POST /v1/orgs/&amp;#123;id&amp;#125;/billing/checkout</code> with no tier, or the portal).</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>disabledAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Set while the workspace cannot be used: its plan ended (cancelled, unpaid, or its credits ran out). Its sandboxes answer <code>402 subscription_required</code>; they and its snapshots are deleted 30 days later unless it subscribes again.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>enum: personal, workspace</code></td>
+<td>Yes</td>
+<td><code>personal</code>: the account's own org, made when it signed up, on any tier but with no other members: it takes no invites. <code>workspace</code>: an org to share, on any tier; on the free tier it needs a card on file and has up to <code>limits.maxMembers</code> members.</td>
+</tr>
+<tr>
+<td><code>limits</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>limits.alwaysOn</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether the plan's sandboxes may turn idle auto-suspend off.</td>
+</tr>
+<tr>
+<td><code>limits.earlyAllowanceEnded</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>True when the org's early free-sandbox allowance (five, until 2026-12-01 00:00 UTC) has ended and it has more free sandboxes than <code>freeSandboxes</code>: only that many may run, the others are paused and a start of one is refused (<code>402 early_allowance_ended</code>). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>limits.extraStarts</code></td>
+<td><code>enum: pay, fail</code></td>
+<td>No</td>
+<td>What a create past the plan's included starts does (start quotas): <code>fail</code> (the default), it is refused; <code>pay</code> (an owner or admin turns it on), it is charged as an extra start. A paid org's, with billing on; while the plan's start quota is a preview, shown to instabox admins only.</td>
+</tr>
+<tr>
+<td><code>limits.extraStartsDailyCapUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The daily spending limit on extra starts: once the UTC day's paid extra starts cost this much, a create past the included starts is refused until 00:00 UTC (<code>429</code>, reason <code>extra_starts_daily_cap</code>). Absent: no daily limit. Shown with <code>extraStarts</code>.</td>
+</tr>
+<tr>
+<td><code>limits.freeSandboxHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The free sandboxes' running time a month when the server caps it; 0: no cap.</td>
+</tr>
+<tr>
+<td><code>limits.freeSandboxes</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The free tier's sandbox allowance (never billed): limits.maxMachinesPerUser, or an admin's override on the org.</td>
+</tr>
+<tr>
+<td><code>limits.maxDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>How far its owner may grow a sandbox's disk (<code>/data</code>), in GiB (free 20, fixed: it neither grows nor shrinks; pro 200; builder 500; team and enterprise 1024); a disk already past it is kept. 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.maxMachines</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Sandboxes the org may have, in any state: on the free tier its allowance (<code>freeSandboxes</code>, never billed), on a paid plan the plan's count, every one billed; 0: no limit. An org over it keeps what it has but creates nothing more.</td>
+</tr>
+<tr>
+<td><code>limits.maxMembers</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Members the org may have, its owner and pending invites included; 0: no limit (a personal org: 1).</td>
+</tr>
+<tr>
+<td><code>limits.maxRunning</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Paid sandboxes that may run at once; 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.maxSnapshots</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Live snapshots the org may have; 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.maxStoredGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Cap on the disk (<code>/data</code>) allocated to the org's live sandboxes, in GiB: new sandboxes and snapshots in the org are refused (<code>429 quota_exceeded</code>) while it is over. 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.maxVCPUs</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The largest sandbox size the plan offers, by vCPUs.</td>
+</tr>
+<tr>
+<td><code>limits.monthlyCreditUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Always 0 (kept for older clients); the free sandbox has hours, not a credit.</td>
+</tr>
+<tr>
+<td><code>limits.overageAlert</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether a paid org's owner and admins are emailed once a month when usage goes beyond what the month includes (pay as you go).</td>
+</tr>
+<tr>
+<td><code>limits.spendCapUSD</code></td>
+<td><code>number,null</code></td>
+<td>Yes</td>
+<td>A paid org's cap on this month's usage beyond its allowance (<code>PATCH /v1/orgs/&amp;#123;id&amp;#125;/billing</code>); null when none, 0 when nothing beyond the allowance is allowed.</td>
+</tr>
+<tr>
+<td><code>limits.startsPerMinute</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Sandbox starts (create, start, resume, wake) the org may make a minute; 0: no limit.</td>
+</tr>
+<tr>
+<td><code>limits.thresholdBillingUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Usage beyond what the month includes is charged to the card each time what is not charged yet reaches this, rather than all at the month's end; absent when only at the end, and for an org that is not charged so (credits-funded, no subscription, or a plan without a monthly fee).</td>
+</tr>
+<tr>
+<td><code>limits.usageAlertPercent</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>A paid org's usage alert: its owner and admins are emailed once a month when usage reaches this share of what the month includes (the allowance plus the credits); 0: off. Absent where no email would go out: the free tier, billing off, no active or past-due subscription, or a plan without a monthly fee (enterprise) and no credits.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>personal</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td><code>kind</code> is <code>personal</code>.</td>
+</tr>
+<tr>
+<td><code>purgeAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Set on a disabled workspace: when its sandboxes and snapshots are deleted. Until then its people can download their <code>/data</code> (<code>POST /v1/orgs/&amp;#123;id&amp;#125;/exports</code>).</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>enum: owner, admin, member</code></td>
+<td>No</td>
+<td>Your role in the org.</td>
+</tr>
+<tr>
+<td><code>tier</code></td>
+<td><code>enum: free, pro, builder, team, enterprise</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's usage this calendar month (UTC) as the hourly rating job priced it: running time by sandbox size, the allocated disk (<code>/data</code>) of the paid sandboxes beyond the plan's included disk, and egress beyond the plan's free egress a month, up to <code>ratedUntil</code>. Snapshots and the system disk are not billed.</td>
+</tr>
+<tr>
+<td><code>usage.allocatedDiskGiB</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The <code>/data</code> of all the org's live sandboxes, free ones included, in GiB: what <code>limits.maxStoredGiB</code> is checked against.</td>
+</tr>
+<tr>
+<td><code>usage.allowanceUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Usage the month includes: the free credit, or what the subscription paid for.</td>
+</tr>
+<tr>
+<td><code>usage.billableDiskGiB</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The disk being billed now: the sum over the org's paid sandboxes of their allocated <code>/data</code> (less <code>freeDiskGiBPerSandbox</code> each, 0 by default), less <code>includedDiskGiB</code>; 0 while the org is past due or disabled (nothing is rated then), and without sandboxes of an earlier account life.</td>
+</tr>
+<tr>
+<td><code>usage.chargedUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Usage beyond the allowance already charged this month (threshold billing); the month's end bills overageUSD less it.</td>
+</tr>
+<tr>
+<td><code>usage.costUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>This month's usage so far, at the prices in force when rated.</td>
+</tr>
+<tr>
+<td><code>usage.creditRemainingUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The allowance left.</td>
+</tr>
+<tr>
+<td><code>usage.creditsExpireAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When the earliest of the credits expires.</td>
+</tr>
+<tr>
+<td><code>usage.creditsUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>What the org's unexpired credits have left: they pay a plan's fee and usage beyond the allowance (docs/pricing.md, Credits).</td>
+</tr>
+<tr>
+<td><code>usage.creditsUsedUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>What credits paid this month.</td>
+</tr>
+<tr>
+<td><code>usage.egressGiB</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Egress to the public internet beyond the plan's free egress this month (metered per machine, rated hourly).</td>
+</tr>
+<tr>
+<td><code>usage.egressUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.extraStarts</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>This month's paid extra starts, as rated (in costUSD). Absent without any.</td>
+</tr>
+<tr>
+<td><code>usage.extraStartsUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>Their price: the extra starts part of costUSD.</td>
+</tr>
+<tr>
+<td><code>usage.freeDiskGiBPerSandbox</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The <code>/data</code> of each paid sandbox that is not billed, in GiB: 0 by default (every allocated GiB is billed); an operator may configure more. Absent from older servers, which did not bill the first 20 GiB.</td>
+</tr>
+<tr>
+<td><code>usage.freeMachines</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Of them, the free sandboxes (never billed).</td>
+</tr>
+<tr>
+<td><code>usage.freeSandboxHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The free sandboxes' running time this month.</td>
+</tr>
+<tr>
+<td><code>usage.gpu</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>This month's GPU time by GPU type, rated per GPU-hour while the sandboxes run (in costUSD). Absent while the org has no GPU usage this month.</td>
+</tr>
+<tr>
+<td><code>usage.gpu[].gpuHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>GPU-hours (running time times GPUs).</td>
+</tr>
+<tr>
+<td><code>usage.gpu[].hourUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The current price per GPU-hour (0: not priced).</td>
+</tr>
+<tr>
+<td><code>usage.gpu[].model</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.gpu[].type</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.gpu[].usd</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.gpuUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The sum of <code>gpu</code>'s <code>usd</code>: the GPU part of costUSD.</td>
+</tr>
+<tr>
+<td><code>usage.includedDiskGiB</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The disk the org's plan includes, all its paid sandboxes' <code>/data</code> together, in GiB (Pro 200, Builder 1024, Team 5120, Enterprise 0): each hour that much is not billed. Absent from older servers, which included none.</td>
+</tr>
+<tr>
+<td><code>usage.machines</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Live sandboxes now.</td>
+</tr>
+<tr>
+<td><code>usage.macos</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>This month's Mac use (leased Macs, every pool together, and macOS GitHub Actions jobs), rated per Mac-hour while a lease is open, on top of the sandboxes' vCPUs and memory (in costUSD). Absent while the org has no Mac lease this month.</td>
+</tr>
+<tr>
+<td><code>usage.macos[].hourUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The current price per Mac-hour.</td>
+</tr>
+<tr>
+<td><code>usage.macos[].macHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Hours of leased Macs.</td>
+</tr>
+<tr>
+<td><code>usage.macos[].pool</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td><code>mac</code> for leased Macs, every pool together; <code>ci</code> and <code>ci-large</code> for macOS GitHub Actions jobs.</td>
+</tr>
+<tr>
+<td><code>usage.macos[].usd</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.macosUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The sum of <code>macos</code>'s <code>usd</code>: the macOS part of costUSD.</td>
+</tr>
+<tr>
+<td><code>usage.memGiBHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.memUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The memory part of compute.</td>
+</tr>
+<tr>
+<td><code>usage.overageUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Usage beyond the allowance (billed at month end on a paid tier).</td>
+</tr>
+<tr>
+<td><code>usage.periodEnd</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.periodStart</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.ratedUntil</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>The rating job's cursor.</td>
+</tr>
+<tr>
+<td><code>usage.remainingUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>What may still be used before the org is stopped; 0 when there is no limit or nothing is left (see <code>limits</code>).</td>
+</tr>
+<tr>
+<td><code>usage.running</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The paid sandboxes running or starting now: what <code>limits.maxRunning</code> is checked against when a sandbox is created, started or resumed.</td>
+</tr>
+<tr>
+<td><code>usage.runtimeUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Compute: <code>vcpuUSD</code> plus <code>memUSD</code>.</td>
+</tr>
+<tr>
+<td><code>usage.snapshots</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Live snapshots now.</td>
+</tr>
+<tr>
+<td><code>usage.starts</code></td>
+<td><code>object</code></td>
+<td>No</td>
+<td>The org's start quota and its creates now; absent when its plan has none, and for a caller who is not an instabox admin while the plan's quota is a preview.</td>
+</tr>
+<tr>
+<td><code>usage.starts.days</code></td>
+<td><code>array of object</code></td>
+<td>No</td>
+<td>This month's UTC days that had paid extra starts, oldest first; their sum is <code>extraMonth</code> and <code>extraMonthUSD</code>. Absent without any.</td>
+</tr>
+<tr>
+<td><code>usage.starts.days[].date</code></td>
+<td><code>string (date)</code></td>
+<td>Yes</td>
+<td>The day (UTC), <code>YYYY-MM-DD</code>.</td>
+</tr>
+<tr>
+<td><code>usage.starts.days[].extraStarts</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The paid extra starts that day.</td>
+</tr>
+<tr>
+<td><code>usage.starts.days[].extraStartsUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Their price.</td>
+</tr>
+<tr>
+<td><code>usage.starts.enforced</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the quota refuses or charges your creates. false: it is shown before it takes effect, so you can see your starts and set <code>extraStarts</code>; until then no create is refused or charged by it (<code>max</code> and <code>nextStartUSD</code> are what applies once it does). Absent from older servers: enforced.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraDay</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Paid extra starts in the UTC day so far (from 00:00 UTC).</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraDayCapUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The daily spending limit on extra starts (<code>limits.extraStartsDailyCapUSD</code>); absent: none.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraDayUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Their price.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraMonth</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>Paid extra starts this month (UTC).</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraMonthUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Their price.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraStartUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The plan's price of an extra start, whatever windows it is over, charged once. It applies only in windows that charge (<code>charge</code>); with none, nothing is charged whatever it is.</td>
+</tr>
+<tr>
+<td><code>usage.starts.extraStarts</code></td>
+<td><code>enum: pay, fail</code></td>
+<td>Yes</td>
+<td>The org's setting (<code>limits.extraStarts</code>).</td>
+</tr>
+<tr>
+<td><code>usage.starts.nextStartUSD</code></td>
+<td><code>number,null</code></td>
+<td>Yes</td>
+<td>What the org's next create would cost: 0 when included; null when it would be refused.</td>
+</tr>
+<tr>
+<td><code>usage.starts.startsMonth</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Every sandbox create of the org this month, extra or not; absent when not known.</td>
+</tr>
+<tr>
+<td><code>usage.starts.unlimited</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the plan has no start quota (Enterprise): <code>windows</code> are the UTC day, hour and minute with the org's creates in each (<code>used</code>) and no limit (<code>included</code> 0, no <code>max</code>, nothing charged). Shown to instabox admins while the plans' quotas are a preview. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>The plan's windows with included creates, the day first.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].calendar</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>Whether the window is a calendar UTC day (counted from 00:00 UTC, reset at midnight UTC) rather than sliding: true on <code>day</code>. Absent from older servers, whose day was the last 24 hours.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].charge</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>Whether a create past <code>included</code> is a paid extra start rather than refused.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].freesAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>While the window is full (<code>used</code> at <code>max</code>): when a create can be made again (the day's: the next 00:00 UTC).</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].included</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The creates the plan includes in the window.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].max</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>The most creates the window allows: <code>included</code> when it does not charge or extra starts fail; when it charges and the org pays, the plan's most with extra starts (<code>maxWhenCharging</code>). Absent: no limit, every create past <code>included</code> being a paid extra start.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].used</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The org's creates in the window, extra starts included.</td>
+</tr>
+<tr>
+<td><code>usage.starts.windows[].window</code></td>
+<td><code>enum: day, hour, minute</code></td>
+<td>Yes</td>
+<td>The UTC day so far (from 00:00 UTC, reset at midnight UTC), or the last 60 minutes or 60 seconds.</td>
+</tr>
+<tr>
+<td><code>usage.storageComputedAt</code></td>
+<td><code>string,null (date-time)</code></td>
+<td>Yes</td>
+<td>Deprecated: always null.</td>
+</tr>
+<tr>
+<td><code>usage.storageGiBHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>Allocated disk (<code>/data</code>) of the paid sandboxes (less <code>freeDiskGiBPerSandbox</code> each, 0 by default) beyond the plan's <code>includedDiskGiB</code> each hour, in GiB-hours.</td>
+</tr>
+<tr>
+<td><code>usage.storageUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.storedBytes</code></td>
+<td><code>integer,null (int64)</code></td>
+<td>Yes</td>
+<td>Deprecated: always null. Storage is billed on allocated disk, not stored bytes; use <code>billableDiskGiB</code>.</td>
+</tr>
+<tr>
+<td><code>usage.usageCreditsUSD</code></td>
+<td><code>number</code></td>
+<td>No</td>
+<td>The part of creditsUsedUSD that paid usage beyond the allowance this month (not a plan fee); threshold billing charges overageUSD less chargedUSD and it.</td>
+</tr>
+<tr>
+<td><code>usage.vcpuHours</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>usage.vcpuUSD</code></td>
+<td><code>number</code></td>
+<td>Yes</td>
+<td>The vCPU part of compute.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="400-bad_request-invalid-input-or-missing-idempotency-key-unknown_field-a-body-key-that-is-no-field-of-the-request39s-schema-create-fork-restore-start-stop-suspend-resume-wake-and-patch-of-a-sandbox-the-message-names-it-and-the-closest-known-field-did-you-mean-quottemplateidquot-and-lists-the-known-ones-nothing-is-changed-spec_not_allowed-sandbox-sizes-are-fixed-4-vcpus-8-gib-memory-by-default-limitsmachinespec-and-the-request-names-another-size-create-create-from-a-snapshot-or-someone-other-than-an-admin-tries-to-grow-the-disk-of-a-free-sandbox-or-of-a-sandbox-whose-owner-may-not-resize-disks-on-patch-v1machines123id125-it-is-also-a-vcpusmemmib-size-the-workspace39s-plan-does-not-offer-the-message-lists-the-plan39s-sizes-or-any-new-size-for-a-free-sandbox-whose-size-is-fixed-the-message-gives-the-size-the-sandbox-gets-leaving-the-size-fields-out-always-works-invalid_guest_user-a-create39s-guestuser-is-not-a-valid-linux-user-name-or-is-reserved-root-instabox-the-debian-base-system39s-users-and-groups-such-as-sudo-systemd--vault_unavailable-503-a-vault-item-was-sealed-under-a-master-key-this-server-does-not-have-docsvaultmd-1" class="status" data-status="4xx">400: <code>bad_request</code>: invalid input or missing Idempotency-Key. <code>unknown_field</code>: a body key that is no field of the request's schema (create, fork, restore, start, stop, suspend, resume, wake and <code>PATCH</code> of a sandbox); the message names it and the closest known field (<code>did you mean &amp;quot;templateId&amp;quot;?</code>) and lists the known ones. Nothing is changed. <code>spec_not_allowed</code>: sandbox sizes are fixed (4 vCPUs, 8 GiB memory by default; <code>limits.machineSpec</code>) and the request names another size (create, create from a snapshot), or someone other than an admin tries to grow the disk of a free sandbox or of a sandbox whose owner may not resize disks. On <code>PATCH /v1/machines/&amp;#123;id&amp;#125;</code> it is also a <code>vcpus</code>/<code>memMiB</code> size the workspace's plan does not offer (the message lists the plan's sizes) or any new size for a free sandbox, whose size is fixed. The message gives the size the sandbox gets; leaving the size fields out always works. <code>invalid_guest_user</code>: a create's <code>guestUser</code> is not a valid Linux user name or is reserved (<code>root</code>, <code>instabox</code>, the Debian base system's users and groups such as <code>sudo</code>, <code>systemd-*</code>). <code>vault_unavailable</code> (503): a Vault item was sealed under a master key this server does not have (docs/vault.md)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-a-credential-401-has-its-own-code-missing_key-malformed_key-invalid_key-expired_key-revoked_key-or-session_expired-with-hint-and-docs-older-servers-sent-unauthenticated-api_key_expired-or-api_key_revoked-other-401s-refresh-tokens-tickets-are-unauthenticated-for-a-missing-or-bad-api-key-or-access-token-the-message-ends-with-how-to-get-a-key-session-and-refresh-token-401s-say-to-sign-in-again-instead-for-example-create-an-api-key-at-httpsdashboardinstaboxshapi-keys-and-send-it-as-quotauthorization-bearer-ltkeygtquot-or-quotx-api-key-ltkeygtquot-2" class="status" data-status="4xx">401: A credential 401 has its own code: <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code> or <code>session_expired</code>, with <code>hint</code> and <code>docs</code> (older servers sent <code>unauthenticated</code>, <code>api_key_expired</code> or <code>api_key_revoked</code>). Other 401s (refresh tokens, tickets) are <code>unauthenticated</code>. For a missing or bad API key or access token the message ends with how to get a key (session and refresh-token 401s say to sign in again instead), for example <code>create an API key at https://dashboard.instabox.sh/api-keys and send it as &amp;quot;Authorization: Bearer &amp;lt;key&amp;gt;&amp;quot; or &amp;quot;X-API-Key: &amp;lt;key&amp;gt;&amp;quot;</code></h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="403-permission_denied-the-user-is-not-allowed-not-on-the-allowlist-or-not-the-owner-or-an-api-key-was-used-where-only-a-sign-in-session-is-missing_scope-the-api-key-lacks-the-route39s-scope-requiredscopes-names-it-older-servers-sent-insufficient_scope" class="status" data-status="4xx">403: <code>permission_denied</code>: the user is not allowed (not on the allowlist, or not the owner), or an API key was used where only a sign-in session is; <code>missing_scope</code>: the API key lacks the route's scope (<code>requiredScopes</code> names it; older servers sent <code>insufficient_scope</code>)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="404-not_found-no-such-resource-also-for-deleted-sandboxes-1" class="status" data-status="4xx">404: <code>not_found</code>: no such resource (also for deleted sandboxes)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+</main></div>
+<script src="../assets/search.js" defer></script></body></html>

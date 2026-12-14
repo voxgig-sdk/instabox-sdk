@@ -1,0 +1,346 @@
+# Entity: port
+
+main: kit: entity: port: {
+
+  alias: field: {}
+
+  fields: {
+    access: {
+      h: "Access"
+      n: "access"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "`public`: anyone with the URL."
+      t: "`$STRING`"
+    }
+    address: {
+      h: "Address"
+      n: "address"
+      r: false
+      sh: "`tcp` only: the TLS endpoint `host:port`; the client must send the host as SNI."
+      t: "`$STRING`"
+    }
+    createdAt: {
+      fo: "date-time"
+      h: "Created At"
+      n: "createdAt"
+      r: true
+      t: "`$STRING`"
+    }
+    expiresAt: {
+      de: true
+      h: "Expires At"
+      n: "expiresAt"
+      r: false
+      sh: "Always null (public ports do not expire); kept for older in-guest instabox-port agents."
+      t: "`$NULL`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "The publication's ID; a new one after an unpublish, an access change or a token rotation."
+      t: "`$STRING`"
+    }
+    machineId: {
+      h: "Machine Id"
+      n: "machineId"
+      r: true
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "Omitted: the current name, or \"Port N\" for a new port."
+      t: "`$STRING`"
+    }
+    port: {
+      h: "Port"
+      n: "port"
+      r: true
+      sh: "Desktop port 5901 and Orca port 6768 (plus the configured Orca port) are reserved."
+      t: "`$INTEGER`"
+    }
+    protocol: {
+      h: "Protocol"
+      n: "protocol"
+      r: false
+      sh: "`http`: an HTTPS URL."
+      t: "`$STRING`"
+    }
+    rotateToken: {
+      h: "Rotate Token"
+      n: "rotateToken"
+      r: false
+      sh: "With a private port: a new token, returned in the response; connections that used the old one close."
+      t: "`$BOOLEAN`"
+    }
+    token: {
+      h: "Token"
+      n: "token"
+      r: false
+      sh: "A private port's token (`ibp_...`), only in the publish response that created or rotated it."
+      t: "`$STRING`"
+    }
+    tokenUrl: {
+      fo: "uri"
+      h: "Token Url"
+      n: "tokenUrl"
+      r: false
+      sh: "`url` with `?_token=<token>`: the link to share."
+      t: "`$STRING`"
+    }
+    url: {
+      fo: "uri"
+      h: "Url"
+      n: "url"
+      r: true
+      sh: "`https://<port>-<sandbox>.<domain>` for `http`, `tls://<address>` for `tcp`."
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "port"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "access"
+            "name"
+            "port"
+            "protocol"
+            "rotateToken"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/ports"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/ports"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "ports"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}/ports"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/ports"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "ports"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.ports`"
+          }
+        }
+        {
+          co: {
+            id: "GET /v1/ports"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          m: "GET"
+          o: "/v1/ports"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "ports"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.ports`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /v1/machines/{id}/ports/{port}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "port"
+                r: true
+                t: "`$INTEGER`"
+              }
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/v1/machines/{id}/ports/{port}"
+          q: {
+            exist: [
+              "id"
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+              port: "id"
+            }
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "ports"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") }]
+    ]
+  }
+
+}

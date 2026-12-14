@@ -1,0 +1,20 @@
+$kind: http-request
+id: fae19db6-78f8-536c-831b-9c6debd2fee3
+description: |-
+  The `suspend` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", "idempotency_key": "idempotency_key", $action: "suspend" })`
+url: "{{base}}/v1/machines/:id/suspend"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: "{}"
+order: 20000

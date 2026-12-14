@@ -1,0 +1,23 @@
+$kind: collection
+id: "79f61b5b-c46a-5c3e-abd0-ec26b0d7ee0e"
+description: |-
+  One delivery of an event to a webhook endpoint, with its attempts. The retry action sends a finished delivery once more.
+
+  The **delivery** entity, which belongs to a org and a webhook. Its requests address one record by `{{delivery_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `attemptLog` | array | yes |  |
+  | `attempts` | integer | yes |  |
+  | `createdAt` | string | yes |  |
+  | `eventId` | string | yes |  |
+  | `eventType` | string | yes |  |
+  | `id` | string | yes |  |
+  | `lastAttemptAt` | string |  |  |
+  | `lastError` | string |  |  |
+  | `lastStatus` | integer |  |  |
+  | `nextAttemptAt` | string |  |  |
+  | `payload` | object | yes |  |
+  | `retryable` | boolean | yes |  |
+  | `state` | string | yes |  |
+order: 7000

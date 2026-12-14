@@ -1,0 +1,27 @@
+$kind: collection
+id: baa2c1d9-49cc-5070-a59c-ece445d4c48e
+description: |-
+  One sandbox's compute, disk and egress use and list price over a time window, deleted sandboxes included.
+
+  The **usage_machine** entity. Its requests address one record by `{{usage_machine_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `computeUSD` | number | yes |  |
+  | `deletedAt` | string |  |  |
+  | `diskGiBSeconds` | integer | yes |  |
+  | `diskUSD` | number | yes |  |
+  | `egressBytes` | integer | yes |  |
+  | `egressUSD` | number | yes |  |
+  | `free` | boolean | yes |  |
+  | `gpuSeconds` | integer |  |  |
+  | `gpuType` | string |  |  |
+  | `gpuUSD` | number |  |  |
+  | `gpus` | integer |  |  |
+  | `id` | string | yes |  |
+  | `memGiBSeconds` | number | yes |  |
+  | `metadata` | object | yes |  |
+  | `name` | string | yes |  |
+  | `runningSeconds` | integer | yes |  |
+  | `vcpuSeconds` | integer | yes |  |
+order: 38000

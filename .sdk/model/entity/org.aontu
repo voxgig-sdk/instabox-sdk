@@ -1,0 +1,263 @@
+# Entity: org
+
+main: kit: entity: org: {
+
+  alias: field: {}
+
+  fields: {
+    allowedSpecs: {
+      h: "Allowed Specs"
+      n: "allowedSpecs"
+      r: false
+      sh: "The sizes that may be created in the org, the default first (its plan's, then any an admin granted the org)."
+      t: "`$ARRAY`"
+    }
+    billing: {
+      h: "Billing"
+      n: "billing"
+      r: false
+      sh: "The org's Stripe subscription (docs/pricing.md); absent when it never had one."
+      t: "`$OBJECT`"
+    }
+    cardMissingAt: {
+      fo: "date-time"
+      h: "Card Missing At"
+      n: "cardMissingAt"
+      r: false
+      sh: "Set while a workspace has no card on file."
+      t: "`$STRING`"
+    }
+    createdAt: {
+      fo: "date-time"
+      h: "Created At"
+      n: "createdAt"
+      r: true
+      t: "`$STRING`"
+    }
+    disabledAt: {
+      fo: "date-time"
+      h: "Disabled At"
+      n: "disabledAt"
+      r: false
+      sh: "Set while the workspace cannot be used: its plan ended (cancelled, unpaid, or its credits ran out)."
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    kind: {
+      h: "Kind"
+      n: "kind"
+      r: true
+      sh: "`personal`: the account's own org, made when it signed up, on any tier but with no other members: it takes no invites."
+      t: "`$STRING`"
+    }
+    limits: {
+      h: "Limits"
+      n: "limits"
+      r: false
+      t: "`$OBJECT`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: true
+      t: "`$STRING`"
+    }
+    personal: {
+      h: "Personal"
+      n: "personal"
+      r: true
+      sh: "`kind` is `personal`."
+      t: "`$BOOLEAN`"
+    }
+    purgeAt: {
+      fo: "date-time"
+      h: "Purge At"
+      n: "purgeAt"
+      r: false
+      sh: "Set on a disabled workspace: when its sandboxes and snapshots are deleted."
+      t: "`$STRING`"
+    }
+    role: {
+      h: "Role"
+      n: "role"
+      r: false
+      sh: "Your role in the org."
+      t: "`$STRING`"
+    }
+    tier: {
+      h: "Tier"
+      n: "tier"
+      r: true
+      t: "`$STRING`"
+    }
+    usage: {
+      h: "Usage"
+      n: "usage"
+      r: false
+      sh: "The org's usage this calendar month (UTC) as the hourly rating job priced it: running time by sandbox size, the allocated disk (`/data`) of the paid sandboxes beyond the plan's included disk, and egress beyond the plan's free egress a…"
+      t: "`$OBJECT`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "org"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/orgs"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          m: "GET"
+          o: "/v1/orgs"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "orgs"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.orgs`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/orgs/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "period"
+                or: "period"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/orgs/{id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "orgs"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          bf: [
+            "name"
+          ]
+          co: {
+            id: "PATCH /v1/orgs/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/v1/orgs/{id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "orgs"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

@@ -1,0 +1,26 @@
+# BasicExportSourceFlow
+
+main: kit: flow: BasicExportSourceFlow:
+{
+  entity: "export_source",
+  kind: "basic",
+  name: "BasicExportSourceFlow",
+  step: [
+    {
+      m: {
+        org_id: "org01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "export_source_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicExportSourceFlow"
+}

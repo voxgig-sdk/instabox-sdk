@@ -1,0 +1,31 @@
+$kind: collection
+id: "3690ffa6-2a02-5236-affe-3033621432b5"
+description: |-
+  A saved copy of a sandbox's system files and storage, to create or restore sandboxes from.
+
+  The **snapshot** entity, which belongs to a machine. Its requests address one record by `{{snapshot_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `createdAt` | string | yes |  |
+  | `dataSizeBytes` | integer |  |  |
+  | `defaultSpec` | any |  |  |
+  | `description` | string |  |  |
+  | `error` | string |  |  |
+  | `exclusiveBytes` | integer |  |  |
+  | `forFork` | boolean |  |  |
+  | `guestUser` | string |  |  |
+  | `id` | string | yes |  |
+  | `name` | string | yes |  |
+  | `orgId` | string | yes |  |
+  | `publishedAt` | string |  |  |
+  | `publisherLogin` | string |  |  |
+  | `rootOnly` | boolean |  |  |
+  | `rootSizeBytes` | integer | yes |  |
+  | `sizeLocked` | boolean |  |  |
+  | `sourceMachineId` | string | yes |  |
+  | `sourceSnapshotSeq` | integer | yes |  |
+  | `status` | string | yes |  |
+  | `template` | object | yes |  |
+  | `visibility` | string |  |  |
+order: 12000

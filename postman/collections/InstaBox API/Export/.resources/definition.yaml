@@ -1,0 +1,25 @@
+$kind: collection
+id: a4335b38-f7dc-5f99-9b20-92c24281a3b4
+description: |-
+  An archive of a sandbox's or a snapshot's /data: create starts one, load reads its progress, and the download action reads the archive once it is ready.
+
+  The **export** entity, which belongs to a org. Its requests address one record by `{{export_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `bytes` | integer | yes |  |
+  | `createdAt` | string | yes |  |
+  | `error` | string |  |  |
+  | `expiresAt` | string |  |  |
+  | `fileName` | string | yes |  |
+  | `id` | string | yes |  |
+  | `machineId` | string |  |  |
+  | `name` | string | yes |  |
+  | `orgId` | string | yes |  |
+  | `readyAt` | string |  |  |
+  | `requestedBy` | integer |  |  |
+  | `savedAt` | string |  |  |
+  | `sha256` | string |  |  |
+  | `snapshotId` | string |  |  |
+  | `status` | string | yes |  |
+order: 9000

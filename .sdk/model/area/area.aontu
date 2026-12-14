@@ -1,0 +1,6 @@
+# Areas
+
+main: kit: area: {
+  github: { segment: "github" }
+  oom: { segment: "oom" }
+}

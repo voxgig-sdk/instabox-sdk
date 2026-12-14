@@ -1,0 +1,15 @@
+$kind: http-request
+id: "75fc3927-6dcc-5f4c-bf74-3c9c6b755fa7"
+description: |-
+  The `regenerate` action of **invite_code**, a route of its `update` operation.
+
+  SDK: `client.InviteCode().update({ "org_id": "org_id", $action: "regenerate" })`
+url: "{{base}}/v1/orgs/:id/invite-code/regenerate"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this invite_code belongs to.
+order: 2000

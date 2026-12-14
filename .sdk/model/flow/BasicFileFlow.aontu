@@ -1,0 +1,60 @@
+# BasicFileFlow
+
+main: kit: flow: BasicFileFlow:
+{
+  entity: "file",
+  kind: "basic",
+  name: "BasicFileFlow",
+  step: [
+    {
+      m: {
+        snapshot_id: "snapshot01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "file_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      a: false,
+      i: {
+        ref: "file_ref01",
+        srcdatavar: "file_ref01_data",
+        suffix: "_up0",
+        textfield: "content"
+      }
+
+      o: "update",
+      s: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-file_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "file_ref01",
+        srcdatavar: "file_ref01_data",
+        suffix: "_dt0"
+      }
+
+      m: {
+        id: "file01"
+      }
+
+      o: "load"
+    }
+  ],
+  "key$": "BasicFileFlow"
+}

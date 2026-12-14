@@ -1,0 +1,25 @@
+$kind: collection
+id: d3f9b3dd-25b2-5dc3-8b53-d95eb5ddd7a6
+description: |-
+  A sample of a sandbox's CPU, memory, network and disk use, taken every 30 seconds.
+
+  The **machine_metric** entity, which belongs to a machine. Its requests address one record by `{{machine_metric_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `cpuCount` | integer | yes |  |
+  | `cpuUsedPct` | number | yes |  |
+  | `diskReadBytesPerSec` | number |  |  |
+  | `diskTotal` | integer | yes |  |
+  | `diskUsed` | integer |  |  |
+  | `diskWriteBytesPerSec` | number |  |  |
+  | `gpuCount` | integer |  |  |
+  | `gpuMemTotal` | integer |  |  |
+  | `gpuMemUsed` | integer |  |  |
+  | `gpuUsedPct` | number |  |  |
+  | `memTotal` | integer | yes |  |
+  | `memUsed` | integer | yes |  |
+  | `netInBytesPerSec` | number |  |  |
+  | `netOutBytesPerSec` | number |  |  |
+  | `timestamp` | string | yes |  |
+order: 23000

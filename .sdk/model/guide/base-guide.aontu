@@ -1,0 +1,1153 @@
+# Generated from the API definition and overwritten on every build: do not
+# edit this file. Put customizations in the guide entry file, which includes
+# this one and overrides its defaults:
+#   guide.aontu
+
+guide: {
+  metrics: count: entity: 61
+  metrics: count: path: 160
+  metrics: count: method: 196
+
+  entity: activity_lease: {
+    path: "/v1/machines/{id}/activity-leases/{leaseID}": {
+      rename: param: "id": *"machine_id"
+      rename: param: "leaseID": *"id"
+      op: remove: method: *DELETE
+      op: update: method: *PUT
+    }
+  }
+
+  entity: agent_claim: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/auth/agent/claim": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.scopes`")|top
+    }
+  }
+
+  entity: agent_register: {
+    path: "/v1/auth/agent": {
+      op: create: method: *POST
+    }
+    path: "/v1/auth/agent/token": {
+      action: "token": {}
+      op: create: method: *POST
+    }
+  }
+
+  entity: app: {
+    path: "/v1/machines/{id}/app": {
+      rename: param: "id": *"machine_id"
+      op: load: method: *GET
+    }
+    path: "/v1/orgs/{id}/oauth/apps": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "id": *"org_id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+      op: create: transform: res: *("`body.app`")|top
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.apps`")|top
+    }
+    path: "/v1/orgs/{id}/oauth/apps/{appId}": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "appId": *"id"
+      rename: param: "id": *"org_id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: patch: active: *false
+      op: patch: method: *PATCH
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+    path: "/v1/orgs/{id}/oauth/apps/{appId}/invalidate": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "invalidate": {}
+      rename: param: "appId": *"id"
+      rename: param: "id": *"org_id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+  }
+
+  entity: app_template: {
+    path: "/v1/app-templates": {
+      op: list: method: *GET
+    }
+  }
+
+  entity: auth: {
+    path: "/auth/cli/provider-choice": {
+      action: "cli_provider_choice": {}
+      op: load: method: *GET
+    }
+    path: "/auth/github/callback": {
+      op: load: method: *GET
+    }
+    path: "/auth/google/callback": {
+      action: "google": {}
+      op: load: method: *GET
+    }
+    path: "/auth/google/complete": {
+      action: "google_complete": {}
+      op: load: method: *GET
+    }
+    path: "/auth/notice": {
+      action: "notice": {}
+      op: load: method: *GET
+    }
+    path: "/auth/workos/callback": {
+      action: "workos": {}
+      op: load: method: *GET
+    }
+    path: "/v1/auth/cli/request": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: load: active: *false
+      op: load: method: *GET
+    }
+    path: "/v1/auth/logout": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "logout": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/auth/refresh": {
+      action: "refresh": {}
+      op: create: method: *POST
+    }
+  }
+
+  entity: cli: {
+    path: "/auth/cli/start": {
+      action: "start": {}
+      op: load: method: *GET
+    }
+    path: "/v1/auth/cli/authorize": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "authorize": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+  }
+
+  entity: delivery: {
+    path: "/v1/orgs/{id}/webhooks/{webhookId}/deliveries": {
+      rename: param: "id": *"org_id"
+      rename: param: "webhookId": *"webhook_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.items`")|top
+      op: list: transform: page: cursor: *("`body.nextCursor`")|top
+    }
+    path: "/v1/orgs/{id}/webhooks/{webhookId}/deliveries/{deliveryId}/retry": {
+      action: "retry": {}
+      rename: param: "deliveryId": *"id"
+      rename: param: "id": *"org_id"
+      rename: param: "webhookId": *"webhook_id"
+      op: create: method: *POST
+    }
+  }
+
+  entity: device_start: {
+    path: "/v1/auth/device": {
+      op: create: method: *POST
+    }
+  }
+
+  entity: discord: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/me/discord": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: load: active: *false
+      op: load: method: *GET
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: exec_history_entry: {
+    path: "/v1/machines/{id}/history": {
+      rename: param: "id": *"machine_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.commands`")|top
+      op: list: transform: page: cursor: *("`body.nextCursor`")|top
+    }
+    path: "/v1/machines/{id}/history/{execId}": {
+      rename: param: "execId": *"exec_id"
+      rename: param: "id": *"machine_id"
+      op: load: method: *GET
+    }
+  }
+
+  entity: export: {
+    path: "/v1/exports/{id}": {
+      op: load: method: *GET
+    }
+    path: "/v1/exports/{id}/download": {
+      action: "download": {}
+      action: "download": binary: {}
+      op: load: method: *GET
+    }
+  }
+
+  entity: feedback_report: {
+    path: "/v1/feedback": {
+      op: create: method: *POST
+    }
+  }
+
+  entity: file: {
+    path: "/v1/images/{id}/files": {
+      # Left out by guide: leave (deprecated). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "id": *"image_id"
+      # Left out by guide: leave (deprecated). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.entries`")|top
+    }
+    path: "/v1/machines/{id}/files": {
+      rename: param: "id": *"machine_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.entries`")|top
+      op: update: method: *PUT
+    }
+    path: "/v1/machines/{id}/files/upload-url": {
+      action: "upload_url": {}
+      rename: param: "id": *"machine_id"
+      op: create: method: *POST
+    }
+  }
+
+  entity: get_me: {
+    path: "/v1/me": {
+      op: load: method: *GET
+    }
+    path: "/v1/me/terms": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "terms": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: update: active: *false
+      op: update: method: *PUT
+    }
+  }
+
+  entity: git_hub: {
+    path: "/auth/github/login": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: google: {
+    path: "/auth/google/login": {
+      action: "login": {}
+      op: load: method: *GET
+    }
+  }
+
+  entity: gpu_queue: {
+    path: "/v1/gpu-queue": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.entries`")|top
+      op: list: transform: page: cursor: *("`body.nextCursor`")|top
+    }
+    path: "/v1/gpu-queue/{id}": {
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: grant: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/orgs/{id}/oauth/grants": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "id": *"org_id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.grants`")|top
+    }
+    path: "/v1/orgs/{id}/oauth/grants/{grantId}": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "grantId": *"id"
+      rename: param: "id": *"org_id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: identity: {
+    path: "/v1/orgs/{id}/identities": {
+      rename: param: "id": *"org_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.items`")|top
+    }
+    path: "/v1/orgs/{id}/identities/{name}": {
+      rename: param: "id": *"org_id"
+      rename: param: "name": *"id"
+      op: remove: method: *DELETE
+      op: update: method: *PUT
+    }
+  }
+
+  entity: image: {
+    # Left out by guide: leave (deprecated). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/images": {
+      # Left out by guide: leave (deprecated). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (deprecated). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.images`")|top
+    }
+    path: "/v1/images/{id}": {
+      # Left out by guide: leave (deprecated). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (deprecated). Set `active: true` on it in guide.aontu to generate it.
+      op: load: active: *false
+      op: load: method: *GET
+      # Left out by guide: leave (deprecated). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+    path: "/v1/machines/{id}/images": {
+      # Left out by guide: leave (deprecated). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "id": *"machine_id"
+      # Left out by guide: leave (deprecated). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+  }
+
+  entity: installation: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/orgs/{id}/github/installations": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "github_installation": {}
+      rename: param: "id": *"org_id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.installations`")|top
+    }
+    path: "/v1/orgs/{id}/github/installations/{installationId}": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "id": *"org_id"
+      rename: param: "installationId": *"id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: invite: {
+    path: "/v1/orgs/{id}/invites": {
+      rename: param: "id": *"org_id"
+      op: create: method: *POST
+      op: list: method: *GET
+      op: list: transform: res: *("`body.invites`")|top
+    }
+    path: "/v1/orgs/{id}/invites/{inviteId}": {
+      rename: param: "id": *"org_id"
+      rename: param: "inviteId": *"id"
+      op: remove: method: *DELETE
+    }
+    path: "/v1/orgs/{id}/invites/{inviteId}/resend": {
+      action: "resend": {}
+      rename: param: "id": *"org_id"
+      rename: param: "inviteId": *"id"
+      op: create: method: *POST
+    }
+  }
+
+  entity: invite_code: {
+    path: "/v1/orgs/{id}/invite-code": {
+      rename: param: "id": *"org_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.redeemers`")|top
+    }
+  }
+
+  entity: job: {
+    path: "/v1/orgs/{id}/github/jobs": {
+      action: "github_job": {}
+      rename: param: "id": *"org_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.jobs`")|top
+      op: list: transform: page: more: *("`body.hasMore`")|top
+    }
+    path: "/v1/orgs/{id}/github/jobs/{job}": {
+      rename: param: "id": *"org_id"
+      rename: param: "job": *"id"
+      op: load: method: *GET
+      op: load: transform: res: *("`body.job`")|top
+    }
+  }
+
+  entity: key: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/keys": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.keys`")|top
+    }
+    path: "/v1/keys/{id}": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+    path: "/v1/orgs/{id}/keys": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "id": *"org_id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.keys`")|top
+    }
+    path: "/v1/orgs/{id}/keys/{keyId}": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "id": *"org_id"
+      rename: param: "keyId": *"id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: mac_queue: {
+    path: "/v1/mac-queue/{id}": {
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: machine: {
+    path: "/v1/machines": {
+      op: create: method: *POST
+      op: create: transform: res: *("`body.machine`")|top
+      op: list: method: *GET
+      op: list: transform: res: *("`body.machines`")|top
+      op: list: transform: page: cursor: *("`body.nextCursor`")|top
+    }
+    path: "/v1/machines/{id}": {
+      op: load: method: *GET
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+      op: remove: transform: res: *("`body.machine`")|top
+    }
+    path: "/v1/machines/{id}/access": {
+      action: "access": {}
+      op: create: method: *POST
+    }
+    path: "/v1/machines/{id}/app/open": {
+      action: "app_open": {}
+      op: create: method: *POST
+    }
+    path: "/v1/machines/{id}/app/retry": {
+      action: "app_retry": {}
+      op: create: method: *POST
+    }
+    path: "/v1/machines/{id}/connection-info": {
+      action: "connection_info": {}
+      op: load: method: *GET
+    }
+    path: "/v1/machines/{id}/connections": {
+      action: "connections": {}
+      op: create: method: *POST
+    }
+    path: "/v1/machines/{id}/desktop": {
+      action: "desktop": {}
+      op: create: method: *POST
+    }
+    path: "/v1/machines/{id}/desktop/stream": {
+      action: "desktop_stream": {}
+      action: "stream": {}
+      op: create: method: *POST
+      op: remove: method: *DELETE
+    }
+    path: "/v1/machines/{id}/desktop/stream/state": {
+      action: "desktop_stream_state": {}
+      op: load: method: *GET
+    }
+    path: "/v1/machines/{id}/desktop/watch": {
+      action: "desktop_watch": {}
+      op: load: method: *GET
+    }
+    path: "/v1/machines/{id}/disk": {
+      action: "disk": {}
+      op: load: method: *GET
+    }
+    path: "/v1/machines/{id}/exec": {
+      action: "exec": {}
+      op: create: method: *POST
+    }
+    path: "/v1/machines/{id}/files/content": {
+      action: "file_content": {}
+      action: "file_content": binary: {}
+      op: load: method: *GET
+    }
+    path: "/v1/machines/{id}/fork": {
+      action: "fork": {}
+      op: create: method: *POST
+      op: create: transform: res: *("`body.machine`")|top
+    }
+    path: "/v1/machines/{id}/logs": {
+      action: "log": {}
+      op: list: method: *GET
+      op: list: transform: res: *("`body.operations`")|top
+      op: list: transform: page: cursor: *("`body.cursor`")|top
+    }
+    path: "/v1/machines/{id}/orca-connections": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "orca_connections": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/machines/{id}/port-agent": {
+      action: "port_agent": {}
+      op: create: method: *POST
+    }
+    path: "/v1/machines/{id}/restore": {
+      action: "restore": {}
+      op: create: method: *POST
+      op: create: transform: res: *("`body.machine`")|top
+    }
+    path: "/v1/machines/{id}/resume": {
+      action: "resume": {}
+      op: create: method: *POST
+      op: create: transform: res: *("`body.machine`")|top
+    }
+    path: "/v1/machines/{id}/start": {
+      action: "start": {}
+      op: create: method: *POST
+      op: create: transform: res: *("`body.machine`")|top
+    }
+    path: "/v1/machines/{id}/stop": {
+      action: "stop": {}
+      op: create: method: *POST
+      op: create: transform: res: *("`body.machine`")|top
+    }
+    path: "/v1/machines/{id}/suspend": {
+      action: "suspend": {}
+      op: create: method: *POST
+      op: create: transform: res: *("`body.machine`")|top
+    }
+    path: "/v1/machines/{id}/terminal": {
+      action: "terminal": {}
+      op: load: method: *GET
+    }
+    path: "/v1/machines/{id}/usage": {
+      action: "usage": {}
+      op: load: method: *GET
+    }
+    path: "/v1/machines/{id}/vault": {
+      action: "vault": {}
+      rename: param: "id": *"machine_id"
+      op: create: method: *POST
+      op: load: method: *GET
+    }
+    path: "/v1/machines/{id}/vnc": {
+      action: "vnc": {}
+      op: load: method: *GET
+    }
+    path: "/v1/machines/{id}/wake": {
+      action: "wake": {}
+      op: create: method: *POST
+    }
+  }
+
+  entity: machine_identity: {
+    path: "/v1/machines/{id}/identities": {
+      rename: param: "id": *"machine_id"
+      op: load: method: *GET
+      op: update: method: *PUT
+    }
+  }
+
+  entity: machine_metric: {
+    path: "/v1/machines/{id}/metrics": {
+      rename: param: "id": *"machine_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.metrics`")|top
+    }
+  }
+
+  entity: machine_secret: {
+    path: "/v1/machines/{id}/secrets": {
+      rename: param: "id": *"machine_id"
+      op: create: method: *POST
+      op: load: method: *GET
+      op: patch: method: *PATCH
+    }
+  }
+
+  entity: mcp: {
+    path: "/.well-known/oauth-protected-resource/mcp": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: member: {
+    path: "/v1/orgs/{id}/members": {
+      rename: param: "id": *"org_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.members`")|top
+    }
+    path: "/v1/orgs/{id}/members/{userId}": {
+      rename: param: "id": *"org_id"
+      rename: param: "userId": *"id"
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: o_auth: {
+    path: "/oauth/authorize": {
+      action: "authorize": {}
+      op: load: method: *GET
+    }
+    path: "/oauth/register": {
+      action: "register": {}
+      op: create: method: *POST
+    }
+    path: "/oauth/revoke": {
+      action: "revoke": {}
+      op: create: method: *POST
+    }
+    path: "/v1/oauth/authorize": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.workspaces`")|top
+    }
+  }
+
+  entity: oauth_authorization_server: {
+    path: "/.well-known/oauth-authorization-server": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: oauth_protected: {
+    path: "/.well-known/oauth-protected-resource": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: oom_claim: {
+    path: "/v1/machines/{id}/oom/claim": {
+      rename: param: "id": *"machine_id"
+      op: create: method: *POST
+      op: create: transform: res: *("`body.oomKill`")|top
+    }
+  }
+
+  entity: open_api: {
+    path: "/v1/openapi.json": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: operation: {
+    path: "/v1/operations/{id}": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: orca_key: {
+    path: "/v1/orca/keys": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.keys`")|top
+    }
+  }
+
+  entity: org: {
+    path: "/v1/orgs": {
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+      op: create: transform: res: *("`body.org`")|top
+      op: list: method: *GET
+      op: list: transform: res: *("`body.orgs`")|top
+    }
+    path: "/v1/orgs/move-personal": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "move_personal": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}": {
+      op: load: method: *GET
+      op: patch: method: *PATCH
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+    path: "/v1/orgs/{id}/billing": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: patch: active: *false
+      op: patch: method: *PATCH
+    }
+    path: "/v1/orgs/{id}/billing/change-preview": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing_change_preview": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: load: active: *false
+      op: load: method: *GET
+    }
+    path: "/v1/orgs/{id}/billing/checkout": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing_checkout": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+      op: create: transform: res: *("`body.org`")|top
+    }
+    path: "/v1/orgs/{id}/billing/credits/subscribe": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing_credit_subscribe": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}/billing/move-personal": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing_move_personal": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}/billing/plan": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing_plan": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}/billing/portal": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing_portal": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}/billing/subscription": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing_subscription": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+    path: "/v1/orgs/{id}/billing/subscription/resume": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing_subscription_resume": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}/billing/topup": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "billing_topup": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: load: active: *false
+      op: load: method: *GET
+    }
+    path: "/v1/orgs/{id}/github/stats": {
+      action: "github_stat": {}
+      op: list: method: *GET
+      op: list: transform: res: *("`body.buckets`")|top
+    }
+    path: "/v1/orgs/{id}/invite-code/regenerate": {
+      action: "invite_code_regenerate": {}
+      op: create: method: *POST
+    }
+  }
+
+  entity: org_export: {
+    path: "/v1/orgs/{id}/exports": {
+      rename: param: "id": *"org_id"
+      op: create: method: *POST
+      op: list: method: *GET
+      op: list: transform: res: *("`body.sources`")|top
+    }
+  }
+
+  entity: port: {
+    path: "/v1/machines/{id}/ports": {
+      rename: param: "id": *"machine_id"
+      op: create: method: *POST
+      op: list: method: *GET
+      op: list: transform: res: *("`body.ports`")|top
+    }
+    path: "/v1/machines/{id}/ports/{port}": {
+      rename: param: "id": *"machine_id"
+      rename: param: "port": *"id"
+      op: remove: method: *DELETE
+    }
+    path: "/v1/ports": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.ports`")|top
+    }
+  }
+
+  entity: process: {
+    path: "/v1/machines/{id}/processes": {
+      rename: param: "id": *"machine_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.processes`")|top
+    }
+  }
+
+  entity: provider: {
+    path: "/auth/providers": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.providers`")|top
+    }
+  }
+
+  entity: redeem_invite: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/invites/redeem": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+  }
+
+  entity: redeem_org_invite: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/org-invites/redeem": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+  }
+
+  entity: secret: {
+    path: "/v1/orgs/{id}/oauth/apps/{appId}/secret": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "appId": *"app_id"
+      rename: param: "id": *"org_id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}/secrets": {
+      rename: param: "id": *"org_id"
+      op: list: method: *GET
+      op: list: transform: res: *("`body.items`")|top
+    }
+    path: "/v1/orgs/{id}/secrets/import": {
+      action: "import": {}
+      rename: param: "id": *"org_id"
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}/secrets/{name}": {
+      rename: param: "id": *"org_id"
+      rename: param: "name": *"id"
+      op: remove: method: *DELETE
+      op: update: method: *PUT
+    }
+  }
+
+  entity: session: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/sessions": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.sessions`")|top
+    }
+    path: "/v1/sessions/{id}": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: snapshot: {
+    path: "/v1/machines/{id}/snapshots": {
+      rename: param: "id": *"machine_id"
+      op: create: method: *POST
+    }
+    path: "/v1/snapshots": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.snapshots`")|top
+    }
+    path: "/v1/snapshots/{id}": {
+      op: load: method: *GET
+      op: remove: method: *DELETE
+    }
+    path: "/v1/snapshots/{id}/files": {
+      action: "file": {}
+      op: list: method: *GET
+      op: list: transform: res: *("`body.entries`")|top
+    }
+  }
+
+  entity: ssh_token: {
+    path: "/v1/machines/{id}/ssh-tokens": {
+      rename: param: "id": *"machine_id"
+      op: create: method: *POST
+      op: list: method: *GET
+      op: list: transform: res: *("`body.tokens`")|top
+      op: remove: method: *DELETE
+    }
+    path: "/v1/machines/{id}/ssh-tokens/{tokenID}": {
+      rename: param: "id": *"machine_id"
+      rename: param: "tokenID": *"id"
+      op: remove: method: *DELETE
+    }
+  }
+
+  entity: stat: {
+    path: "/v1/stats": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: template: {
+    path: "/v1/templates": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.templates`")|top
+    }
+  }
+
+  entity: ticket: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/support/tickets": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: load: active: *false
+      op: load: method: *GET
+    }
+    path: "/v1/support/tickets/{id}": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: load: active: *false
+      op: load: method: *GET
+    }
+    path: "/v1/support/tickets/{id}/close": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "close": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/support/tickets/{id}/messages": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "messages": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+  }
+
+  entity: token: {
+    # Deactivated by the heuristic (auth-exchange). Set `active: true` here in guide.aontu to generate it as an entity.
+    active: *false
+    path: "/oauth/token": {
+      op: create: method: *POST
+    }
+    path: "/v1/auth/cli/token": {
+      op: create: method: *POST
+    }
+    path: "/v1/auth/device/token": {
+      op: create: method: *POST
+    }
+  }
+
+  entity: tunnel: {
+    path: "/v1/tunnels/{ticket}": {
+      rename: param: "ticket": *"id"
+      op: load: method: *GET
+    }
+  }
+
+  entity: usage: {
+    path: "/v1/usage": {
+      op: load: method: *GET
+    }
+  }
+
+  entity: usage_machine: {
+    path: "/v1/usage/machines": {
+      op: list: method: *GET
+      op: list: transform: res: *("`body.machines`")|top
+      op: list: transform: page: total: *("`body.total`")|top
+    }
+  }
+
+  entity: vault: {
+    # Left out by guide: leave (credential). Set `active: true` here, and on each path and operation wanted, in guide.aontu to generate it.
+    active: *false
+    path: "/v1/vault": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: list: active: *false
+      op: list: method: *GET
+      op: list: transform: res: *("`body.items`")|top
+    }
+    path: "/v1/vault/import": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "import": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+    path: "/v1/vault/{name}": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      rename: param: "name": *"id"
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: patch: active: *false
+      op: patch: method: *PATCH
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: remove: active: *false
+      op: remove: method: *DELETE
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: update: active: *false
+      op: update: method: *PUT
+    }
+    path: "/v1/vault/{name}/export": {
+      # Left out by guide: leave (credential). Set `active: true` here, and on each operation wanted, in guide.aontu to generate it.
+      active: *false
+      action: "export": {}
+      # Left out by guide: leave (credential). Set `active: true` on it in guide.aontu to generate it.
+      op: create: active: *false
+      op: create: method: *POST
+    }
+  }
+
+  entity: webhook: {
+    path: "/v1/github/webhook": {
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}/webhooks": {
+      rename: param: "id": *"org_id"
+      op: create: method: *POST
+      op: list: method: *GET
+      op: list: transform: res: *("`body.items`")|top
+    }
+    path: "/v1/orgs/{id}/webhooks/{webhookId}": {
+      rename: param: "id": *"org_id"
+      rename: param: "webhookId": *"id"
+      op: load: method: *GET
+      op: patch: method: *PATCH
+      op: remove: method: *DELETE
+    }
+    path: "/v1/orgs/{id}/webhooks/{webhookId}/rotate": {
+      action: "rotate": {}
+      rename: param: "id": *"org_id"
+      rename: param: "webhookId": *"id"
+      op: create: method: *POST
+    }
+    path: "/v1/orgs/{id}/webhooks/{webhookId}/test": {
+      action: "test": {}
+      rename: param: "id": *"org_id"
+      rename: param: "webhookId": *"id"
+      op: create: method: *POST
+    }
+    path: "/v1/stripe/webhook": {
+      action: "stripe": {}
+      op: create: method: *POST
+    }
+  }
+
+  entity: worko: {
+    path: "/auth/workos/login": {
+      action: "login": {}
+      op: load: method: *GET
+    }
+  }
+
+}

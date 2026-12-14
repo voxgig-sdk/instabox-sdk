@@ -1,0 +1,19 @@
+$kind: http-request
+id: b4b90d7a-992d-5435-b7d7-6b1307ecd95d
+description: |-
+  The `wake` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", $action: "wake" })`
+url: "{{base}}/v1/machines/:id/wake"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: "{}"
+order: 22000

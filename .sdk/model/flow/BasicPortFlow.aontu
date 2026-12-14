@@ -1,0 +1,64 @@
+# BasicPortFlow
+
+main: kit: flow: BasicPortFlow:
+{
+  entity: "port",
+  kind: "basic",
+  name: "BasicPortFlow",
+  step: [
+    {
+      i: {
+        ref: "port_ref01"
+      }
+
+      m: {
+        machine_id: "machine01"
+      }
+
+      o: "create"
+    }
+
+    {
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "port_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "port_ref01",
+        suffix: "_rm0"
+      }
+
+      m: {
+        id: "port01",
+        machine_id: "machine01"
+      }
+
+      o: "remove"
+    }
+
+    {
+      i: {
+        suffix: "_rt0"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemNotExists",
+          def: {
+            ref: "port_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicPortFlow"
+}

@@ -1,0 +1,4 @@
+$kind: collection
+id: "544f06af-3e4f-5ab8-a29f-de6a9873eb18"
+description: "The `BasicSshTokenFlow` flow of **ssh_token**."
+order: 28000

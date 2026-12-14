@@ -1,0 +1,92 @@
+{
+  "existing": {
+    "feedback_report": {
+      "FEEDBACK_REPORT00": {
+        "area": "saa",
+        "client_version": "sab",
+        "command": "sac",
+        "component": "sad",
+        "detail": "sae",
+        "doc_ref": "saf",
+        "error": "sb0",
+        "expected": "sb1",
+        "id": "FEEDBACK_REPORT00",
+        "os": "sb3",
+        "sandbox": "sb4",
+        "severity": "sb5",
+        "status": "sb6",
+        "ticket": {},
+        "title": "sb8",
+        "type": "sb9",
+        "workaround": "sba"
+      },
+      "FEEDBACK_REPORT01": {
+        "area": "s154",
+        "client_version": "s155",
+        "command": "s156",
+        "component": "s157",
+        "detail": "s158",
+        "doc_ref": "s159",
+        "error": "s15a",
+        "expected": "s15b",
+        "id": "FEEDBACK_REPORT01",
+        "os": "s15d",
+        "sandbox": "s15e",
+        "severity": "s15f",
+        "status": "s160",
+        "ticket": {},
+        "title": "s162",
+        "type": "s163",
+        "workaround": "s164"
+      },
+      "FEEDBACK_REPORT02": {
+        "area": "s1fe",
+        "client_version": "s1ff",
+        "command": "s200",
+        "component": "s201",
+        "detail": "s202",
+        "doc_ref": "s203",
+        "error": "s204",
+        "expected": "s205",
+        "id": "FEEDBACK_REPORT02",
+        "os": "s207",
+        "sandbox": "s208",
+        "severity": "s209",
+        "status": "s20a",
+        "ticket": {},
+        "title": "s20c",
+        "type": "s20d",
+        "workaround": "s20e"
+      }
+    }
+  },
+  "new": {
+    "feedback_report": {
+      "feedback_report_ref01": {
+        "area": "s2a8",
+        "client_version": "s2a9",
+        "command": "s2aa",
+        "component": "s2ab",
+        "detail": "s2ac",
+        "doc_ref": "s2ad",
+        "error": "s2ae",
+        "expected": "s2af",
+        "os": "s2b1",
+        "sandbox": "s2b2",
+        "severity": "s2b3",
+        "status": "s2b4",
+        "ticket": {},
+        "title": "s2b6",
+        "type": "s2b7",
+        "workaround": "s2b8"
+      }
+    }
+  },
+  "requests": {
+    "POST /v1/feedback": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

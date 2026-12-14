@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Retry | InstaBox API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="../index.html">InstaBox API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/instabox-sdk">voxgig-sdk/instabox-sdk</a></div></header>
+<div class="site-notice" role="note"></div>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">InstaBox API</a></details>
+<details><summary>API</summary><a href="../api/index.html">API overview</a>
+<a href="../api/activity_lease.html">ActivityLease</a>
+<a href="../api/app.html">App</a>
+<a href="../api/app_template.html">AppTemplate</a>
+<a href="../api/delivery.html">Delivery</a>
+<a href="../api/exec_history_entry.html">ExecHistoryEntry</a>
+<a href="../api/export.html">Export</a>
+<a href="../api/export_source.html">ExportSource</a>
+<a href="../api/feedback_report.html">FeedbackReport</a>
+<a href="../api/file.html">File</a>
+<a href="../api/github_job.html">GithubJob</a>
+<a href="../api/github_job_stat.html">GithubJobStat</a>
+<a href="../api/gpu_queue.html">GpuQueue</a>
+<a href="../api/identity.html">Identity</a>
+<a href="../api/invite.html">Invite</a>
+<a href="../api/invite_code.html">InviteCode</a>
+<a href="../api/mac_queue.html">MacQueue</a>
+<a href="../api/machine.html">Machine</a>
+<a href="../api/machine_identity.html">MachineIdentity</a>
+<a href="../api/machine_log.html">MachineLog</a>
+<a href="../api/machine_metric.html">MachineMetric</a>
+<a href="../api/machine_secret.html">MachineSecret</a>
+<a href="../api/machine_vault.html">MachineVault</a>
+<a href="../api/me.html">Me</a>
+<a href="../api/member.html">Member</a>
+<a href="../api/oom_claim.html">OomClaim</a>
+<a href="../api/operation.html">Operation</a>
+<a href="../api/org.html">Org</a>
+<a href="../api/port.html">Port</a>
+<a href="../api/process.html">Process</a>
+<a href="../api/secret.html">Secret</a>
+<a href="../api/secret_import.html">SecretImport</a>
+<a href="../api/snapshot.html">Snapshot</a>
+<a href="../api/ssh_token.html">SshToken</a>
+<a href="../api/template.html">Template</a>
+<a href="../api/upload_url.html">UploadUrl</a>
+<a href="../api/usage.html">Usage</a>
+<a href="../api/usage_machine.html">UsageMachine</a>
+<a href="../api/webhook.html">Webhook</a></details>
+<details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
+<a href="../guides/first-call.html">Make your first API call</a>
+<a href="../guides/errors.html">Handle errors</a>
+<a href="../guides/concepts.html">Entities, SDKs, and tools</a></details>
+<details><summary>SDKs</summary><a href="../sdks/csharp.html">C#</a>
+<a href="../sdks/go.html">Go</a>
+<a href="../sdks/lua.html">Lua</a>
+<a href="../sdks/php.html">PHP</a>
+<a href="../sdks/postman.html">Postman collections</a>
+<a href="../sdks/py.html">Python</a>
+<a href="../sdks/rb.html">Ruby</a>
+<a href="../sdks/swift.html">Swift</a>
+<a href="../sdks/ts.html">TypeScript</a>
+<a href="../sdks/zig.html">Zig</a></details>
+<details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
+<a href="../tools/go-mcp.html">Go MCP server</a></details>
+<details open><summary>Features</summary><a href="../features/debug.html">Debug capture</a>
+<a href="../features/idempotency.html">Idempotency</a>
+<a href="../features/metrics.html">Metrics</a>
+<a href="../features/paging.html">Paging</a>
+<a href="../features/ratelimit.html">Rate limiting</a>
+<a aria-current="page" href="../features/retry.html">Retry</a>
+<a href="../features/secrets.html">Secrets</a>
+<a href="../features/test.html">Test transport</a>
+<a href="../features/timeout.html">Timeout</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>Features</div><h1 id="retry">Retry</h1>
+<p>Automatic retry of transient failures with exponential backoff</p>
+<p>A feature adds behaviour around API calls without changing how you call the API. Being documented here does not mean it is switched on: features are off by default, and you enable the ones your application needs when you construct the client.</p>
+<h2 id="options">Options</h2>
+<p>The settings this feature reads, with the defaults compiled into the SDK. Pass replacements in the client configuration to change them; set <code>active</code> to turn the feature on.</p>
+<pre><code class="language-json">{
+  &quot;active&quot;: false,
+  &quot;factor&quot;: 2,
+  &quot;maxDelay&quot;: 2000,
+  &quot;minDelay&quot;: 50,
+  &quot;retries&quot;: 2,
+  &quot;statuses&quot;: [
+    408,
+    425,
+    429,
+    500,
+    502,
+    503,
+    504
+  ]
+}
+</code></pre>
+<h2 id="pipeline-stages">Pipeline stages</h2>
+<p>No pipeline stages are enabled for this feature.</p>
+</main></div>
+<script src="../assets/search.js" defer></script></body></html>

@@ -1,0 +1,18 @@
+$kind: http-request
+id: "5b300e00-99f9-52dc-99ee-acdb69410c5b"
+description: |-
+  The `load` operation of **github_job**.
+
+  SDK: `client.GithubJob().load({ id: 1, org_id: "example" })`
+url: "{{base}}/v1/orgs/:id/github/jobs/:job"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this github_job belongs to.
+  - key: job
+    value: "{{github_job_id}}"
+    description: The github_job this request addresses.
+order: 2000

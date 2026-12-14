@@ -1,0 +1,23 @@
+$kind: http-request
+id: "9ec6f330-44ff-5397-b472-5e4b28ec1d7a"
+description: |-
+  The `remove` operation of **snapshot**.
+
+  SDK: `client.Snapshot().remove({ id: "example_id" })`
+url: "{{base}}/v1/snapshots/:id"
+method: DELETE
+headers:
+  Accept: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+pathVariables:
+  - key: id
+    value: "{{snapshot_id}}"
+    description: The snapshot this request addresses.
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code < 300) {
+        pm.collectionVariables.unset("snapshot_id")
+      }
+    language: text/javascript
+order: 4000

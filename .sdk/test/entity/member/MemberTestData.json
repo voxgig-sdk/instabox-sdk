@@ -1,0 +1,61 @@
+{
+  "existing": {
+    "member": {
+      "MEMBER00": {
+        "createdAt": "s3c",
+        "email": "s3d",
+        "id": "MEMBER00",
+        "login": "s3f",
+        "role": "s40",
+        "userId": 65,
+        "org_id": "ORG01"
+      },
+      "MEMBER01": {
+        "createdAt": "s78",
+        "email": "s79",
+        "id": "MEMBER01",
+        "login": "s7b",
+        "role": "s7c",
+        "userId": 125,
+        "org_id": "ORG01"
+      },
+      "MEMBER02": {
+        "createdAt": "sb4",
+        "email": "sb5",
+        "id": "MEMBER02",
+        "login": "sb7",
+        "role": "sb8",
+        "userId": 185,
+        "org_id": "ORG01"
+      }
+    }
+  },
+  "new": {
+    "member": {
+      "member_ref01": {
+        "createdAt": "sf0",
+        "email": "sf1",
+        "login": "sf3",
+        "role": "sf4",
+        "userId": 245
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/orgs/{id}/members": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "DELETE /v1/orgs/{id}/members/{userId}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "PATCH /v1/orgs/{id}/members/{userId}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

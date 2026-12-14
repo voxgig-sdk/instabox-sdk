@@ -1,0 +1,15 @@
+$kind: http-request
+id: "2a1cfe79-98fb-5fda-b765-18d6caa137af"
+description: |-
+  The `load` operation of **export**.
+
+  SDK: `client.Export().load({ id: "example_id" })`
+url: "{{base}}/v1/exports/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{export_id}}"
+    description: The export this request addresses.
+order: 1000

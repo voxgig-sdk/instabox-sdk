@@ -1,0 +1,4 @@
+$kind: collection
+id: "756d1e47-b9f9-5945-8896-f3befc07df05"
+description: "The `BasicWebhookFlow` flow of **webhook**."
+order: 5000

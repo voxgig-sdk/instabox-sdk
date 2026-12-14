@@ -1,0 +1,21 @@
+$kind: http-request
+id: "59a796d6-877d-5b7b-9f92-ed4715e20e3e"
+description: |-
+  The `retry` action of **delivery**, a route of its `update` operation.
+
+  SDK: `client.Delivery().update({ "org_id": "org_id", "webhook_id": "webhook_id", "id": "ID", $action: "retry" })`
+url: "{{base}}/v1/orgs/:id/webhooks/:webhookId/deliveries/:deliveryId/retry"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this delivery belongs to.
+  - key: webhookId
+    value: "{{webhook_id}}"
+    description: The webhook this delivery belongs to.
+  - key: deliveryId
+    value: "{{delivery_id}}"
+    description: The delivery this request addresses.
+order: 2000

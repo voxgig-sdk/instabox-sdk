@@ -1,0 +1,22 @@
+# BasicOomClaimFlow
+
+main: kit: flow: BasicOomClaimFlow:
+{
+  entity: "oom_claim",
+  kind: "basic",
+  name: "BasicOomClaimFlow",
+  step: [
+    {
+      i: {
+        ref: "oom_claim_ref01"
+      }
+
+      m: {
+        machine_id: "machine01"
+      }
+
+      o: "create"
+    }
+  ],
+  "key$": "BasicOomClaimFlow"
+}

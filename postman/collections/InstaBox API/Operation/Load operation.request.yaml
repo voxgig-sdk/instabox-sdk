@@ -1,0 +1,19 @@
+$kind: http-request
+id: "045bf05a-3b26-5795-b081-78bb119cfddc"
+description: |-
+  The `load` operation of **operation**.
+
+  SDK: `client.Operation().load({ id: "example_id" })`
+url: "{{base}}/v1/operations/:id"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: wait
+    value: "25s"
+    disabled: true
+pathVariables:
+  - key: id
+    value: "{{operation_id}}"
+    description: The operation this request addresses.
+order: 1000

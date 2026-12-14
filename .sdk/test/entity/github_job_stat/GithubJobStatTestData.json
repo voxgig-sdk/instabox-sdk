@@ -1,0 +1,71 @@
+{
+  "existing": {
+    "github_job_stat": {
+      "GITHUB_JOB_STAT00": {
+        "buckets": [],
+        "bySize": [],
+        "days": 102,
+        "jobs": 103,
+        "passed": 104,
+        "perDay": [],
+        "ran": 106,
+        "run": {},
+        "step": 108,
+        "wait": {},
+        "org_id": "ORG01",
+        "id": "GITHUB_JOB_STAT00"
+      },
+      "GITHUB_JOB_STAT01": {
+        "buckets": [],
+        "bySize": [],
+        "days": 202,
+        "jobs": 203,
+        "passed": 204,
+        "perDay": [],
+        "ran": 206,
+        "run": {},
+        "step": 208,
+        "wait": {},
+        "org_id": "ORG01",
+        "id": "GITHUB_JOB_STAT01"
+      },
+      "GITHUB_JOB_STAT02": {
+        "buckets": [],
+        "bySize": [],
+        "days": 302,
+        "jobs": 303,
+        "passed": 304,
+        "perDay": [],
+        "ran": 306,
+        "run": {},
+        "step": 308,
+        "wait": {},
+        "org_id": "ORG01",
+        "id": "GITHUB_JOB_STAT02"
+      }
+    }
+  },
+  "new": {
+    "github_job_stat": {
+      "github_job_stat_ref01": {
+        "buckets": [],
+        "bySize": [],
+        "days": 402,
+        "jobs": 403,
+        "passed": 404,
+        "perDay": [],
+        "ran": 406,
+        "run": {},
+        "step": 408,
+        "wait": {}
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/orgs/{id}/github/stats": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

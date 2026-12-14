@@ -1,0 +1,23 @@
+$kind: http-request
+id: "71eaaf5c-8dbd-518e-aa2d-ad227a490f89"
+description: |-
+  The `remove` operation of **mac_queue**.
+
+  SDK: `client.MacQueue().remove({ id: "example_id" })`
+url: "{{base}}/v1/mac-queue/:id"
+method: DELETE
+headers:
+  Accept: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+pathVariables:
+  - key: id
+    value: "{{mac_queue_id}}"
+    description: The mac_queue this request addresses.
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code < 300) {
+        pm.collectionVariables.unset("mac_queue_id")
+      }
+    language: text/javascript
+order: 1000

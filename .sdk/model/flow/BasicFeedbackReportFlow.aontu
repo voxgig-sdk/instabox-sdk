@@ -1,0 +1,18 @@
+# BasicFeedbackReportFlow
+
+main: kit: flow: BasicFeedbackReportFlow:
+{
+  entity: "feedback_report",
+  kind: "basic",
+  name: "BasicFeedbackReportFlow",
+  step: [
+    {
+      i: {
+        ref: "feedback_report_ref01"
+      }
+
+      o: "create"
+    }
+  ],
+  "key$": "BasicFeedbackReportFlow"
+}

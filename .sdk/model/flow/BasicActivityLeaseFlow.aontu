@@ -1,0 +1,33 @@
+# BasicActivityLeaseFlow
+
+main: kit: flow: BasicActivityLeaseFlow:
+{
+  entity: "activity_lease",
+  kind: "basic",
+  name: "BasicActivityLeaseFlow",
+  step: [
+    {
+      d: {
+        machine_id: "machine01"
+      }
+
+      i: {
+        ref: "activity_lease_ref01",
+        srcdatavar: "activity_lease_ref01_data",
+        suffix: "_up0",
+        textfield: "expiresAt"
+      }
+
+      o: "update",
+      s: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-activity_lease_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicActivityLeaseFlow"
+}

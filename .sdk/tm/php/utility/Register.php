@@ -1,0 +1,76 @@
+<?php
+declare(strict_types=1);
+
+// Instabox SDK utility registration
+
+require_once __DIR__ . '/../core/UtilityType.php';
+require_once __DIR__ . '/Clean.php';
+require_once __DIR__ . '/Done.php';
+require_once __DIR__ . '/MakeError.php';
+require_once __DIR__ . '/FeatureAdd.php';
+require_once __DIR__ . '/FeatureHook.php';
+require_once __DIR__ . '/FeatureInit.php';
+require_once __DIR__ . '/Fetcher.php';
+require_once __DIR__ . '/MakeFetchDef.php';
+require_once __DIR__ . '/MakeContext.php';
+require_once __DIR__ . '/MakeOptions.php';
+require_once __DIR__ . '/MakeRequest.php';
+require_once __DIR__ . '/MakeResponse.php';
+require_once __DIR__ . '/MakeResult.php';
+require_once __DIR__ . '/MakePoint.php';
+require_once __DIR__ . '/MakeSpec.php';
+require_once __DIR__ . '/MakeUrl.php';
+require_once __DIR__ . '/Param.php';
+require_once __DIR__ . '/PrepareAuth.php';
+require_once __DIR__ . '/PrepareBody.php';
+require_once __DIR__ . '/Graphql.php';
+require_once __DIR__ . '/PrepareHeaders.php';
+require_once __DIR__ . '/PrepareMethod.php';
+require_once __DIR__ . '/PrepareParams.php';
+require_once __DIR__ . '/PreparePath.php';
+require_once __DIR__ . '/PrepareQuery.php';
+require_once __DIR__ . '/ResultBasic.php';
+require_once __DIR__ . '/ResultBody.php';
+require_once __DIR__ . '/ResultHeaders.php';
+require_once __DIR__ . '/TransformRequest.php';
+require_once __DIR__ . '/TransformResponse.php';
+require_once __DIR__ . '/codec/Index.php';
+
+InstaboxUtility::setRegistrar(function (InstaboxUtility $u): void {
+    $u->clean = [InstaboxClean::class, 'call'];
+    $u->clean_add = [InstaboxClean::class, 'add'];
+    $u->clean_secret = [InstaboxClean::class, 'secret'];
+    $u->clean_explain = [InstaboxDone::class, 'clean_explain'];
+    $u->done = [InstaboxDone::class, 'call'];
+    $u->make_error = [InstaboxMakeError::class, 'call'];
+    $u->feature_add = [InstaboxFeatureAdd::class, 'call'];
+    $u->feature_hook = [InstaboxFeatureHook::class, 'call'];
+    $u->feature_init = [InstaboxFeatureInit::class, 'call'];
+    $u->fetcher = [InstaboxFetcher::class, 'call'];
+    $u->make_fetch_def = [InstaboxMakeFetchDef::class, 'call'];
+    $u->make_context = [InstaboxMakeContext::class, 'call'];
+    $u->make_options = [InstaboxMakeOptions::class, 'call'];
+    $u->make_request = [InstaboxMakeRequest::class, 'call'];
+    $u->make_response = [InstaboxMakeResponse::class, 'call'];
+    $u->make_result = [InstaboxMakeResult::class, 'call'];
+    $u->make_point = [InstaboxMakePoint::class, 'call'];
+    $u->make_spec = [InstaboxMakeSpec::class, 'call'];
+    $u->make_url = [InstaboxMakeUrl::class, 'call'];
+    $u->param = [InstaboxParam::class, 'call'];
+    $u->prepare_auth = [InstaboxPrepareAuth::class, 'call'];
+    $u->prepare_body = [InstaboxPrepareBody::class, 'call'];
+    $u->prepare_headers = [InstaboxPrepareHeaders::class, 'call'];
+    $u->prepare_method = [InstaboxPrepareMethod::class, 'call'];
+    $u->prepare_params = [InstaboxPrepareParams::class, 'call'];
+    $u->prepare_path = [InstaboxPreparePath::class, 'call'];
+    $u->prepare_query = [InstaboxPrepareQuery::class, 'call'];
+    $u->graphql_body = [InstaboxGraphql::class, 'body'];
+    $u->graphql_errors = [InstaboxGraphql::class, 'errors'];
+    $u->result_basic = [InstaboxResultBasic::class, 'call'];
+    $u->result_body = [InstaboxResultBody::class, 'call'];
+    $u->result_headers = [InstaboxResultHeaders::class, 'call'];
+    $u->transform_request = [InstaboxTransformRequest::class, 'call'];
+    $u->transform_response = [InstaboxTransformResponse::class, 'call'];
+    $u->codec = InstaboxCodec::all();
+    $u->multipart_boundary = $u->codec['multipart_boundary'] ?? null;
+});

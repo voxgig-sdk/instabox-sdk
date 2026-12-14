@@ -1,0 +1,53 @@
+$kind: http-request
+id: "5020a028-89d5-53ab-b668-531abaf96094"
+description: |-
+  The `load` operation of **usage**.
+
+  SDK: `client.Usage().load()`
+url: "{{base}}/v1/usage"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: org
+    value: ""
+    disabled: true
+scripts:
+  - type: beforeRequest
+    code: |-
+      const given = (name) => { const v = pm.variables.get(name); return null != v && "" !== v }
+      const flag = (name, dflt) => given(name) ? "true" === String(pm.variables.get(name)).toLowerCase() : dflt
+      const getonly = flag("getonly", false)
+      const missing = ["base"].filter((name) => !given(name))
+      if (!given("access_token") && (getonly || !given("apikey"))) missing.unshift("apikey or access_token")
+      const empty = 0 < missing.length && missing.every((name) => given(name + "__empty"))
+      if (getonly && "GET" !== pm.request.method) {
+        console.log("excluded (getonly): " + pm.info.requestName)
+        pm.execution.skipRequest()
+      }
+      else if (empty) {
+        console.log("skipped: " + pm.info.requestName + " has no record to read: the list was empty")
+        pm.execution.skipRequest()
+      }
+      else if (0 < missing.length) {
+        const why = pm.info.requestName + " needs " + missing.join(", ") + ", which no earlier step or variable gave"
+        if (getonly || !flag("strict", true)) console.log((getonly ? "excluded (getonly): " : "blocked: ") + why)
+        else pm.test("blocked: " + why, () => { throw new Error("blocked") })
+        pm.execution.skipRequest()
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("1. Load usage: succeeds", () => {
+        pm.expect(pm.response.code, "status").to.be.within(200, 299)
+      })
+      const body = (() => { try { return pm.response.json() } catch (e) { return null } })()
+      const at = (rec, path) => path.split(".").reduce((n, k) => null == n ? n : n[k], rec)
+      if ("Mark01-usage_ref01" === pm.variables.get("usage_ref01_marked")) pm.test("1. Load usage: the update reads back", () => {
+        pm.expect(JSON.stringify(body)).to.include("Mark01-usage_ref01")
+      })
+      pm.test("1. Load usage: the record is the one asked for", () => {
+        pm.expect(String(at(body, "id"))).to.eql(String(pm.variables.get("usage_id")))
+      })
+    language: text/javascript
+order: 1000

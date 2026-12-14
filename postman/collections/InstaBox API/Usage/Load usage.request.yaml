@@ -1,0 +1,15 @@
+$kind: http-request
+id: "91308b1d-0f39-5317-93f5-1ad1afe3c866"
+description: |-
+  The `load` operation of **usage**.
+
+  SDK: `client.Usage().load()`
+url: "{{base}}/v1/usage"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: org
+    value: ""
+    disabled: true
+order: 1000

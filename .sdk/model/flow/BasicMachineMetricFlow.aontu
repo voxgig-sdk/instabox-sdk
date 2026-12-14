@@ -1,0 +1,26 @@
+# BasicMachineMetricFlow
+
+main: kit: flow: BasicMachineMetricFlow:
+{
+  entity: "machine_metric",
+  kind: "basic",
+  name: "BasicMachineMetricFlow",
+  step: [
+    {
+      m: {
+        machine_id: "machine01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "machine_metric_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicMachineMetricFlow"
+}

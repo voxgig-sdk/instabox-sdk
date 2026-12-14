@@ -1,0 +1,101 @@
+{
+  "existing": {
+    "webhook": {
+      "WEBHOOK00": {
+        "createdAt": "s6e",
+        "description": "s6f",
+        "disabledReason": "s70",
+        "enabled": false,
+        "events": [],
+        "failingSince": "s73",
+        "id": "WEBHOOK00",
+        "orgId": "s75",
+        "secret": "s76",
+        "updatedAt": "s77",
+        "url": "s78",
+        "org_id": "ORG01"
+      },
+      "WEBHOOK01": {
+        "createdAt": "sdc",
+        "description": "sdd",
+        "disabledReason": "sde",
+        "enabled": false,
+        "events": [],
+        "failingSince": "se1",
+        "id": "WEBHOOK01",
+        "orgId": "se3",
+        "secret": "se4",
+        "updatedAt": "se5",
+        "url": "se6",
+        "org_id": "ORG01"
+      },
+      "WEBHOOK02": {
+        "createdAt": "s14a",
+        "description": "s14b",
+        "disabledReason": "s14c",
+        "enabled": false,
+        "events": [],
+        "failingSince": "s14f",
+        "id": "WEBHOOK02",
+        "orgId": "s151",
+        "secret": "s152",
+        "updatedAt": "s153",
+        "url": "s154",
+        "org_id": "ORG01"
+      }
+    }
+  },
+  "new": {
+    "webhook": {
+      "webhook_ref01": {
+        "createdAt": "s1b8",
+        "description": "s1b9",
+        "disabledReason": "s1ba",
+        "enabled": false,
+        "events": [],
+        "failingSince": "s1bd",
+        "orgId": "s1bf",
+        "secret": "s1c0",
+        "updatedAt": "s1c1",
+        "url": "s1c2"
+      }
+    }
+  },
+  "requests": {
+    "POST /v1/orgs/{id}/webhooks/{webhookId}/rotate": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "POST /v1/orgs/{id}/webhooks/{webhookId}/test": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "POST /v1/orgs/{id}/webhooks": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/orgs/{id}/webhooks": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/orgs/{id}/webhooks/{webhookId}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "DELETE /v1/orgs/{id}/webhooks/{webhookId}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "PATCH /v1/orgs/{id}/webhooks/{webhookId}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

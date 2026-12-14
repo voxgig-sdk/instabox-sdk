@@ -1,0 +1,15 @@
+$kind: http-request
+id: b3fb95cf-9e1a-50fe-b92e-d2ac6a85b935
+description: |-
+  The `load` operation of **app**.
+
+  SDK: `client.App().load({ machine_id: "example" })`
+url: "{{base}}/v1/machines/:id/app"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this app belongs to.
+order: 1000

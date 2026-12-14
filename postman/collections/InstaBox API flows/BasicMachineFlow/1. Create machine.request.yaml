@@ -1,0 +1,109 @@
+$kind: http-request
+id: "73abdb63-820e-532c-b1b3-330e5632afd7"
+description: |-
+  The `create` operation of **machine**.
+
+  SDK: `client.Machine().create({ acceptMinimumLease: true, appServices: [], appTemplateId: "example" })`
+url: "{{base}}/v1/machines"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+body:
+  type: json
+  content: |-
+    {
+      "acceptMinimumLease": true,
+      "appServices": [
+        "example"
+      ],
+      "appTemplateId": "official/jupyter",
+      "archiveSeconds": 1,
+      "autoSuspendAfterSeconds": 1,
+      "deleteAfterSeconds": 1,
+      "desiredState": "running",
+      "directSecrets": [
+        {
+          "env": "example",
+          "file": "example",
+          "secret": "example"
+        }
+      ],
+      "env": {},
+      "envSecrets": [],
+      "failFast": false,
+      "gpu": "l4",
+      "guestUser": "alice",
+      "identities": [
+        "example"
+      ],
+      "imageId": "example",
+      "maxRunMinutes": 1,
+      "memMiB": 1,
+      "metadata": {},
+      "model": "example",
+      "name": "example",
+      "networkPolicy": {
+        "allowCidrs": [
+          "example"
+        ],
+        "allowDomains": [
+          "example"
+        ],
+        "outbound": "restricted"
+      },
+      "orgId": "example",
+      "persistentDiskGiB": 1,
+      "pool": "example",
+      "queue": {
+        "autoLease": true,
+        "maxWaitSeconds": 1
+      },
+      "rootDiskGiB": 1,
+      "secrets": "example",
+      "snapshotId": "example",
+      "templateId": "agent-browser",
+      "templateVersion": "example",
+      "vault": true,
+      "vcpus": 1
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      const given = (name) => { const v = pm.variables.get(name); return null != v && "" !== v }
+      const flag = (name, dflt) => given(name) ? "true" === String(pm.variables.get(name)).toLowerCase() : dflt
+      const getonly = flag("getonly", false)
+      const missing = ["base","idempotency_key"].filter((name) => !given(name))
+      if (!given("access_token") && (getonly || !given("apikey"))) missing.unshift("apikey or access_token")
+      const empty = 0 < missing.length && missing.every((name) => given(name + "__empty"))
+      if (getonly && "GET" !== pm.request.method) {
+        console.log("excluded (getonly): " + pm.info.requestName)
+        pm.execution.skipRequest()
+      }
+      else if (empty) {
+        console.log("skipped: " + pm.info.requestName + " has no record to read: the list was empty")
+        pm.execution.skipRequest()
+      }
+      else if (0 < missing.length) {
+        const why = pm.info.requestName + " needs " + missing.join(", ") + ", which no earlier step or variable gave"
+        if (getonly || !flag("strict", true)) console.log((getonly ? "excluded (getonly): " : "blocked: ") + why)
+        else pm.test("blocked: " + why, () => { throw new Error("blocked") })
+        pm.execution.skipRequest()
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("1. Create machine: succeeds", () => {
+        pm.expect(pm.response.code, "status").to.be.within(200, 299)
+      })
+      const body = (() => { try { return pm.response.json() } catch (e) { return null } })()
+      const at = (rec, path) => path.split(".").reduce((n, k) => null == n ? n : n[k], rec)
+      const made = body
+      pm.test("1. Create machine: the record carries its key", () => {
+        pm.expect(made, "record").to.be.an("object")
+        pm.expect(at(made, "id"), "id").to.exist
+      })
+      if (null != made && null != at(made, "id")) pm.variables.set("machine_ref01", String(at(made, "id")))
+    language: text/javascript
+order: 1000

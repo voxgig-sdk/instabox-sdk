@@ -1,0 +1,94 @@
+{
+  "existing": {
+    "port": {
+      "PORT00": {
+        "access": "s82",
+        "address": "s83",
+        "createdAt": "s84",
+        "expiresAt": "s85",
+        "id": "PORT00",
+        "machineId": "s87",
+        "name": "s88",
+        "port": 137,
+        "protocol": "s8a",
+        "rotateToken": false,
+        "token": "s8c",
+        "tokenUrl": "s8d",
+        "url": "s8e",
+        "machine_id": "MACHINE01"
+      },
+      "PORT01": {
+        "access": "s104",
+        "address": "s105",
+        "createdAt": "s106",
+        "expiresAt": "s107",
+        "id": "PORT01",
+        "machineId": "s109",
+        "name": "s10a",
+        "port": 267,
+        "protocol": "s10c",
+        "rotateToken": false,
+        "token": "s10e",
+        "tokenUrl": "s10f",
+        "url": "s110",
+        "machine_id": "MACHINE01"
+      },
+      "PORT02": {
+        "access": "s186",
+        "address": "s187",
+        "createdAt": "s188",
+        "expiresAt": "s189",
+        "id": "PORT02",
+        "machineId": "s18b",
+        "name": "s18c",
+        "port": 397,
+        "protocol": "s18e",
+        "rotateToken": false,
+        "token": "s190",
+        "tokenUrl": "s191",
+        "url": "s192",
+        "machine_id": "MACHINE01"
+      }
+    }
+  },
+  "new": {
+    "port": {
+      "port_ref01": {
+        "access": "s208",
+        "address": "s209",
+        "createdAt": "s20a",
+        "expiresAt": "s20b",
+        "machineId": "s20d",
+        "name": "s20e",
+        "port": 527,
+        "protocol": "s210",
+        "rotateToken": false,
+        "token": "s212",
+        "tokenUrl": "s213",
+        "url": "s214"
+      }
+    }
+  },
+  "requests": {
+    "POST /v1/machines/{id}/ports": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/machines/{id}/ports": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/ports": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "DELETE /v1/machines/{id}/ports/{port}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

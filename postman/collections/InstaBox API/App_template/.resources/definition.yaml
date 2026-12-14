@@ -1,0 +1,21 @@
+$kind: collection
+id: "65712652-9e73-5776-bffd-421d2c2d31b5"
+description: |-
+  A released app template the workspace can give a sandbox's app.
+
+  The **app_template** entity. Its requests address one record by `{{app_template_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `authorGithub` | string |  |  |
+  | `authors` | array |  |  |
+  | `availableGpu` | string |  |  |
+  | `extras` | array |  |  |
+  | `gpus` | array | yes |  |
+  | `id` | string | yes |  |
+  | `installCount` | integer |  |  |
+  | `installScope` | string |  |  |
+  | `kind` | string |  |  |
+  | `recipeUrl` | string |  |  |
+  | `title` | string | yes |  |
+order: 4000

@@ -1,0 +1,144 @@
+# Entity: upload_url
+
+main: kit: entity: upload_url: {
+
+  alias: field: {}
+
+  fields: {
+    expiresAt: {
+      fo: "date-time"
+      h: "Expires At"
+      n: "expiresAt"
+      r: true
+      t: "`$STRING`"
+    }
+    expiresInSeconds: {
+      h: "Expires In Seconds"
+      n: "expiresInSeconds"
+      r: false
+      sh: "Lifetime; default 900."
+      t: "`$INTEGER`"
+    }
+    maxBytes: {
+      fo: "int64"
+      h: "Max Bytes"
+      n: "maxBytes"
+      r: true
+      sh: "The largest body the URL takes (5 GiB)."
+      t: "`$INTEGER`"
+    }
+    method: {
+      h: "Method"
+      n: "method"
+      r: true
+      t: "`$STRING`"
+    }
+    mode: {
+      h: "Mode"
+      n: "mode"
+      r: false
+      sh: "Octal permissions, for example 0755 (default an existing file's, else 0644)."
+      t: "`$STRING`"
+    }
+    parents: {
+      h: "Parents"
+      n: "parents"
+      r: false
+      sh: "Create missing parent directories."
+      t: "`$BOOLEAN`"
+    }
+    path: {
+      h: "Path"
+      n: "path"
+      r: true
+      sh: "Absolute path of the file to write."
+      t: "`$STRING`"
+    }
+    url: {
+      h: "Url"
+      n: "url"
+      r: true
+      sh: "PUT the file's raw bytes here; it carries its own credential."
+      t: "`$STRING`"
+    }
+  }
+
+  name: "upload_url"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "expiresInSeconds"
+            "mode"
+            "parents"
+            "path"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/files/upload-url"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/files/upload-url"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "files"
+            }
+            {
+              lit: "upload-url"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") } { kind: "segment", entity: path("$.main.kit.entity.file") }]
+    ]
+  }
+
+}

@@ -1,0 +1,13 @@
+$kind: collection
+id: "56259dfd-d07b-591d-b193-6a20903be7f1"
+description: |-
+  Which of the workspace's machine identities a sandbox uses.
+
+  The **machine_identity** entity, which belongs to a machine. Its requests address one record by `{{machine_identity_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `identities` | array | yes |  |
+  | `items` | array | yes |  |
+  | `state` | string | yes |  |
+order: 21000

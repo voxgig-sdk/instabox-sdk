@@ -1,0 +1,15 @@
+# Instabox SDK utility: feature_init
+
+from __future__ import annotations
+from typing import TYPE_CHECKING, Any
+
+from instabox_sdk.utility.option import feature_options
+
+if TYPE_CHECKING:
+    from instabox_sdk.core.context import InstaboxContext
+
+
+def feature_init_util(ctx: InstaboxContext, f: Any) -> None:
+    fopts = feature_options(ctx, f.get_name())
+    if fopts.get("active") is True:
+        f.init(ctx, fopts)

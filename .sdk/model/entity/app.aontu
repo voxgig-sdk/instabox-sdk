@@ -1,0 +1,75 @@
+# Entity: app
+
+main: kit: entity: app: {
+
+  alias: field: {}
+
+  name: "app"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}/app"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/app"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "app"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+  fields: {
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") }]
+    ]
+  }
+
+}

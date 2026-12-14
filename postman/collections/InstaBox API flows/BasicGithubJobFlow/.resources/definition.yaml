@@ -1,0 +1,4 @@
+$kind: collection
+id: "92adfb19-c1cc-5b92-910e-a3beb59c8008"
+description: "The `BasicGithubJobFlow` flow of **github_job**."
+order: 14000

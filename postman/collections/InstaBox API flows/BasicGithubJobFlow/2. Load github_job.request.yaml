@@ -1,0 +1,56 @@
+$kind: http-request
+id: "879b17ab-f2a7-51a4-be45-241ca4a87fe3"
+description: |-
+  The `load` operation of **github_job**.
+
+  SDK: `client.GithubJob().load({ id: 1, org_id: "example" })`
+url: "{{base}}/v1/orgs/:id/github/jobs/:job"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this github_job belongs to.
+  - key: job
+    value: "{{github_job_ref01}}"
+    description: The github_job this request addresses.
+scripts:
+  - type: beforeRequest
+    code: |-
+      const given = (name) => { const v = pm.variables.get(name); return null != v && "" !== v }
+      const flag = (name, dflt) => given(name) ? "true" === String(pm.variables.get(name)).toLowerCase() : dflt
+      const getonly = flag("getonly", false)
+      const missing = ["base","org_id","github_job_ref01"].filter((name) => !given(name))
+      if (!given("access_token") && (getonly || !given("apikey"))) missing.unshift("apikey or access_token")
+      const empty = 0 < missing.length && missing.every((name) => given(name + "__empty"))
+      if (getonly && "GET" !== pm.request.method) {
+        console.log("excluded (getonly): " + pm.info.requestName)
+        pm.execution.skipRequest()
+      }
+      else if (empty) {
+        console.log("skipped: " + pm.info.requestName + " has no record to read: the list was empty")
+        pm.execution.skipRequest()
+      }
+      else if (0 < missing.length) {
+        const why = pm.info.requestName + " needs " + missing.join(", ") + ", which no earlier step or variable gave"
+        if (getonly || !flag("strict", true)) console.log((getonly ? "excluded (getonly): " : "blocked: ") + why)
+        else pm.test("blocked: " + why, () => { throw new Error("blocked") })
+        pm.execution.skipRequest()
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("2. Load github_job: succeeds", () => {
+        pm.expect(pm.response.code, "status").to.be.within(200, 299)
+      })
+      const body = (() => { try { return pm.response.json() } catch (e) { return null } })()
+      const at = (rec, path) => path.split(".").reduce((n, k) => null == n ? n : n[k], rec)
+      if ("Mark01-github_job_ref01" === pm.variables.get("github_job_ref01_marked")) pm.test("2. Load github_job: the update reads back", () => {
+        pm.expect(JSON.stringify(body?.["job"])).to.include("Mark01-github_job_ref01")
+      })
+      pm.test("2. Load github_job: the record is the one asked for", () => {
+        pm.expect(String(at(body?.["job"], "id"))).to.eql(String(pm.variables.get("github_job_ref01")))
+      })
+    language: text/javascript
+order: 2000

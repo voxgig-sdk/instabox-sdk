@@ -1,0 +1,4 @@
+$kind: collection
+id: d7d2b27f-6c99-5c5a-b6b5-6ad42ffeca34
+description: "The `BasicSecretFlow` flow of **secret**."
+order: 26000

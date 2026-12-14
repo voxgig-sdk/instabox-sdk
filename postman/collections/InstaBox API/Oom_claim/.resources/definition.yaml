@@ -1,0 +1,18 @@
+$kind: collection
+id: c4dee20d-0f20-5c46-bb46-572238c45ea4
+description: |-
+  The newest out-of-memory kill of a background job's processes in a sandbox.
+
+  The **oom_claim** entity, which belongs to a machine. Its requests address one record by `{{oom_claim_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `anonRssBytes` | integer | yes |  |
+  | `at` | string | yes |  |
+  | `bootId` | string |  |  |
+  | `cgroup` | boolean | yes |  |
+  | `pid` | integer | yes |  |
+  | `process` | string | yes |  |
+  | `rssBytes` | integer | yes |  |
+  | `uid` | integer |  |  |
+order: 28000

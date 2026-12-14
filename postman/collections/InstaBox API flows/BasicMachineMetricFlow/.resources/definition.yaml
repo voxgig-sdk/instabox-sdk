@@ -1,0 +1,4 @@
+$kind: collection
+id: "7755ef24-8f07-575d-ab34-ab6b15eb7a10"
+description: "The `BasicMachineMetricFlow` flow of **machine_metric**."
+order: 18000

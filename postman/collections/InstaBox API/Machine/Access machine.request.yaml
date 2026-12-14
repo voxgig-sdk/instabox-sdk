@@ -1,0 +1,24 @@
+$kind: http-request
+id: "762ad254-8d33-51d5-a792-9bc1bad47094"
+description: |-
+  The `access` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", $action: "access" })`
+url: "{{base}}/v1/machines/:id/access"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "kind": "terminal",
+      "requireTicket": false,
+      "webUrl": "https://example.com"
+    }
+order: 5000

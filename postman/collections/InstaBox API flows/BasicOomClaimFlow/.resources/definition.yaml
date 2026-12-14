@@ -1,0 +1,4 @@
+$kind: collection
+id: "70944293-adf3-58d0-99eb-4fb6f267ab6a"
+description: "The `BasicOomClaimFlow` flow of **oom_claim**."
+order: 22000

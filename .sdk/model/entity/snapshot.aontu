@@ -1,0 +1,401 @@
+# Entity: snapshot
+
+main: kit: entity: snapshot: {
+
+  alias: field: {}
+
+  fields: {
+    createdAt: {
+      fo: "date-time"
+      h: "Created At"
+      n: "createdAt"
+      r: true
+      t: "`$STRING`"
+    }
+    dataSizeBytes: {
+      fo: "int64"
+      h: "Data Size Bytes"
+      n: "dataSizeBytes"
+      r: false
+      sh: "The logical size of the storage disk (`/data`) a sandbox created from it gets, not the bytes stored (the saved data is sparse and compressed); absent for system-files-only snapshots."
+      t: "`$INTEGER`"
+    }
+    defaultSpec: {
+      h: "Default Spec"
+      n: "defaultSpec"
+      r: false
+      sh: "The size a sandbox created from this snapshot gets when the create names none: with `sizeLocked`, the vCPUs and memory of the sandbox it was saved from, the only size a create from it may name; without (saved before this rule), the…"
+      t: "`$ANY`"
+    }
+    description: {
+      h: "Description"
+      n: "description"
+      r: false
+      t: "`$STRING`"
+    }
+    error: {
+      h: "Error"
+      n: "error"
+      r: false
+      sh: "Why a `failed` snapshot failed."
+      t: "`$STRING`"
+    }
+    exclusiveBytes: {
+      de: true
+      fo: "int64"
+      h: "Exclusive Bytes"
+      n: "exclusiveBytes"
+      r: false
+      sh: "No longer computed; servers leave it out."
+      t: "`$INTEGER`"
+    }
+    forFork: {
+      h: "For Fork"
+      n: "forFork"
+      r: false
+      sh: "Saved to fork its source (`instabox fork`, when the native fork cannot run)."
+      t: "`$BOOLEAN`"
+    }
+    guestUser: {
+      h: "Guest User"
+      n: "guestUser"
+      r: false
+      sh: "The source sandbox's Linux user (`Machine.guestUser`), which a sandbox created from this snapshot keeps unless the create names another."
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "`sn_...` (`im_...` for older snapshots)."
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: true
+      sh: "Unique among the org's live snapshots."
+      t: "`$STRING`"
+    }
+    orgId: {
+      h: "Org Id"
+      n: "orgId"
+      r: true
+      sh: "The org the snapshot belongs to (its source sandbox's)."
+      t: "`$STRING`"
+    }
+    publishedAt: {
+      fo: "date-time"
+      h: "Published At"
+      n: "publishedAt"
+      r: false
+      sh: "When the visibility became community or official."
+      t: "`$STRING`"
+    }
+    publisherLogin: {
+      h: "Publisher Login"
+      n: "publisherLogin"
+      r: false
+      sh: "Who shared or published it."
+      t: "`$STRING`"
+    }
+    rootOnly: {
+      h: "Root Only"
+      n: "rootOnly"
+      r: false
+      sh: "Save the system files only, not the storage (`/data`)."
+      t: "`$BOOLEAN`"
+    }
+    rootSizeBytes: {
+      fo: "int64"
+      h: "Root Size Bytes"
+      n: "rootSizeBytes"
+      r: true
+      sh: "The logical size of the system disk a sandbox created from it gets (its provisioned capacity), not the bytes stored: a snapshot is saved sparse and compressed."
+      t: "`$INTEGER`"
+    }
+    sizeLocked: {
+      h: "Size Locked"
+      n: "sizeLocked"
+      r: false
+      sh: "True for a snapshot (not of a GPU sandbox) saved since a create from a snapshot gets its source's size one to one: a create from it gets `defaultSpec`'s vCPUs and memory only (another is `400 spec_not_allowed`)."
+      t: "`$BOOLEAN`"
+    }
+    sourceMachineId: {
+      h: "Source Machine Id"
+      n: "sourceMachineId"
+      r: true
+      t: "`$STRING`"
+    }
+    sourceSnapshotSeq: {
+      fo: "int64"
+      h: "Source Snapshot Seq"
+      n: "sourceSnapshotSeq"
+      r: true
+      sh: "The source sandbox's saved state (`storage.snapshotSeq`) this snapshot was taken from; 0 for a live snapshot of a sandbox that was never stopped."
+      t: "`$INTEGER`"
+    }
+    status: {
+      h: "Status"
+      n: "status"
+      r: true
+      sh: "`ready` can be used."
+      t: "`$STRING`"
+    }
+    template: {
+      h: "Template"
+      n: "template"
+      r: true
+      t: "`$OBJECT`"
+    }
+    visibility: {
+      h: "Visibility"
+      n: "visibility"
+      r: false
+      sh: "Who can create from the snapshot (docs/community-templates.md): `private` (the default, its org's members), `community` (every signed-in account) or `official` (listed next to the built-in templates)."
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "snapshot"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "description"
+            "forFork"
+            "name"
+            "rootOnly"
+          ]
+          co: {
+            id: "POST /v1/machines/{id}/snapshots"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/snapshots"
+          q: {
+            exist: [
+              "idempotency_key"
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "snapshots"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/snapshots"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          m: "GET"
+          o: "/v1/snapshots"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "snapshots"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.snapshots`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/snapshots/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/snapshots/{id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "snapshots"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /v1/snapshots/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+              {
+                explode: false
+                k: "header"
+                n: "x_confirm_delete"
+                or: "X-Confirm-Delete"
+                r: false
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/v1/snapshots/{id}"
+          q: {
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "snapshots"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") }]
+      [{ kind: "field", via: "orgId", entity: path("$.main.kit.entity.org") }]
+    ]
+  }
+
+}

@@ -1,0 +1,27 @@
+{
+  "existing": {
+    "mac_queue": {
+      "MAC_QUEUE00": {
+        "id": "MAC_QUEUE00"
+      },
+      "MAC_QUEUE01": {
+        "id": "MAC_QUEUE01"
+      },
+      "MAC_QUEUE02": {
+        "id": "MAC_QUEUE02"
+      }
+    }
+  },
+  "new": {
+    "mac_queue": {
+      "mac_queue_ref01": {}
+    }
+  },
+  "requests": {
+    "DELETE /v1/mac-queue/{id}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

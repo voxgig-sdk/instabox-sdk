@@ -1,0 +1,24 @@
+$kind: collection
+id: b6fcf3d6-4622-54c0-9b2b-93178f6aad17
+description: |-
+  The progress of a sandbox change. Load it with wait to wait up to 30 seconds for it to change.
+
+  The **operation** entity. Its requests address one record by `{{operation_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `createdAt` | string | yes |  |
+  | `error` | any | yes |  |
+  | `forkInherited` | boolean |  |  |
+  | `forkMade` | string |  |  |
+  | `id` | string | yes |  |
+  | `machine` | any |  |  |
+  | `machineId` | string | yes |  |
+  | `phase` | string |  |  |
+  | `scheduledAt` | string |  |  |
+  | `state` | string | yes |  |
+  | `trigger` | string |  |  |
+  | `twin` | any |  |  |
+  | `type` | string | yes |  |
+  | `updatedAt` | string | yes |  |
+order: 29000

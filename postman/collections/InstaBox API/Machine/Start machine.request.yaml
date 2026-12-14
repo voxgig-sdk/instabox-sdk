@@ -1,0 +1,32 @@
+$kind: http-request
+id: c6bc9488-9211-5067-b811-23bb3c217f7a
+description: |-
+  The `start` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", "idempotency_key": "idempotency_key", $action: "start" })`
+url: "{{base}}/v1/machines/:id/start"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "acceptMinimumLease": true,
+      "host": "example",
+      "memMiB": 1,
+      "queue": {
+        "autoLease": true,
+        "maxWaitSeconds": 1
+      },
+      "rescue": true,
+      "vault": true,
+      "vcpus": 1
+    }
+order: 18000

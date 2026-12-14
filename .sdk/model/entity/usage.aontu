@@ -1,0 +1,156 @@
+# Entity: usage
+
+main: kit: entity: usage: {
+
+  alias: field: {}
+
+  fields: {
+    allocatedDiskGiB: {
+      h: "Allocated Disk Gi B"
+      n: "allocatedDiskGiB"
+      r: false
+      sh: "The `/data` of all your live sandboxes, in GiB, read live: what `limits.maxStoredGiB` is checked against and what storage is billed on."
+      t: "`$INTEGER`"
+    }
+    computedAt: {
+      fo: "date-time"
+      h: "Computed At"
+      n: "computedAt"
+      r: true
+      sh: "When the byte figures (`logicalBytes`, `storedBytes`, `storage`) were last computed."
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    cost: {
+      h: "Cost"
+      n: "cost"
+      r: false
+      sh: "This calendar month's (UTC) cost in USD as the hourly rating priced it (`costUSD`, with `runtimeUSD`, `storageUSD` and `egressUSD`), up to `ratedUntil`; the allowance (`allowanceUSD`, `creditRemainingUSD`, `overageUSD`) and the credit…"
+      t: "`$ANY`"
+    }
+    exclusiveBytes: {
+      de: true
+      fo: "int64"
+      h: "Exclusive Bytes"
+      n: "exclusiveBytes"
+      r: true
+      sh: "No longer computed: always 0."
+      t: "`$INTEGER`"
+    }
+    images: {
+      de: true
+      h: "Images"
+      n: "images"
+      r: true
+      sh: "Deprecated: `snapshots` (same value)."
+      t: "`$INTEGER`"
+    }
+    limits: {
+      h: "Limits"
+      n: "limits"
+      r: true
+      sh: "Your limits."
+      t: "`$OBJECT`"
+    }
+    logicalBytes: {
+      fo: "int64"
+      h: "Logical Bytes"
+      n: "logicalBytes"
+      r: true
+      sh: "Full size of your sandboxes and snapshots, as of `computedAt` (no longer updated)."
+      t: "`$INTEGER`"
+    }
+    machines: {
+      h: "Machines"
+      n: "machines"
+      r: true
+      sh: "Your sandboxes, in any state."
+      t: "`$INTEGER`"
+    }
+    org: {
+      h: "Org"
+      n: "org"
+      r: false
+      sh: "The org these figures and limits describe: your personal org by default, a workspace key's workspace, or the one named with `org`."
+      t: "`$ANY`"
+    }
+    snapshots: {
+      h: "Snapshots"
+      n: "snapshots"
+      r: true
+      sh: "Your snapshots."
+      t: "`$INTEGER`"
+    }
+    storage: {
+      h: "Storage"
+      n: "storage"
+      r: false
+      sh: "storedBytes by sandbox, from the same measurement (no longer updated)."
+      t: "`$ANY`"
+    }
+    storedBytes: {
+      fo: "int64"
+      h: "Stored Bytes"
+      n: "storedBytes"
+      r: true
+      sh: "What they take up once compressed, with shared data counted once and the templates' own content (an unchanged root filesystem) not counted, as of `computedAt`."
+      t: "`$INTEGER`"
+    }
+  }
+
+  name: "usage"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/usage"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "org"
+                or: "org"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/usage"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "usage"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

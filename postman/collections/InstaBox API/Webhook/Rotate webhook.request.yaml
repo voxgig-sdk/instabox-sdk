@@ -1,0 +1,18 @@
+$kind: http-request
+id: "2307f4e2-c0b2-5cb5-9787-4f6487b7eefc"
+description: |-
+  The `rotate` action of **webhook**, a route of its `create` operation.
+
+  SDK: `client.Webhook().create({ "org_id": "org_id", "id": "ID", $action: "rotate" })`
+url: "{{base}}/v1/orgs/:id/webhooks/:webhookId/rotate"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this webhook belongs to.
+  - key: webhookId
+    value: "{{webhook_id}}"
+    description: The webhook this request addresses.
+order: 5000

@@ -1,0 +1,63 @@
+{
+  "existing": {
+    "upload_url": {
+      "UPLOAD_URL00": {
+        "expiresAt": "s50",
+        "expiresInSeconds": 81,
+        "maxBytes": 82,
+        "method": "s53",
+        "mode": "s54",
+        "parents": false,
+        "path": "s56",
+        "url": "s57",
+        "machine_id": "MACHINE01",
+        "id": "UPLOAD_URL00"
+      },
+      "UPLOAD_URL01": {
+        "expiresAt": "sa0",
+        "expiresInSeconds": 161,
+        "maxBytes": 162,
+        "method": "sa3",
+        "mode": "sa4",
+        "parents": false,
+        "path": "sa6",
+        "url": "sa7",
+        "machine_id": "MACHINE01",
+        "id": "UPLOAD_URL01"
+      },
+      "UPLOAD_URL02": {
+        "expiresAt": "sf0",
+        "expiresInSeconds": 241,
+        "maxBytes": 242,
+        "method": "sf3",
+        "mode": "sf4",
+        "parents": false,
+        "path": "sf6",
+        "url": "sf7",
+        "machine_id": "MACHINE01",
+        "id": "UPLOAD_URL02"
+      }
+    }
+  },
+  "new": {
+    "upload_url": {
+      "upload_url_ref01": {
+        "expiresAt": "s140",
+        "expiresInSeconds": 321,
+        "maxBytes": 322,
+        "method": "s143",
+        "mode": "s144",
+        "parents": false,
+        "path": "s146",
+        "url": "s147"
+      }
+    }
+  },
+  "requests": {
+    "POST /v1/machines/{id}/files/upload-url": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

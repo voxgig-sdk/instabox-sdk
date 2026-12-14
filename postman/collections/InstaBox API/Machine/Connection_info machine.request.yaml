@@ -1,0 +1,15 @@
+$kind: http-request
+id: db4bcd5e-3b7b-5af5-997f-7255a4a5101f
+description: |-
+  The `connection_info` action of **machine**, a route of its `load` operation.
+
+  SDK: `client.Machine().load({ "id": "ID", $action: "connection_info" })`
+url: "{{base}}/v1/machines/:id/connection-info"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+order: 8000

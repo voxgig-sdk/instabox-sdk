@@ -1,0 +1,51 @@
+# BasicDeliveryFlow
+
+main: kit: flow: BasicDeliveryFlow:
+{
+  entity: "delivery",
+  kind: "basic",
+  name: "BasicDeliveryFlow",
+  step: [
+    {
+      m: {
+        org_id: "org01",
+        webhook_id: "webhook01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "delivery_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      d: {
+        org_id: "org01",
+        webhook_id: "webhook01"
+      }
+
+      i: {
+        ref: "delivery_ref01",
+        srcdatavar: "delivery_ref01_data",
+        suffix: "_up0",
+        textfield: "createdAt"
+      }
+
+      o: "update",
+      s: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-delivery_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicDeliveryFlow"
+}

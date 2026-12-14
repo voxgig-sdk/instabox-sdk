@@ -1,0 +1,23 @@
+$kind: http-request
+id: "72743e55-113e-54db-ab93-1f309dccf021"
+description: |-
+  The `desktop_stream` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", $action: "desktop_stream" })`
+url: "{{base}}/v1/machines/:id/desktop/stream"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "ttlSeconds": 3600,
+      "viewOnly": true
+    }
+order: 11000

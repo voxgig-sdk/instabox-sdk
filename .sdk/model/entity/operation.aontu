@@ -1,0 +1,183 @@
+# Entity: operation
+
+main: kit: entity: operation: {
+
+  alias: field: {}
+
+  fields: {
+    createdAt: {
+      fo: "date-time"
+      h: "Created At"
+      n: "createdAt"
+      r: true
+      t: "`$STRING`"
+    }
+    error: {
+      h: "Error"
+      n: "error"
+      r: true
+      t: "`$ANY`"
+    }
+    forkInherited: {
+      h: "Fork Inherited"
+      n: "forkInherited"
+      r: false
+      sh: "On the answer to `POST /v1/machines/{id}/fork`: the control host that took it keeps the source's delete deadline, idle auto-suspend, max run and metadata, and takes `autoSuspendAfterSeconds` and `maxRunMinutes`."
+      t: "`$BOOLEAN`"
+    }
+    forkMade: {
+      h: "Fork Made"
+      n: "forkMade"
+      r: false
+      sh: "On the create of a fork that asked for `elsewhere`, once it succeeded: how it was made."
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    machine: {
+      h: "Machine"
+      n: "machine"
+      r: false
+      sh: "The sandbox as it is when `GET /v1/operations/{id}` is read."
+      t: "`$ANY`"
+    }
+    machineId: {
+      h: "Machine Id"
+      n: "machineId"
+      r: true
+      t: "`$STRING`"
+    }
+    phase: {
+      h: "Phase"
+      n: "phase"
+      r: false
+      sh: "Free text progress, e.g."
+      t: "`$STRING`"
+    }
+    scheduledAt: {
+      fo: "date-time"
+      h: "Scheduled At"
+      n: "scheduledAt"
+      r: false
+      sh: "The stop or delete of a macOS sandbox inside its Mac lease's minimum is not done now but at this time (the sandbox's `archiveAt` or `deleteAt`); the operation is `succeeded`."
+      t: "`$STRING`"
+    }
+    state: {
+      h: "State"
+      n: "state"
+      r: true
+      sh: "`succeeded` and `failed` are terminal."
+      t: "`$STRING`"
+    }
+    trigger: {
+      h: "Trigger"
+      n: "trigger"
+      r: false
+      sh: "Set when instabox started the operation itself: `idle` (paused when idle), `max_run` (maximum continuous runtime), `memory_pressure` (paused, its processes kept, because the host it ran on was running out of memory; the next use wakes it,…"
+      t: "`$STRING`"
+    }
+    twin: {
+      h: "Twin"
+      n: "twin"
+      r: false
+      sh: "On the answer to a half-size macOS create that opened a Mac: the second sandbox the create made on it (a Mac runs two sandboxes of half its size)."
+      t: "`$ANY`"
+    }
+    type: {
+      h: "Type"
+      n: "type"
+      r: true
+      t: "`$STRING`"
+    }
+    updatedAt: {
+      fo: "date-time"
+      h: "Updated At"
+      n: "updatedAt"
+      r: true
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "operation"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/operations/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "25s"
+                explode: true
+                k: "query"
+                n: "wait"
+                or: "wait"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/operations/{id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "operations"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "field", via: "machineId", entity: path("$.main.kit.entity.machine") }]
+    ]
+  }
+
+}

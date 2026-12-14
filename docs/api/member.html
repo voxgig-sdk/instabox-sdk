@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Member | InstaBox API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="../index.html">InstaBox API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/instabox-sdk">voxgig-sdk/instabox-sdk</a></div></header>
+<div class="site-notice" role="note"></div>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">InstaBox API</a></details>
+<details open><summary>API</summary><a href="../api/index.html">API overview</a>
+<a href="../api/activity_lease.html">ActivityLease</a>
+<a href="../api/app.html">App</a>
+<a href="../api/app_template.html">AppTemplate</a>
+<a href="../api/delivery.html">Delivery</a>
+<a href="../api/exec_history_entry.html">ExecHistoryEntry</a>
+<a href="../api/export.html">Export</a>
+<a href="../api/export_source.html">ExportSource</a>
+<a href="../api/feedback_report.html">FeedbackReport</a>
+<a href="../api/file.html">File</a>
+<a href="../api/github_job.html">GithubJob</a>
+<a href="../api/github_job_stat.html">GithubJobStat</a>
+<a href="../api/gpu_queue.html">GpuQueue</a>
+<a href="../api/identity.html">Identity</a>
+<a href="../api/invite.html">Invite</a>
+<a href="../api/invite_code.html">InviteCode</a>
+<a href="../api/mac_queue.html">MacQueue</a>
+<a href="../api/machine.html">Machine</a>
+<a href="../api/machine_identity.html">MachineIdentity</a>
+<a href="../api/machine_log.html">MachineLog</a>
+<a href="../api/machine_metric.html">MachineMetric</a>
+<a href="../api/machine_secret.html">MachineSecret</a>
+<a href="../api/machine_vault.html">MachineVault</a>
+<a href="../api/me.html">Me</a>
+<a aria-current="page" href="../api/member.html">Member</a><div class="nav-sections"><a class="nav-section" href="#get-v1orgsidmembers">GET /v1/orgs/{id}/members</a>
+<a class="nav-section" href="#delete-v1orgsidmembersuserid">DELETE /v1/orgs/{id}/members/{userId}</a>
+<a class="nav-section" href="#patch-v1orgsidmembersuserid">PATCH /v1/orgs/{id}/members/{userId}</a></div>
+<a href="../api/oom_claim.html">OomClaim</a>
+<a href="../api/operation.html">Operation</a>
+<a href="../api/org.html">Org</a>
+<a href="../api/port.html">Port</a>
+<a href="../api/process.html">Process</a>
+<a href="../api/secret.html">Secret</a>
+<a href="../api/secret_import.html">SecretImport</a>
+<a href="../api/snapshot.html">Snapshot</a>
+<a href="../api/ssh_token.html">SshToken</a>
+<a href="../api/template.html">Template</a>
+<a href="../api/upload_url.html">UploadUrl</a>
+<a href="../api/usage.html">Usage</a>
+<a href="../api/usage_machine.html">UsageMachine</a>
+<a href="../api/webhook.html">Webhook</a></details>
+<details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
+<a href="../guides/first-call.html">Make your first API call</a>
+<a href="../guides/errors.html">Handle errors</a>
+<a href="../guides/concepts.html">Entities, SDKs, and tools</a></details>
+<details><summary>SDKs</summary><a href="../sdks/csharp.html">C#</a>
+<a href="../sdks/go.html">Go</a>
+<a href="../sdks/lua.html">Lua</a>
+<a href="../sdks/php.html">PHP</a>
+<a href="../sdks/postman.html">Postman collections</a>
+<a href="../sdks/py.html">Python</a>
+<a href="../sdks/rb.html">Ruby</a>
+<a href="../sdks/swift.html">Swift</a>
+<a href="../sdks/ts.html">TypeScript</a>
+<a href="../sdks/zig.html">Zig</a></details>
+<details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
+<a href="../tools/go-mcp.html">Go MCP server</a></details>
+<details><summary>Features</summary><a href="../features/debug.html">Debug capture</a>
+<a href="../features/idempotency.html">Idempotency</a>
+<a href="../features/metrics.html">Metrics</a>
+<a href="../features/paging.html">Paging</a>
+<a href="../features/ratelimit.html">Rate limiting</a>
+<a href="../features/retry.html">Retry</a>
+<a href="../features/secrets.html">Secrets</a>
+<a href="../features/test.html">Test transport</a>
+<a href="../features/timeout.html">Timeout</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="member">Member</h1>
+<p>A member of a workspace, with their role. remove takes a member out; your own user ID leaves the workspace.</p>
+<h2 id="operations">Operations</h2>
+<p>Every route this entity exposes. Each route links to its own reference on this page.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Route</th>
+<th>SDK operation</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-v1orgsidmembers"><code>/v1/orgs/{id}/members</code></a></td>
+<td><code>list</code></td>
+<td>The members</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><a href="#delete-v1orgsidmembersuserid"><code>/v1/orgs/{id}/members/{userId}</code></a></td>
+<td><code>remove</code></td>
+<td>Removed</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><a href="#patch-v1orgsidmembersuserid"><code>/v1/orgs/{id}/members/{userId}</code></a></td>
+<td><code>update</code></td>
+<td>Changed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<p>One example per SDK, generated from the API model. The argument names are the parameters and fields of this entity, and the values are placeholders. The examples are not compiled or executed.</p>
+<h3 id="go">Go</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/go.html#set-up-the-client">Go setup</a>, then call the operations:</p>
+<pre><code class="language-go">members, err := client.Member(nil).List(map[string]any{&quot;org_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(members)
+updated, err := client.Member(nil).Update(map[string]any{&quot;id&quot;: 1, &quot;org_id&quot;: &quot;example&quot;, &quot;role&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(updated)
+removed, err := client.Member(nil).Remove(map[string]any{&quot;id&quot;: 1, &quot;org_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(removed)
+</code></pre>
+<h3 id="lua">Lua</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/lua.html#set-up-the-client">Lua setup</a>, then call the operations:</p>
+<pre><code class="language-lua">local members, err = client:Member():list({ org_id = &quot;example&quot; })
+local updated, err = client:Member():update({ id = 1, org_id = &quot;example&quot;, role = &quot;example&quot; })
+local removed, err = client:Member():remove({ id = 1, org_id = &quot;example&quot; })
+</code></pre>
+<h3 id="php">PHP</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/php.html#set-up-the-client">PHP setup</a>, then call the operations:</p>
+<pre><code class="language-php">$members = $client-&gt;Member()-&gt;list([&quot;org_id&quot; =&gt; &quot;example&quot;]);
+$updated = $client-&gt;Member()-&gt;update([&quot;id&quot; =&gt; 1, &quot;org_id&quot; =&gt; &quot;example&quot;, &quot;role&quot; =&gt; &quot;example&quot;]);
+$client-&gt;Member()-&gt;remove([&quot;id&quot; =&gt; 1, &quot;org_id&quot; =&gt; &quot;example&quot;]);
+</code></pre>
+<h3 id="python">Python</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/py.html#set-up-the-client">Python setup</a>, then call the operations:</p>
+<pre><code class="language-py">members = client.Member().list({&quot;org_id&quot;: &quot;example&quot;})
+updated = client.Member().update({&quot;id&quot;: 1, &quot;org_id&quot;: &quot;example&quot;, &quot;role&quot;: &quot;example&quot;})
+client.Member().remove({&quot;id&quot;: 1, &quot;org_id&quot;: &quot;example&quot;})
+</code></pre>
+<h3 id="ruby">Ruby</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/rb.html#set-up-the-client">Ruby setup</a>, then call the operations:</p>
+<pre><code class="language-rb">members = client.Member.list({ &quot;org_id&quot; =&gt; &quot;example&quot; })
+updated = client.Member.update({ &quot;id&quot; =&gt; 1, &quot;org_id&quot; =&gt; &quot;example&quot;, &quot;role&quot; =&gt; &quot;example&quot; })
+client.Member.remove({ &quot;id&quot; =&gt; 1, &quot;org_id&quot; =&gt; &quot;example&quot; })
+</code></pre>
+<h3 id="typescript">TypeScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/ts.html#set-up-the-client">TypeScript setup</a>, then call the operations:</p>
+<pre><code class="language-ts">const members = await client.Member().list({ org_id: &quot;example&quot; })
+const updated = await client.Member().update({ id: 1, org_id: &quot;example&quot;, role: &quot;example&quot; })
+await client.Member().remove({ id: 1, org_id: &quot;example&quot; })
+</code></pre>
+<h2 id="fields">Fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createdAt</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>When they joined.</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Verified email, when available.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Id</td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Login</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Role</td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>User Id</td>
+</tr>
+</tbody>
+</table>
+<h2 id="list">list</h2>
+<h3 id="get-v1orgsidmembers" class="operation" data-method="get"><code>GET</code> /v1/orgs/{id}/members</h3>
+<p>Operation ID: <code>listOrgMembers</code>.</p>
+<p>Authentication: bearer token (<code>bearerAuth</code>) or API key in the header (<code>apiKey</code>) or API key in the cookie (<code>sessionCookie</code>).</p>
+<h4 id="parameters">Parameters</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Org ID (<code>org_</code>...).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses">Responses</h4>
+<h5 id="200-the-members" class="status" data-status="2xx">200: The members</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>members</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>members[].createdAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>When they joined.</td>
+</tr>
+<tr>
+<td><code>members[].email</code></td>
+<td><code>string (email)</code></td>
+<td>No</td>
+<td>Verified email, when available.</td>
+</tr>
+<tr>
+<td><code>members[].login</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>members[].role</code></td>
+<td><code>enum: owner, admin, member</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>members[].userId</code></td>
+<td><code>integer (int64)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-a-credential-401-has-its-own-code-missing_key-malformed_key-invalid_key-expired_key-revoked_key-or-session_expired-with-hint-and-docs-older-servers-sent-unauthenticated-api_key_expired-or-api_key_revoked-other-401s-refresh-tokens-tickets-are-unauthenticated-for-a-missing-or-bad-api-key-or-access-token-the-message-ends-with-how-to-get-a-key-session-and-refresh-token-401s-say-to-sign-in-again-instead-for-example-create-an-api-key-at-httpsdashboardinstaboxshapi-keys-and-send-it-as-quotauthorization-bearer-ltkeygtquot-or-quotx-api-key-ltkeygtquot" class="status" data-status="4xx">401: A credential 401 has its own code: <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code> or <code>session_expired</code>, with <code>hint</code> and <code>docs</code> (older servers sent <code>unauthenticated</code>, <code>api_key_expired</code> or <code>api_key_revoked</code>). Other 401s (refresh tokens, tickets) are <code>unauthenticated</code>. For a missing or bad API key or access token the message ends with how to get a key (session and refresh-token 401s say to sign in again instead), for example <code>create an API key at https://dashboard.instabox.sh/api-keys and send it as &amp;quot;Authorization: Bearer &amp;lt;key&amp;gt;&amp;quot; or &amp;quot;X-API-Key: &amp;lt;key&amp;gt;&amp;quot;</code></h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="403-permission_denied-an-oauth-access-token-was-used-this-route-takes-a-sign-in-session-or-an-api-key" class="status" data-status="4xx">403: <code>permission_denied</code>: an OAuth access token was used; this route takes a sign-in session or an API key</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="404-not_found-no-such-resource-also-for-deleted-sandboxes" class="status" data-status="4xx">404: <code>not_found</code>: no such resource (also for deleted sandboxes)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="remove">remove</h2>
+<h3 id="delete-v1orgsidmembersuserid" class="operation" data-method="delete"><code>DELETE</code> /v1/orgs/{id}/members/{userId}</h3>
+<p>Operation ID: <code>removeOrgMember</code>.</p>
+<p>Authentication: bearer token (<code>bearerAuth</code>) or API key in the header (<code>apiKey</code>) or API key in the cookie (<code>sessionCookie</code>).</p>
+<h4 id="parameters-1">Parameters</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Org ID (<code>org_</code>...).</td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td><code>path</code></td>
+<td><code>integer (int64)</code></td>
+<td>Yes</td>
+<td>The member's user ID.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-1">Responses</h4>
+<h5 id="204-removed" class="status" data-status="2xx">204: Removed</h5>
+<h5 id="401-a-credential-401-has-its-own-code-missing_key-malformed_key-invalid_key-expired_key-revoked_key-or-session_expired-with-hint-and-docs-older-servers-sent-unauthenticated-api_key_expired-or-api_key_revoked-other-401s-refresh-tokens-tickets-are-unauthenticated-for-a-missing-or-bad-api-key-or-access-token-the-message-ends-with-how-to-get-a-key-session-and-refresh-token-401s-say-to-sign-in-again-instead-for-example-create-an-api-key-at-httpsdashboardinstaboxshapi-keys-and-send-it-as-quotauthorization-bearer-ltkeygtquot-or-quotx-api-key-ltkeygtquot-1" class="status" data-status="4xx">401: A credential 401 has its own code: <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code> or <code>session_expired</code>, with <code>hint</code> and <code>docs</code> (older servers sent <code>unauthenticated</code>, <code>api_key_expired</code> or <code>api_key_revoked</code>). Other 401s (refresh tokens, tickets) are <code>unauthenticated</code>. For a missing or bad API key or access token the message ends with how to get a key (session and refresh-token 401s say to sign in again instead), for example <code>create an API key at https://dashboard.instabox.sh/api-keys and send it as &amp;quot;Authorization: Bearer &amp;lt;key&amp;gt;&amp;quot; or &amp;quot;X-API-Key: &amp;lt;key&amp;gt;&amp;quot;</code></h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="403-permission_denied-the-user-is-not-allowed-not-on-the-allowlist-or-not-the-owner-or-an-api-key-was-used-where-only-a-sign-in-session-is-missing_scope-the-api-key-lacks-the-route39s-scope-requiredscopes-names-it-older-servers-sent-insufficient_scope" class="status" data-status="4xx">403: <code>permission_denied</code>: the user is not allowed (not on the allowlist, or not the owner), or an API key was used where only a sign-in session is; <code>missing_scope</code>: the API key lacks the route's scope (<code>requiredScopes</code> names it; older servers sent <code>insufficient_scope</code>)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="404-not_found-no-such-resource-also-for-deleted-sandboxes-1" class="status" data-status="4xx">404: <code>not_found</code>: no such resource (also for deleted sandboxes)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="409-operation_conflict-another-operation-is-active-operationid-names-it-or-the-transition-is-not-allowed-idempotency_conflict-key-reused-for-a-different-request-delete_confirmation_required-a-delete39s-x-confirm-delete-header-is-not-the-sandbox39s-or-snapshot39s-id-or-name-or-a-key-that-must-send-it-left-it-out-machine_not_running-the-sandbox-is-not-running-desktop_not_running-the-vnc-endpoint-before-the-desktop-started-or-for-orca-connections-orca_unsupported-and-runtime_not_ready-retryable" class="status" data-status="4xx">409: <code>operation_conflict</code> (another operation is active; <code>operationId</code> names it, or the transition is not allowed), <code>idempotency_conflict</code> (key reused for a different request), <code>delete_confirmation_required</code> (a delete's <code>X-Confirm-Delete</code> header is not the sandbox's or snapshot's ID or name, or a key that must send it left it out), <code>machine_not_running</code> (the sandbox is not running), <code>desktop_not_running</code> (the VNC endpoint before the desktop started), or for Orca connections <code>orca_unsupported</code> and <code>runtime_not_ready</code> (retryable).</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="update">update</h2>
+<h3 id="patch-v1orgsidmembersuserid" class="operation" data-method="patch"><code>PATCH</code> /v1/orgs/{id}/members/{userId}</h3>
+<p>Operation ID: <code>updateOrgMember</code>.</p>
+<p>Authentication: bearer token (<code>bearerAuth</code>) or API key in the header (<code>apiKey</code>) or API key in the cookie (<code>sessionCookie</code>).</p>
+<h4 id="parameters-2">Parameters</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Org ID (<code>org_</code>...).</td>
+</tr>
+<tr>
+<td><code>userId</code></td>
+<td><code>path</code></td>
+<td><code>integer (int64)</code></td>
+<td>Yes</td>
+<td>The member's user ID.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="request-body">Request body</h4>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>role</code></td>
+<td><code>enum: admin, member</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-2">Responses</h4>
+<h5 id="204-changed" class="status" data-status="2xx">204: Changed</h5>
+<h5 id="400-bad_request-invalid-input-or-missing-idempotency-key-unknown_field-a-body-key-that-is-no-field-of-the-request39s-schema-create-fork-restore-start-stop-suspend-resume-wake-and-patch-of-a-sandbox-the-message-names-it-and-the-closest-known-field-did-you-mean-quottemplateidquot-and-lists-the-known-ones-nothing-is-changed-spec_not_allowed-sandbox-sizes-are-fixed-4-vcpus-8-gib-memory-by-default-limitsmachinespec-and-the-request-names-another-size-create-create-from-a-snapshot-or-someone-other-than-an-admin-tries-to-grow-the-disk-of-a-free-sandbox-or-of-a-sandbox-whose-owner-may-not-resize-disks-on-patch-v1machines123id125-it-is-also-a-vcpusmemmib-size-the-workspace39s-plan-does-not-offer-the-message-lists-the-plan39s-sizes-or-any-new-size-for-a-free-sandbox-whose-size-is-fixed-the-message-gives-the-size-the-sandbox-gets-leaving-the-size-fields-out-always-works-invalid_guest_user-a-create39s-guestuser-is-not-a-valid-linux-user-name-or-is-reserved-root-instabox-the-debian-base-system39s-users-and-groups-such-as-sudo-systemd--vault_unavailable-503-a-vault-item-was-sealed-under-a-master-key-this-server-does-not-have-docsvaultmd" class="status" data-status="4xx">400: <code>bad_request</code>: invalid input or missing Idempotency-Key. <code>unknown_field</code>: a body key that is no field of the request's schema (create, fork, restore, start, stop, suspend, resume, wake and <code>PATCH</code> of a sandbox); the message names it and the closest known field (<code>did you mean &amp;quot;templateId&amp;quot;?</code>) and lists the known ones. Nothing is changed. <code>spec_not_allowed</code>: sandbox sizes are fixed (4 vCPUs, 8 GiB memory by default; <code>limits.machineSpec</code>) and the request names another size (create, create from a snapshot), or someone other than an admin tries to grow the disk of a free sandbox or of a sandbox whose owner may not resize disks. On <code>PATCH /v1/machines/&amp;#123;id&amp;#125;</code> it is also a <code>vcpus</code>/<code>memMiB</code> size the workspace's plan does not offer (the message lists the plan's sizes) or any new size for a free sandbox, whose size is fixed. The message gives the size the sandbox gets; leaving the size fields out always works. <code>invalid_guest_user</code>: a create's <code>guestUser</code> is not a valid Linux user name or is reserved (<code>root</code>, <code>instabox</code>, the Debian base system's users and groups such as <code>sudo</code>, <code>systemd-*</code>). <code>vault_unavailable</code> (503): a Vault item was sealed under a master key this server does not have (docs/vault.md)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-a-credential-401-has-its-own-code-missing_key-malformed_key-invalid_key-expired_key-revoked_key-or-session_expired-with-hint-and-docs-older-servers-sent-unauthenticated-api_key_expired-or-api_key_revoked-other-401s-refresh-tokens-tickets-are-unauthenticated-for-a-missing-or-bad-api-key-or-access-token-the-message-ends-with-how-to-get-a-key-session-and-refresh-token-401s-say-to-sign-in-again-instead-for-example-create-an-api-key-at-httpsdashboardinstaboxshapi-keys-and-send-it-as-quotauthorization-bearer-ltkeygtquot-or-quotx-api-key-ltkeygtquot-2" class="status" data-status="4xx">401: A credential 401 has its own code: <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code> or <code>session_expired</code>, with <code>hint</code> and <code>docs</code> (older servers sent <code>unauthenticated</code>, <code>api_key_expired</code> or <code>api_key_revoked</code>). Other 401s (refresh tokens, tickets) are <code>unauthenticated</code>. For a missing or bad API key or access token the message ends with how to get a key (session and refresh-token 401s say to sign in again instead), for example <code>create an API key at https://dashboard.instabox.sh/api-keys and send it as &amp;quot;Authorization: Bearer &amp;lt;key&amp;gt;&amp;quot; or &amp;quot;X-API-Key: &amp;lt;key&amp;gt;&amp;quot;</code></h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="403-permission_denied-the-user-is-not-allowed-not-on-the-allowlist-or-not-the-owner-or-an-api-key-was-used-where-only-a-sign-in-session-is-missing_scope-the-api-key-lacks-the-route39s-scope-requiredscopes-names-it-older-servers-sent-insufficient_scope-1" class="status" data-status="4xx">403: <code>permission_denied</code>: the user is not allowed (not on the allowlist, or not the owner), or an API key was used where only a sign-in session is; <code>missing_scope</code>: the API key lacks the route's scope (<code>requiredScopes</code> names it; older servers sent <code>insufficient_scope</code>)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="404-not_found-no-such-resource-also-for-deleted-sandboxes-2" class="status" data-status="4xx">404: <code>not_found</code>: no such resource (also for deleted sandboxes)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="409-operation_conflict-another-operation-is-active-operationid-names-it-or-the-transition-is-not-allowed-idempotency_conflict-key-reused-for-a-different-request-delete_confirmation_required-a-delete39s-x-confirm-delete-header-is-not-the-sandbox39s-or-snapshot39s-id-or-name-or-a-key-that-must-send-it-left-it-out-machine_not_running-the-sandbox-is-not-running-desktop_not_running-the-vnc-endpoint-before-the-desktop-started-or-for-orca-connections-orca_unsupported-and-runtime_not_ready-retryable-1" class="status" data-status="4xx">409: <code>operation_conflict</code> (another operation is active; <code>operationId</code> names it, or the transition is not allowed), <code>idempotency_conflict</code> (key reused for a different request), <code>delete_confirmation_required</code> (a delete's <code>X-Confirm-Delete</code> header is not the sandbox's or snapshot's ID or name, or a key that must send it left it out), <code>machine_not_running</code> (the sandbox is not running), <code>desktop_not_running</code> (the VNC endpoint before the desktop started), or for Orca connections <code>orca_unsupported</code> and <code>runtime_not_ready</code> (retryable).</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+</main></div>
+<script src="../assets/search.js" defer></script></body></html>

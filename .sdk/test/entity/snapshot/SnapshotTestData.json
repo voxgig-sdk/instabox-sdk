@@ -1,0 +1,126 @@
+{
+  "existing": {
+    "snapshot": {
+      "SNAPSHOT00": {
+        "createdAt": "sd2",
+        "dataSizeBytes": 211,
+        "defaultSpec": "sd4",
+        "description": "sd5",
+        "error": "sd6",
+        "exclusiveBytes": 215,
+        "forFork": true,
+        "guestUser": "sd9",
+        "id": "SNAPSHOT00",
+        "name": "sdb",
+        "orgId": "sdc",
+        "publishedAt": "sdd",
+        "publisherLogin": "sde",
+        "rootOnly": false,
+        "rootSizeBytes": 224,
+        "sizeLocked": false,
+        "sourceMachineId": "se2",
+        "sourceSnapshotSeq": 227,
+        "status": "se4",
+        "template": {},
+        "visibility": "se6",
+        "machine_id": "MACHINE01"
+      },
+      "SNAPSHOT01": {
+        "createdAt": "s1a4",
+        "dataSizeBytes": 421,
+        "defaultSpec": "s1a6",
+        "description": "s1a7",
+        "error": "s1a8",
+        "exclusiveBytes": 425,
+        "forFork": true,
+        "guestUser": "s1ab",
+        "id": "SNAPSHOT01",
+        "name": "s1ad",
+        "orgId": "s1ae",
+        "publishedAt": "s1af",
+        "publisherLogin": "s1b0",
+        "rootOnly": false,
+        "rootSizeBytes": 434,
+        "sizeLocked": false,
+        "sourceMachineId": "s1b4",
+        "sourceSnapshotSeq": 437,
+        "status": "s1b6",
+        "template": {},
+        "visibility": "s1b8",
+        "machine_id": "MACHINE01"
+      },
+      "SNAPSHOT02": {
+        "createdAt": "s276",
+        "dataSizeBytes": 631,
+        "defaultSpec": "s278",
+        "description": "s279",
+        "error": "s27a",
+        "exclusiveBytes": 635,
+        "forFork": true,
+        "guestUser": "s27d",
+        "id": "SNAPSHOT02",
+        "name": "s27f",
+        "orgId": "s280",
+        "publishedAt": "s281",
+        "publisherLogin": "s282",
+        "rootOnly": false,
+        "rootSizeBytes": 644,
+        "sizeLocked": false,
+        "sourceMachineId": "s286",
+        "sourceSnapshotSeq": 647,
+        "status": "s288",
+        "template": {},
+        "visibility": "s28a",
+        "machine_id": "MACHINE01"
+      }
+    }
+  },
+  "new": {
+    "snapshot": {
+      "snapshot_ref01": {
+        "createdAt": "s348",
+        "dataSizeBytes": 841,
+        "defaultSpec": "s34a",
+        "description": "s34b",
+        "error": "s34c",
+        "exclusiveBytes": 845,
+        "forFork": true,
+        "guestUser": "s34f",
+        "name": "s351",
+        "orgId": "s352",
+        "publishedAt": "s353",
+        "publisherLogin": "s354",
+        "rootOnly": false,
+        "rootSizeBytes": 854,
+        "sizeLocked": false,
+        "sourceMachineId": "s358",
+        "sourceSnapshotSeq": 857,
+        "status": "s35a",
+        "template": {},
+        "visibility": "s35c"
+      }
+    }
+  },
+  "requests": {
+    "POST /v1/machines/{id}/snapshots": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/snapshots": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/snapshots/{id}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "DELETE /v1/snapshots/{id}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

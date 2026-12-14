@@ -1,0 +1,72 @@
+# BasicSshTokenFlow
+
+main: kit: flow: BasicSshTokenFlow:
+{
+  entity: "ssh_token",
+  kind: "basic",
+  name: "BasicSshTokenFlow",
+  step: [
+    {
+      i: {
+        ref: "ssh_token_ref01"
+      }
+
+      m: {
+        machine_id: "machine01"
+      }
+
+      o: "create"
+    }
+
+    {
+      m: {
+        machine_id: "machine01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "ssh_token_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "ssh_token_ref01",
+        suffix: "_rm0"
+      }
+
+      m: {
+        id: "ssh_token01",
+        machine_id: "machine01"
+      }
+
+      o: "remove"
+    }
+
+    {
+      i: {
+        suffix: "_rt0"
+      }
+
+      m: {
+        machine_id: "machine01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemNotExists",
+          def: {
+            ref: "ssh_token_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicSshTokenFlow"
+}

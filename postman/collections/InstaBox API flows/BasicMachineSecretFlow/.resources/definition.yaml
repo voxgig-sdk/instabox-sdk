@@ -1,0 +1,4 @@
+$kind: collection
+id: "4b3c2220-2167-5b56-978a-7a404a0882c5"
+description: "The `BasicMachineSecretFlow` flow of **machine_secret**."
+order: 19000

@@ -1,0 +1,116 @@
+{
+  "existing": {
+    "github_job": {
+      "GITHUB_JOB00": {
+        "actor": "sd2",
+        "branch": "sd3",
+        "commit": "sd4",
+        "completedAt": "sd5",
+        "completionSource": "sd6",
+        "conclusion": "sd7",
+        "createdAt": "sd8",
+        "id": "GITHUB_JOB00",
+        "job": "sda",
+        "labels": [],
+        "machineId": "sdc",
+        "ranOn": "sdd",
+        "readyAt": "sde",
+        "reason": "sdf",
+        "repo": "se0",
+        "size": "se1",
+        "snapshot": "se2",
+        "startedAt": "se3",
+        "state": "se4",
+        "wait": "se5",
+        "workflow": "se6",
+        "org_id": "ORG01"
+      },
+      "GITHUB_JOB01": {
+        "actor": "s1a4",
+        "branch": "s1a5",
+        "commit": "s1a6",
+        "completedAt": "s1a7",
+        "completionSource": "s1a8",
+        "conclusion": "s1a9",
+        "createdAt": "s1aa",
+        "id": "GITHUB_JOB01",
+        "job": "s1ac",
+        "labels": [],
+        "machineId": "s1ae",
+        "ranOn": "s1af",
+        "readyAt": "s1b0",
+        "reason": "s1b1",
+        "repo": "s1b2",
+        "size": "s1b3",
+        "snapshot": "s1b4",
+        "startedAt": "s1b5",
+        "state": "s1b6",
+        "wait": "s1b7",
+        "workflow": "s1b8",
+        "org_id": "ORG01"
+      },
+      "GITHUB_JOB02": {
+        "actor": "s276",
+        "branch": "s277",
+        "commit": "s278",
+        "completedAt": "s279",
+        "completionSource": "s27a",
+        "conclusion": "s27b",
+        "createdAt": "s27c",
+        "id": "GITHUB_JOB02",
+        "job": "s27e",
+        "labels": [],
+        "machineId": "s280",
+        "ranOn": "s281",
+        "readyAt": "s282",
+        "reason": "s283",
+        "repo": "s284",
+        "size": "s285",
+        "snapshot": "s286",
+        "startedAt": "s287",
+        "state": "s288",
+        "wait": "s289",
+        "workflow": "s28a",
+        "org_id": "ORG01"
+      }
+    }
+  },
+  "new": {
+    "github_job": {
+      "github_job_ref01": {
+        "actor": "s348",
+        "branch": "s349",
+        "commit": "s34a",
+        "completedAt": "s34b",
+        "completionSource": "s34c",
+        "conclusion": "s34d",
+        "createdAt": "s34e",
+        "job": "s350",
+        "labels": [],
+        "machineId": "s352",
+        "ranOn": "s353",
+        "readyAt": "s354",
+        "reason": "s355",
+        "repo": "s356",
+        "size": "s357",
+        "snapshot": "s358",
+        "startedAt": "s359",
+        "state": "s35a",
+        "wait": "s35b",
+        "workflow": "s35c"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/orgs/{id}/github/jobs": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/orgs/{id}/github/jobs/{job}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

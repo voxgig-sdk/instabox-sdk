@@ -1,0 +1,85 @@
+{
+  "existing": {
+    "gpu_queue": {
+      "GPU_QUEUE00": {
+        "cancelling": true,
+        "enqueuedAt": "s8d",
+        "expiresAt": "s8e",
+        "gpuType": "s8f",
+        "gpus": 144,
+        "id": "GPU_QUEUE00",
+        "kind": "s92",
+        "machineId": "s93",
+        "machineName": "s94",
+        "orgId": "s95",
+        "position": 150,
+        "reason": "s97",
+        "resolvedAt": "s98",
+        "state": "s99"
+      },
+      "GPU_QUEUE01": {
+        "cancelling": true,
+        "enqueuedAt": "s119",
+        "expiresAt": "s11a",
+        "gpuType": "s11b",
+        "gpus": 284,
+        "id": "GPU_QUEUE01",
+        "kind": "s11e",
+        "machineId": "s11f",
+        "machineName": "s120",
+        "orgId": "s121",
+        "position": 290,
+        "reason": "s123",
+        "resolvedAt": "s124",
+        "state": "s125"
+      },
+      "GPU_QUEUE02": {
+        "cancelling": true,
+        "enqueuedAt": "s1a5",
+        "expiresAt": "s1a6",
+        "gpuType": "s1a7",
+        "gpus": 424,
+        "id": "GPU_QUEUE02",
+        "kind": "s1aa",
+        "machineId": "s1ab",
+        "machineName": "s1ac",
+        "orgId": "s1ad",
+        "position": 430,
+        "reason": "s1af",
+        "resolvedAt": "s1b0",
+        "state": "s1b1"
+      }
+    }
+  },
+  "new": {
+    "gpu_queue": {
+      "gpu_queue_ref01": {
+        "cancelling": true,
+        "enqueuedAt": "s231",
+        "expiresAt": "s232",
+        "gpuType": "s233",
+        "gpus": 564,
+        "kind": "s236",
+        "machineId": "s237",
+        "machineName": "s238",
+        "orgId": "s239",
+        "position": 570,
+        "reason": "s23b",
+        "resolvedAt": "s23c",
+        "state": "s23d"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/gpu-queue": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "DELETE /v1/gpu-queue/{id}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+$kind: http-request
+id: "17c8e7ed-3619-5d54-a673-91d840166fa2"
+description: |-
+  The `list` operation of **file**.
+
+  SDK: `client.File().list({ machine_id: "example" })`
+url: "{{base}}/v1/machines/:id/files"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: path
+    value: ""
+    disabled: true
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this file belongs to.
+scripts:
+  - type: afterResponse
+    code: |-
+      const body = (() => { try { return pm.response.json() } catch (e) { return null } })()
+      const at = (rec, path) => path.split(".").reduce((n, k) => null == n ? n : n[k], rec)
+      const rec = (body?.["entries"] || [])[0]
+      if (pm.response.code < 300 && null != rec) {
+        if (null != at(rec, "path") && !pm.collectionVariables.get("file_id")) pm.collectionVariables.set("file_id", String(at(rec, "path")))
+      }
+    language: text/javascript
+order: 1000

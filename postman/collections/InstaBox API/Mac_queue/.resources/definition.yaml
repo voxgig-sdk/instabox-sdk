@@ -1,0 +1,11 @@
+$kind: collection
+id: e0092dbc-d180-58a4-9742-c0d6ee7a766a
+description: |-
+  A request waiting for a Mac sandbox; remove cancels it.
+
+  The **mac_queue** entity. Its requests address one record by `{{mac_queue_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `id` | string |  |  |
+order: 20000

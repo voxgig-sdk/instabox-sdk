@@ -1,0 +1,134 @@
+# Entity: process
+
+main: kit: entity: process: {
+
+  alias: field: {}
+
+  fields: {
+    command: {
+      h: "Command"
+      n: "command"
+      r: true
+      sh: "The full command line."
+      t: "`$STRING`"
+    }
+    cpuPercent: {
+      h: "Cpu Percent"
+      n: "cpuPercent"
+      r: true
+      t: "`$NUMBER`"
+    }
+    elapsedSeconds: {
+      fo: "int64"
+      h: "Elapsed Seconds"
+      n: "elapsedSeconds"
+      r: true
+      t: "`$INTEGER`"
+    }
+    memPercent: {
+      h: "Mem Percent"
+      n: "memPercent"
+      r: true
+      t: "`$NUMBER`"
+    }
+    pid: {
+      h: "Pid"
+      n: "pid"
+      r: true
+      t: "`$INTEGER`"
+    }
+    ppid: {
+      h: "Ppid"
+      n: "ppid"
+      r: true
+      t: "`$INTEGER`"
+    }
+    user: {
+      h: "User"
+      n: "user"
+      r: true
+      t: "`$STRING`"
+    }
+  }
+
+  name: "process"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}/processes"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "all"
+                or: "all"
+                r: false
+                style: "form"
+                t: "`$BOOLEAN`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/processes"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "processes"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.processes`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") }]
+    ]
+  }
+
+}

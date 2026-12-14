@@ -1,0 +1,143 @@
+# Entity: app_template
+
+main: kit: entity: app_template: {
+
+  alias: field: {}
+
+  fields: {
+    authorGithub: {
+      fo: "uri"
+      h: "Author Github"
+      n: "authorGithub"
+      r: false
+      t: "`$STRING`"
+    }
+    authors: {
+      h: "Authors"
+      n: "authors"
+      r: false
+      t: "`$ARRAY`"
+    }
+    availableGpu: {
+      h: "Available Gpu"
+      n: "availableGpu"
+      r: false
+      t: "`$STRING`"
+    }
+    extras: {
+      h: "Extras"
+      n: "extras"
+      r: false
+      t: "`$ARRAY`"
+    }
+    gpus: {
+      h: "Gpus"
+      n: "gpus"
+      r: true
+      t: "`$ARRAY`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    installCount: {
+      fo: "int64"
+      h: "Install Count"
+      n: "installCount"
+      r: false
+      t: "`$INTEGER`"
+    }
+    installScope: {
+      h: "Install Scope"
+      n: "installScope"
+      r: false
+      t: "`$STRING`"
+    }
+    kind: {
+      h: "Kind"
+      n: "kind"
+      r: false
+      t: "`$STRING`"
+    }
+    recipeUrl: {
+      fo: "uri"
+      h: "Recipe Url"
+      n: "recipeUrl"
+      r: false
+      t: "`$STRING`"
+    }
+    title: {
+      h: "Title"
+      n: "title"
+      r: true
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "app_template"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/app-templates"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "available_for"
+                or: "availableFor"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "org"
+                or: "org"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/app-templates"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "app-templates"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

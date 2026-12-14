@@ -1,0 +1,19 @@
+$kind: http-request
+id: "5d7f6942-02cf-5f6d-923d-7f2ac91e0609"
+description: |-
+  The `exec` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", $action: "exec" })`
+url: "{{base}}/v1/machines/:id/exec"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: "{}"
+order: 13000

@@ -1,0 +1,15 @@
+$kind: http-request
+id: e2cab169-36ab-5ea3-a1b1-28c77ec316f6
+description: |-
+  The `ssh_tokens` action of **machine**, a route of its `remove` operation.
+
+  SDK: `client.Machine().remove({ "id": "ID", $action: "ssh_tokens" })`
+url: "{{base}}/v1/machines/:id/ssh-tokens"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+order: 25000

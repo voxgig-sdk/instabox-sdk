@@ -1,0 +1,18 @@
+$kind: http-request
+id: "89b49904-872b-532c-b23c-adaea473a8d2"
+description: |-
+  The `load` operation of **webhook**.
+
+  SDK: `client.Webhook().load({ id: "example_id", org_id: "example" })`
+url: "{{base}}/v1/orgs/:id/webhooks/:webhookId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this webhook belongs to.
+  - key: webhookId
+    value: "{{webhook_id}}"
+    description: The webhook this request addresses.
+order: 2000

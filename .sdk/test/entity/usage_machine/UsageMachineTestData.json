@@ -1,0 +1,92 @@
+{
+  "existing": {
+    "usage_machine": {
+      "USAGE_MACHINE00": {
+        "computeUSD": 170,
+        "deletedAt": "sab",
+        "diskGiBSeconds": 172,
+        "diskUSD": 173,
+        "egressBytes": 174,
+        "egressUSD": 175,
+        "free": true,
+        "gpuSeconds": 177,
+        "gpuType": "sb2",
+        "gpuUSD": 179,
+        "gpus": 180,
+        "id": "USAGE_MACHINE00",
+        "memGiBSeconds": 182,
+        "metadata": {},
+        "name": "sb8",
+        "runningSeconds": 185,
+        "vcpuSeconds": 186
+      },
+      "USAGE_MACHINE01": {
+        "computeUSD": 340,
+        "deletedAt": "s155",
+        "diskGiBSeconds": 342,
+        "diskUSD": 343,
+        "egressBytes": 344,
+        "egressUSD": 345,
+        "free": true,
+        "gpuSeconds": 347,
+        "gpuType": "s15c",
+        "gpuUSD": 349,
+        "gpus": 350,
+        "id": "USAGE_MACHINE01",
+        "memGiBSeconds": 352,
+        "metadata": {},
+        "name": "s162",
+        "runningSeconds": 355,
+        "vcpuSeconds": 356
+      },
+      "USAGE_MACHINE02": {
+        "computeUSD": 510,
+        "deletedAt": "s1ff",
+        "diskGiBSeconds": 512,
+        "diskUSD": 513,
+        "egressBytes": 514,
+        "egressUSD": 515,
+        "free": true,
+        "gpuSeconds": 517,
+        "gpuType": "s206",
+        "gpuUSD": 519,
+        "gpus": 520,
+        "id": "USAGE_MACHINE02",
+        "memGiBSeconds": 522,
+        "metadata": {},
+        "name": "s20c",
+        "runningSeconds": 525,
+        "vcpuSeconds": 526
+      }
+    }
+  },
+  "new": {
+    "usage_machine": {
+      "usage_machine_ref01": {
+        "computeUSD": 680,
+        "deletedAt": "s2a9",
+        "diskGiBSeconds": 682,
+        "diskUSD": 683,
+        "egressBytes": 684,
+        "egressUSD": 685,
+        "free": true,
+        "gpuSeconds": 687,
+        "gpuType": "s2b0",
+        "gpuUSD": 689,
+        "gpus": 690,
+        "memGiBSeconds": 692,
+        "metadata": {},
+        "name": "s2b6",
+        "runningSeconds": 695,
+        "vcpuSeconds": 696
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/usage/machines": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

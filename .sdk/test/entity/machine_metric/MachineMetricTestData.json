@@ -1,0 +1,88 @@
+{
+  "existing": {
+    "machine_metric": {
+      "MACHINE_METRIC00": {
+        "cpuCount": 150,
+        "cpuUsedPct": 151,
+        "diskReadBytesPerSec": 152,
+        "diskTotal": 153,
+        "diskUsed": 154,
+        "diskWriteBytesPerSec": 155,
+        "gpuCount": 156,
+        "gpuMemTotal": 157,
+        "gpuMemUsed": 158,
+        "gpuUsedPct": 159,
+        "memTotal": 160,
+        "memUsed": 161,
+        "netInBytesPerSec": 162,
+        "netOutBytesPerSec": 163,
+        "timestamp": "sa4",
+        "machine_id": "MACHINE01"
+      },
+      "MACHINE_METRIC01": {
+        "cpuCount": 300,
+        "cpuUsedPct": 301,
+        "diskReadBytesPerSec": 302,
+        "diskTotal": 303,
+        "diskUsed": 304,
+        "diskWriteBytesPerSec": 305,
+        "gpuCount": 306,
+        "gpuMemTotal": 307,
+        "gpuMemUsed": 308,
+        "gpuUsedPct": 309,
+        "memTotal": 310,
+        "memUsed": 311,
+        "netInBytesPerSec": 312,
+        "netOutBytesPerSec": 313,
+        "timestamp": "s13a",
+        "machine_id": "MACHINE01"
+      },
+      "MACHINE_METRIC02": {
+        "cpuCount": 450,
+        "cpuUsedPct": 451,
+        "diskReadBytesPerSec": 452,
+        "diskTotal": 453,
+        "diskUsed": 454,
+        "diskWriteBytesPerSec": 455,
+        "gpuCount": 456,
+        "gpuMemTotal": 457,
+        "gpuMemUsed": 458,
+        "gpuUsedPct": 459,
+        "memTotal": 460,
+        "memUsed": 461,
+        "netInBytesPerSec": 462,
+        "netOutBytesPerSec": 463,
+        "timestamp": "s1d0",
+        "machine_id": "MACHINE01"
+      }
+    }
+  },
+  "new": {
+    "machine_metric": {
+      "machine_metric_ref01": {
+        "cpuCount": 600,
+        "cpuUsedPct": 601,
+        "diskReadBytesPerSec": 602,
+        "diskTotal": 603,
+        "diskUsed": 604,
+        "diskWriteBytesPerSec": 605,
+        "gpuCount": 606,
+        "gpuMemTotal": 607,
+        "gpuMemUsed": 608,
+        "gpuUsedPct": 609,
+        "memTotal": 610,
+        "memUsed": 611,
+        "netInBytesPerSec": 612,
+        "netOutBytesPerSec": 613,
+        "timestamp": "s266"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/machines/{id}/metrics": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

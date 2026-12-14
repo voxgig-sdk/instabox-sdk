@@ -1,0 +1,15 @@
+$kind: http-request
+id: b3af55d2-0315-578b-87df-5a92893e631c
+description: |-
+  The `desktop_stream` action of **machine**, a route of its `remove` operation.
+
+  SDK: `client.Machine().remove({ "id": "ID", $action: "desktop_stream" })`
+url: "{{base}}/v1/machines/:id/desktop/stream"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+order: 24000

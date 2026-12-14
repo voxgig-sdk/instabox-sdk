@@ -1,0 +1,30 @@
+{
+  "existing": {
+    "app": {
+      "APP00": {
+        "machine_id": "MACHINE01",
+        "id": "APP00"
+      },
+      "APP01": {
+        "machine_id": "MACHINE01",
+        "id": "APP01"
+      },
+      "APP02": {
+        "machine_id": "MACHINE01",
+        "id": "APP02"
+      }
+    }
+  },
+  "new": {
+    "app": {
+      "app_ref01": {}
+    }
+  },
+  "requests": {
+    "GET /v1/machines/{id}/app": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

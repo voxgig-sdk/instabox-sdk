@@ -1,0 +1,15 @@
+$kind: http-request
+id: "6cd13dd7-ded3-5032-915f-8e61d9bf8226"
+description: |-
+  The `update` operation of **machine_vault**.
+
+  SDK: `client.MachineVault().update({ machine_id: "example", applied: "example" })`
+url: "{{base}}/v1/machines/:id/vault"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this machine_vault belongs to.
+order: 2000

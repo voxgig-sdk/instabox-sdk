@@ -1,0 +1,18 @@
+$kind: collection
+id: "5c53d452-de2f-5906-9a51-b19a415e4d12"
+description: |-
+  A sandbox's selection of workspace secrets and their delivery status; create delivers them again.
+
+  The **machine_secret** entity, which belongs to a machine. Its requests address one record by `{{machine_secret_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `directSecrets` | array | yes |  |
+  | `envSecrets` | array | yes |  |
+  | `guest` | object |  |  |
+  | `items` | array | yes |  |
+  | `proxy` | object |  |  |
+  | `secrets` | any | yes |  |
+  | `usage` | array |  |  |
+  | `version` | integer | yes |  |
+order: 24000

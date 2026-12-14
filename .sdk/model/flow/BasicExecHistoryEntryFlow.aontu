@@ -1,0 +1,49 @@
+# BasicExecHistoryEntryFlow
+
+main: kit: flow: BasicExecHistoryEntryFlow:
+{
+  entity: "exec_history_entry",
+  kind: "basic",
+  name: "BasicExecHistoryEntryFlow",
+  step: [
+    {
+      m: {
+        machine_id: "machine01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "exec_history_entry_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "exec_history_entry_ref01",
+        srcdatavar: "exec_history_entry_ref01_data",
+        suffix: "_dt0"
+      }
+
+      m: {
+        id: "exec_history_entry01",
+        machine_id: "machine01"
+      }
+
+      o: "load",
+      v: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-exec_history_entry_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicExecHistoryEntryFlow"
+}

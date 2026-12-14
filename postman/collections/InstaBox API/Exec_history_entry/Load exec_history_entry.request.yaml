@@ -1,0 +1,18 @@
+$kind: http-request
+id: "500e92af-0a45-5c71-ac91-184c2bee7b16"
+description: |-
+  The `load` operation of **exec_history_entry**.
+
+  SDK: `client.ExecHistoryEntry().load({ id: "example_id", machine_id: "example" })`
+url: "{{base}}/v1/machines/:id/history/:execId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this exec_history_entry belongs to.
+  - key: execId
+    value: "{{exec_history_entry_id}}"
+    description: The exec_history_entry this request addresses.
+order: 2000

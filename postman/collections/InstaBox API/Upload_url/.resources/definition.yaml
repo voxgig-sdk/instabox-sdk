@@ -1,0 +1,18 @@
+$kind: collection
+id: "3122d1fc-4ee8-58a0-8bd3-caf868a6f7f3"
+description: |-
+  A short-lived signed URL that uploads one file into a sandbox.
+
+  The **upload_url** entity, which belongs to a machine. Its requests address one record by `{{upload_url_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `expiresAt` | string | yes |  |
+  | `expiresInSeconds` | integer |  |  |
+  | `maxBytes` | integer | yes |  |
+  | `method` | string | yes |  |
+  | `mode` | string |  |  |
+  | `parents` | boolean |  |  |
+  | `path` | string | yes |  |
+  | `url` | string | yes |  |
+order: 36000

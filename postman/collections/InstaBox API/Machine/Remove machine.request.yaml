@@ -1,0 +1,27 @@
+$kind: http-request
+id: ed8799cd-fbe1-5962-9918-0175327b6265
+description: |-
+  The `remove` operation of **machine**.
+
+  SDK: `client.Machine().remove({ id: "example_id" })`
+url: "{{base}}/v1/machines/:id"
+method: DELETE
+headers:
+  Accept: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+queryParams:
+  - key: now
+    value: ""
+    disabled: true
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code < 300) {
+        pm.collectionVariables.unset("machine_id")
+      }
+    language: text/javascript
+order: 23000

@@ -1,0 +1,27 @@
+$kind: collection
+id: "6067546b-f5a5-5cb6-8714-1221d58349f5"
+description: |-
+  A feedback report, filed with the account's support ticket.
+
+  The **feedback_report** entity. Its requests address one record by `{{feedback_report_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `area` | string |  |  |
+  | `client_version` | string |  |  |
+  | `command` | string |  |  |
+  | `component` | string |  |  |
+  | `detail` | string |  |  |
+  | `doc_ref` | string |  |  |
+  | `error` | string |  |  |
+  | `expected` | string |  |  |
+  | `id` | string | yes |  |
+  | `os` | string |  |  |
+  | `sandbox` | string |  |  |
+  | `severity` | string |  |  |
+  | `status` | string | yes |  |
+  | `ticket` | object |  |  |
+  | `title` | string |  |  |
+  | `type` | string |  |  |
+  | `workaround` | string |  |  |
+order: 11000

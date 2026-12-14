@@ -1,0 +1,236 @@
+# Entity: machine_vault
+
+main: kit: entity: machine_vault: {
+
+  alias: field: {}
+
+  fields: {
+    applied: {
+      h: "Applied"
+      n: "applied"
+      op: {
+        load: {
+          req: true
+          type: "`$ANY`"
+        }
+      }
+      r: false
+      sh: "The last write into the machine; null: none yet."
+      t: "`$ANY`"
+    }
+    at: {
+      fo: "date-time"
+      h: "At"
+      n: "at"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    enabled: {
+      h: "Enabled"
+      n: "enabled"
+      op: {
+        load: {
+          req: true
+          type: "`$BOOLEAN`"
+        }
+      }
+      r: false
+      sh: "The machine takes the Vault."
+      t: "`$BOOLEAN`"
+    }
+    env: {
+      h: "Env"
+      n: "env"
+      op: {
+        update: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      sh: "The variables exported."
+      t: "`$ARRAY`"
+    }
+    error: {
+      h: "Error"
+      n: "error"
+      r: false
+      sh: "Why the write failed, when it did."
+      t: "`$STRING`"
+    }
+    files: {
+      h: "Files"
+      n: "files"
+      op: {
+        update: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      sh: "The files written (or, when the write failed, those of the last write, kept for the next reconciliation)."
+      t: "`$ARRAY`"
+    }
+    items: {
+      h: "Items"
+      n: "items"
+      op: {
+        load: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      sh: "The items that apply with the machine's current metadata (none when enabled is false)."
+      t: "`$ARRAY`"
+    }
+    kept: {
+      h: "Kept"
+      n: "kept"
+      r: false
+      sh: "Files that no longer apply but were left (changed in the machine since, or not writable)."
+      t: "`$ARRAY`"
+    }
+    removed: {
+      h: "Removed"
+      n: "removed"
+      r: false
+      sh: "Files of an earlier write removed because they no longer apply."
+      t: "`$ARRAY`"
+    }
+  }
+
+  name: "machine_vault"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}/vault"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/vault"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "vault"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          co: {
+            id: "POST /v1/machines/{id}/vault"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/machines/{id}/vault"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "vault"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") }]
+    ]
+  }
+
+}

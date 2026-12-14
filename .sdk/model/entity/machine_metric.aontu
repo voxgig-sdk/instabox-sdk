@@ -1,0 +1,201 @@
+# Entity: machine_metric
+
+main: kit: entity: machine_metric: {
+
+  alias: field: {}
+
+  fields: {
+    cpuCount: {
+      h: "Cpu Count"
+      n: "cpuCount"
+      r: true
+      sh: "vCPUs."
+      t: "`$INTEGER`"
+    }
+    cpuUsedPct: {
+      h: "Cpu Used Pct"
+      n: "cpuUsedPct"
+      r: true
+      sh: "CPU time used over the sandbox's vCPUs, 0-100."
+      t: "`$NUMBER`"
+    }
+    diskReadBytesPerSec: {
+      h: "Disk Read Bytes Per Sec"
+      n: "diskReadBytesPerSec"
+      r: false
+      sh: "Storage reads, bytes per second over 90 s."
+      t: "`$NUMBER`"
+    }
+    diskTotal: {
+      fo: "int64"
+      h: "Disk Total"
+      n: "diskTotal"
+      r: true
+      sh: "Disk (`/data`) size; the root filesystem is not counted."
+      t: "`$INTEGER`"
+    }
+    diskUsed: {
+      fo: "int64"
+      h: "Disk Used"
+      n: "diskUsed"
+      r: false
+      sh: "`/data`'s used bytes, on the latest sample of a running sandbox only (read inside it: the last read, refreshed in the background at most once a minute and at most 10 minutes old); absent otherwise."
+      t: "`$INTEGER`"
+    }
+    diskWriteBytesPerSec: {
+      h: "Disk Write Bytes Per Sec"
+      n: "diskWriteBytesPerSec"
+      r: false
+      sh: "Storage writes, bytes per second over 90 s."
+      t: "`$NUMBER`"
+    }
+    gpuCount: {
+      h: "Gpu Count"
+      n: "gpuCount"
+      r: false
+      sh: "GPU sandboxes only: the sandbox's GPUs."
+      t: "`$INTEGER`"
+    }
+    gpuMemTotal: {
+      fo: "int64"
+      h: "Gpu Mem Total"
+      n: "gpuMemTotal"
+      r: false
+      sh: "GPU sandboxes only: its GPU type's memory times gpuCount, bytes."
+      t: "`$INTEGER`"
+    }
+    gpuMemUsed: {
+      fo: "int64"
+      h: "Gpu Mem Used"
+      n: "gpuMemUsed"
+      r: false
+      sh: "GPU sandboxes only: GPU memory in use, bytes, summed over the sandbox's GPUs."
+      t: "`$INTEGER`"
+    }
+    gpuUsedPct: {
+      h: "Gpu Used Pct"
+      n: "gpuUsedPct"
+      r: false
+      sh: "GPU sandboxes only: the share of the time a kernel ran on the sandbox's GPUs, averaged over them (0-100)."
+      t: "`$NUMBER`"
+    }
+    memTotal: {
+      fo: "int64"
+      h: "Mem Total"
+      n: "memTotal"
+      r: true
+      sh: "Memory size."
+      t: "`$INTEGER`"
+    }
+    memUsed: {
+      fo: "int64"
+      h: "Mem Used"
+      n: "memUsed"
+      r: true
+      sh: "Memory in use inside the sandbox: its size less what the guest reports as available, so page cache is not counted."
+      t: "`$INTEGER`"
+    }
+    netInBytesPerSec: {
+      h: "Net In Bytes Per Sec"
+      n: "netInBytesPerSec"
+      r: false
+      sh: "Network traffic to the sandbox, bytes per second over 90 s."
+      t: "`$NUMBER`"
+    }
+    netOutBytesPerSec: {
+      h: "Net Out Bytes Per Sec"
+      n: "netOutBytesPerSec"
+      r: false
+      sh: "Network traffic from the sandbox (egress), bytes per second over 90 s."
+      t: "`$NUMBER`"
+    }
+    timestamp: {
+      fo: "date-time"
+      h: "Timestamp"
+      n: "timestamp"
+      r: true
+      t: "`$STRING`"
+    }
+  }
+
+  name: "machine_metric"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}/metrics"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "since"
+                or: "since"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/metrics"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "metrics"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.metrics`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") }]
+    ]
+  }
+
+}

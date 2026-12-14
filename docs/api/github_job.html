@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GithubJob | InstaBox API</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="site-title" href="../index.html">InstaBox API<span>SDK documentation</span></a><div class="site-links"><a class="repo-link" href="https://github.com/voxgig-sdk/instabox-sdk">voxgig-sdk/instabox-sdk</a></div></header>
+<div class="site-notice" role="note"></div>
+<div class="shell"><nav class="site-nav" aria-label="Documentation"><div class="search"><label for="search">Search documentation</label><input id="search" type="search" data-base="../" placeholder="Find a guide or reference"><div id="results" aria-live="polite"></div></div><details><summary>Overview</summary><a href="../index.html">InstaBox API</a></details>
+<details open><summary>API</summary><a href="../api/index.html">API overview</a>
+<a href="../api/activity_lease.html">ActivityLease</a>
+<a href="../api/app.html">App</a>
+<a href="../api/app_template.html">AppTemplate</a>
+<a href="../api/delivery.html">Delivery</a>
+<a href="../api/exec_history_entry.html">ExecHistoryEntry</a>
+<a href="../api/export.html">Export</a>
+<a href="../api/export_source.html">ExportSource</a>
+<a href="../api/feedback_report.html">FeedbackReport</a>
+<a href="../api/file.html">File</a>
+<a aria-current="page" href="../api/github_job.html">GithubJob</a><div class="nav-sections"><a class="nav-section" href="#get-v1orgsidgithubjobs">GET /v1/orgs/{id}/github/jobs</a>
+<a class="nav-section" href="#get-v1orgsidgithubjobsjob">GET /v1/orgs/{id}/github/jobs/{job}</a></div>
+<a href="../api/github_job_stat.html">GithubJobStat</a>
+<a href="../api/gpu_queue.html">GpuQueue</a>
+<a href="../api/identity.html">Identity</a>
+<a href="../api/invite.html">Invite</a>
+<a href="../api/invite_code.html">InviteCode</a>
+<a href="../api/mac_queue.html">MacQueue</a>
+<a href="../api/machine.html">Machine</a>
+<a href="../api/machine_identity.html">MachineIdentity</a>
+<a href="../api/machine_log.html">MachineLog</a>
+<a href="../api/machine_metric.html">MachineMetric</a>
+<a href="../api/machine_secret.html">MachineSecret</a>
+<a href="../api/machine_vault.html">MachineVault</a>
+<a href="../api/me.html">Me</a>
+<a href="../api/member.html">Member</a>
+<a href="../api/oom_claim.html">OomClaim</a>
+<a href="../api/operation.html">Operation</a>
+<a href="../api/org.html">Org</a>
+<a href="../api/port.html">Port</a>
+<a href="../api/process.html">Process</a>
+<a href="../api/secret.html">Secret</a>
+<a href="../api/secret_import.html">SecretImport</a>
+<a href="../api/snapshot.html">Snapshot</a>
+<a href="../api/ssh_token.html">SshToken</a>
+<a href="../api/template.html">Template</a>
+<a href="../api/upload_url.html">UploadUrl</a>
+<a href="../api/usage.html">Usage</a>
+<a href="../api/usage_machine.html">UsageMachine</a>
+<a href="../api/webhook.html">Webhook</a></details>
+<details><summary>Guides</summary><a href="../guides/authentication.html">Authentication</a>
+<a href="../guides/first-call.html">Make your first API call</a>
+<a href="../guides/errors.html">Handle errors</a>
+<a href="../guides/concepts.html">Entities, SDKs, and tools</a></details>
+<details><summary>SDKs</summary><a href="../sdks/csharp.html">C#</a>
+<a href="../sdks/go.html">Go</a>
+<a href="../sdks/lua.html">Lua</a>
+<a href="../sdks/php.html">PHP</a>
+<a href="../sdks/postman.html">Postman collections</a>
+<a href="../sdks/py.html">Python</a>
+<a href="../sdks/rb.html">Ruby</a>
+<a href="../sdks/swift.html">Swift</a>
+<a href="../sdks/ts.html">TypeScript</a>
+<a href="../sdks/zig.html">Zig</a></details>
+<details><summary>Tools</summary><a href="../tools/go-cli.html">Go CLI</a>
+<a href="../tools/go-mcp.html">Go MCP server</a></details>
+<details><summary>Features</summary><a href="../features/debug.html">Debug capture</a>
+<a href="../features/idempotency.html">Idempotency</a>
+<a href="../features/metrics.html">Metrics</a>
+<a href="../features/paging.html">Paging</a>
+<a href="../features/ratelimit.html">Rate limiting</a>
+<a href="../features/retry.html">Retry</a>
+<a href="../features/secrets.html">Secrets</a>
+<a href="../features/test.html">Test transport</a>
+<a href="../features/timeout.html">Timeout</a></details></nav><main id="content"><div class="page-context"><span class="section-dot" aria-hidden="true"></span>API</div><h1 id="githubjob">GithubJob</h1>
+<p>A GitHub Actions job run on a workspace's CI sandboxes, with its state, its wait and its outcome.</p>
+<h2 id="operations">Operations</h2>
+<p>Every route this entity exposes. Each route links to its own reference on this page.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Route</th>
+<th>SDK operation</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-v1orgsidgithubjobs"><code>/v1/orgs/{id}/github/jobs</code></a></td>
+<td><code>list</code></td>
+<td>The jobs</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><a href="#get-v1orgsidgithubjobsjob"><code>/v1/orgs/{id}/github/jobs/{job}</code></a></td>
+<td><code>load</code></td>
+<td>The job</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<p>One example per SDK, generated from the API model. The argument names are the parameters and fields of this entity, and the values are placeholders. The examples are not compiled or executed.</p>
+<h3 id="go">Go</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/go.html#set-up-the-client">Go setup</a>, then call the operations:</p>
+<pre><code class="language-go">github_jobs, err := client.GithubJob(nil).List(map[string]any{&quot;org_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(github_jobs)
+github_job, err := client.GithubJob(nil).Load(map[string]any{&quot;id&quot;: 1, &quot;org_id&quot;: &quot;example&quot;}, nil)
+if err != nil {
+    panic(err)
+}
+fmt.Println(github_job)
+</code></pre>
+<h3 id="lua">Lua</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/lua.html#set-up-the-client">Lua setup</a>, then call the operations:</p>
+<pre><code class="language-lua">local github_jobs, err = client:GithubJob():list({ org_id = &quot;example&quot; })
+local github_job, err = client:GithubJob():load({ id = 1, org_id = &quot;example&quot; })
+</code></pre>
+<h3 id="php">PHP</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/php.html#set-up-the-client">PHP setup</a>, then call the operations:</p>
+<pre><code class="language-php">$github_jobs = $client-&gt;GithubJob()-&gt;list([&quot;org_id&quot; =&gt; &quot;example&quot;]);
+$github_job = $client-&gt;GithubJob()-&gt;load([&quot;id&quot; =&gt; 1, &quot;org_id&quot; =&gt; &quot;example&quot;]);
+</code></pre>
+<h3 id="python">Python</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/py.html#set-up-the-client">Python setup</a>, then call the operations:</p>
+<pre><code class="language-py">github_jobs = client.GithubJob().list({&quot;org_id&quot;: &quot;example&quot;})
+github_job = client.GithubJob().load({&quot;id&quot;: 1, &quot;org_id&quot;: &quot;example&quot;})
+</code></pre>
+<h3 id="ruby">Ruby</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/rb.html#set-up-the-client">Ruby setup</a>, then call the operations:</p>
+<pre><code class="language-rb">github_jobs = client.GithubJob.list({ &quot;org_id&quot; =&gt; &quot;example&quot; })
+github_job = client.GithubJob.load({ &quot;id&quot; =&gt; 1, &quot;org_id&quot; =&gt; &quot;example&quot; })
+</code></pre>
+<h3 id="typescript">TypeScript</h3>
+<p>Construct <code>client</code> as shown in the <a href="../sdks/ts.html#set-up-the-client">TypeScript setup</a>, then call the operations:</p>
+<pre><code class="language-ts">const github_jobs = await client.GithubJob().list({ org_id: &quot;example&quot; })
+const github_job = await client.GithubJob().load({ id: 1, org_id: &quot;example&quot; })
+</code></pre>
+<h2 id="fields">Fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>actor</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GitHub login that triggered its run; left out for a job recorded before it was.</td>
+</tr>
+<tr>
+<td><code>branch</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Its run's head branch; left out for a job recorded before it was.</td>
+</tr>
+<tr>
+<td><code>commit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Its run's head commit SHA; left out for a job recorded before it was.</td>
+</tr>
+<tr>
+<td><code>completedAt</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Completed At</td>
+</tr>
+<tr>
+<td><code>completionSource</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>How instabox learned the job completed: webhook (GitHub's completed event), <code>runner_gone</code> (GitHub removed its runner and answered the job ended), <code>runner_gone_timeout</code> (GitHub removed its runner but still had the job running after instabox…</td>
+</tr>
+<tr>
+<td><code>conclusion</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>GitHub's conclusion once completed: success, failure, cancelled...</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>When GitHub queued it.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td>The GitHub workflow job ID.</td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Job</td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>array</code></td>
+<td>Yes</td>
+<td>The job's runs-on labels.</td>
+</tr>
+<tr>
+<td><code>machineId</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The CI box the job runs or ran on: its own, one handed to it while it waited, or, when GitHub ran it on another runner (ranOn), that runner's box.</td>
+</tr>
+<tr>
+<td><code>ranOn</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The runner GitHub ran the job on.</td>
+</tr>
+<tr>
+<td><code>readyAt</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>When instabox first had a runner ready for the job (its CI box's runner registered and started, or the pool runner that ran it; never before createdAt).</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Why the job waits, was refused or failed.</td>
+</tr>
+<tr>
+<td><code>repo</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>owner/name</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The size label among them: instabox-macos for a macOS job (runs-on: instabox-macos), instabox-macos-large for a large one (runs-on: instabox-macos-large), where the workspace runs them.</td>
+</tr>
+<tr>
+<td><code>snapshot</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The snapshot (name or ID, lower-case) its <code>SIZE-snapshot-&amp;lt;snapshot&amp;gt;</code> label (for example</td>
+</tr>
+<tr>
+<td><code>startedAt</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>When a runner took it; the wait is from createdAt.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>State</td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>What a job no runner has taken yet waits on, when reason gives no wait of its own: <code>no runner yet: ...</code> while instabox starts a box or pool runner for it, or <code>runner ready, waiting for GitHub to assign it</code> once a runner that can take it…</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Workflow</td>
+</tr>
+</tbody>
+</table>
+<h2 id="list">list</h2>
+<h3 id="get-v1orgsidgithubjobs" class="operation" data-method="get"><code>GET</code> /v1/orgs/{id}/github/jobs</h3>
+<p>Operation ID: <code>listGitHubJobs</code>.</p>
+<p>Authentication: bearer token (<code>bearerAuth</code>) or API key in the header (<code>apiKey</code>) or API key in the cookie (<code>sessionCookie</code>).</p>
+<h4 id="parameters">Parameters</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Org ID (<code>org_</code>...).</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>query</code></td>
+<td><code>enum: all, running, waiting, succeeded, failed, refused</code></td>
+<td>No</td>
+<td>The jobs of one state group: <code>running</code> (<code>starting</code> or <code>started</code>), <code>waiting</code>, <code>succeeded</code> (<code>completed</code> with conclusion <code>success</code>), <code>failed</code> (<code>completed</code> with conclusion <code>failure</code> or <code>timed_out</code>, <code>refused</code> or <code>failed</code>; <code>cancelled</code> and <code>skipped</code> are not failures) or <code>refused</code> (of <code>failed</code>, the jobs that never started: a daily limit, a size the plan does not offer, ...).</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td><code>query</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Page size.</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td><code>query</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Only the jobs queued at or after this time (RFC 3339); <code>counts</code> follow it.</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td><code>query</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>Only the jobs queued before this time (RFC 3339), after <code>from</code>; <code>counts</code> follow it.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td><code>query</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Jobs of the group to skip.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses">Responses</h4>
+<h5 id="200-the-jobs" class="status" data-status="2xx">200: The jobs</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>counts</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>The org's jobs in each state group that <code>state</code> takes.</td>
+</tr>
+<tr>
+<td><code>counts.all</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>counts.failed</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td><code>completed</code> with conclusion <code>failure</code> or <code>timed_out</code>, <code>refused</code> or <code>failed</code>.</td>
+</tr>
+<tr>
+<td><code>counts.refused</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td><code>refused</code>, of <code>failed</code>: never started.</td>
+</tr>
+<tr>
+<td><code>counts.running</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td><code>starting</code> or <code>started</code>.</td>
+</tr>
+<tr>
+<td><code>counts.succeeded</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td><code>completed</code> with conclusion <code>success</code>.</td>
+</tr>
+<tr>
+<td><code>counts.waiting</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>hasMore</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>More jobs of the state group asked for follow this page (next: offset + limit).</td>
+</tr>
+<tr>
+<td><code>installUrl</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Where an owner or admin installs the App and links it to the org, in a browser signed in to instabox.</td>
+</tr>
+<tr>
+<td><code>jobs</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jobs[].actor</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GitHub login that triggered its run; left out for a job recorded before it was.</td>
+</tr>
+<tr>
+<td><code>jobs[].branch</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Its run's head branch; left out for a job recorded before it was.</td>
+</tr>
+<tr>
+<td><code>jobs[].commit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Its run's head commit SHA; left out for a job recorded before it was.</td>
+</tr>
+<tr>
+<td><code>jobs[].completedAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jobs[].completionSource</code></td>
+<td><code>enum: webhook, runner_gone, runner_gone_timeout, github_api, access_lost</code></td>
+<td>No</td>
+<td>How instabox learned the job completed: webhook (GitHub's completed event), <code>runner_gone</code> (GitHub removed its runner and answered the job ended), <code>runner_gone_timeout</code> (GitHub removed its runner but still had the job running after instabox waited 5 minutes; the box was deleted anyway), <code>github_api</code> (GitHub's job API answered the job ended: a runner-pool job, or one whose completed event never came because its box is gone or GitHub refuses instabox its runner) or <code>access_lost</code> (GitHub refused instabox the job for 5 minutes, as after its repository is removed from the instabox GitHub App or the App is suspended or uninstalled; instabox ended it without GitHub's result and deleted its box). Left out before it completes and for jobs completed before it was recorded.</td>
+</tr>
+<tr>
+<td><code>jobs[].conclusion</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>GitHub's conclusion once completed: success, failure, cancelled...</td>
+</tr>
+<tr>
+<td><code>jobs[].createdAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>When GitHub queued it.</td>
+</tr>
+<tr>
+<td><code>jobs[].id</code></td>
+<td><code>integer (int64)</code></td>
+<td>Yes</td>
+<td>The GitHub workflow job ID.</td>
+</tr>
+<tr>
+<td><code>jobs[].job</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jobs[].labels</code></td>
+<td><code>array of string</code></td>
+<td>Yes</td>
+<td>The job's runs-on labels.</td>
+</tr>
+<tr>
+<td><code>jobs[].machineId</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The CI box the job runs or ran on: its own, one handed to it while it waited, or, when GitHub ran it on another runner (ranOn), that runner's box. Omitted while it has none, or when that runner's box is not known.</td>
+</tr>
+<tr>
+<td><code>jobs[].ranOn</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The runner GitHub ran the job on.</td>
+</tr>
+<tr>
+<td><code>jobs[].readyAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When instabox first had a runner ready for the job (its CI box's runner registered and started, or the pool runner that ran it; never before createdAt). Splits the wait: box ready (instabox's) up to it, pickup (GitHub's) from it to startedAt. Left out when not known: a job recorded before it was, or one GitHub ran on another job's box before its own runner was ready.</td>
+</tr>
+<tr>
+<td><code>jobs[].reason</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Why the job waits, was refused or failed.</td>
+</tr>
+<tr>
+<td><code>jobs[].repo</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>owner/name</td>
+</tr>
+<tr>
+<td><code>jobs[].size</code></td>
+<td><code>enum: instabox-small, instabox-medium, instabox-large, instabox-xlarge, instabox-2xlarge, instabox-macos, ...</code></td>
+<td>No</td>
+<td>The size label among them: instabox-macos for a macOS job (runs-on: instabox-macos), instabox-macos-large for a large one (runs-on: instabox-macos-large), where the workspace runs them.</td>
+</tr>
+<tr>
+<td><code>jobs[].snapshot</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The snapshot (name or ID, lower-case) its <code>SIZE-snapshot-&amp;lt;snapshot&amp;gt;</code> label (for example <code>instabox-medium-snapshot-acme-warm</code>) starts its box from instead of the stock <code>ci</code> template: a ready snapshot of a <code>ci</code> machine in the org the App install is linked to, else the job is refused, as is one of a public repository or of one that runs workflows of pull requests from forks. Absent: none.</td>
+</tr>
+<tr>
+<td><code>jobs[].startedAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When a runner took it; the wait is from createdAt.</td>
+</tr>
+<tr>
+<td><code>jobs[].state</code></td>
+<td><code>enum: waiting, starting, started, completed, refused, failed</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>jobs[].wait</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>What a job no runner has taken yet waits on, when reason gives no wait of its own: <code>no runner yet: ...</code> while instabox starts a box or pool runner for it, or <code>runner ready, waiting for GitHub to assign it</code> once a runner that can take it is up (GitHub hands the job over; after 10 minutes without it instabox replaces the box). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>jobs[].workflow</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>linked</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>An install of the GitHub App is linked to the org.</td>
+</tr>
+<tr>
+<td><code>macosJobs</code></td>
+<td><code>boolean</code></td>
+<td>No</td>
+<td>macOS jobs (runs-on: instabox-macos) run for the org: an admin turned them on for it. Absent: they are refused.</td>
+</tr>
+<tr>
+<td><code>setup</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td>What the CI page's setup steps count: only the jobs of the installs linked to the org now. An App uninstalled and installed again is a new install, so the setup starts over while the old jobs stay listed and in <code>counts</code>.</td>
+</tr>
+<tr>
+<td><code>setup.queued</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>A job came in.</td>
+</tr>
+<tr>
+<td><code>setup.ran</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>A job ran to its end on a CI box, whatever its conclusion.</td>
+</tr>
+<tr>
+<td><code>setup.running</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td><code>starting</code> or <code>started</code>.</td>
+</tr>
+<tr>
+<td><code>setup.waiting</code></td>
+<td><code>integer</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unlinked</code></td>
+<td><code>array of object</code></td>
+<td>Yes</td>
+<td>Installs unlinked from the org when the member who linked them left it; their jobs start nothing until an owner or admin links them again.</td>
+</tr>
+<tr>
+<td><code>unlinked[].account</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>The GitHub user or organization login the App is installed on.</td>
+</tr>
+<tr>
+<td><code>unlinked[].id</code></td>
+<td><code>integer (int64)</code></td>
+<td>Yes</td>
+<td>GitHub's installation ID.</td>
+</tr>
+<tr>
+<td><code>unlinked[].reason</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Why it was unlinked, for example <code>unlinked when alice left the workspace</code>.</td>
+</tr>
+<tr>
+<td><code>unlinked[].unlinkedAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-a-credential-401-has-its-own-code-missing_key-malformed_key-invalid_key-expired_key-revoked_key-or-session_expired-with-hint-and-docs-older-servers-sent-unauthenticated-api_key_expired-or-api_key_revoked-other-401s-refresh-tokens-tickets-are-unauthenticated-for-a-missing-or-bad-api-key-or-access-token-the-message-ends-with-how-to-get-a-key-session-and-refresh-token-401s-say-to-sign-in-again-instead-for-example-create-an-api-key-at-httpsdashboardinstaboxshapi-keys-and-send-it-as-quotauthorization-bearer-ltkeygtquot-or-quotx-api-key-ltkeygtquot" class="status" data-status="4xx">401: A credential 401 has its own code: <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code> or <code>session_expired</code>, with <code>hint</code> and <code>docs</code> (older servers sent <code>unauthenticated</code>, <code>api_key_expired</code> or <code>api_key_revoked</code>). Other 401s (refresh tokens, tickets) are <code>unauthenticated</code>. For a missing or bad API key or access token the message ends with how to get a key (session and refresh-token 401s say to sign in again instead), for example <code>create an API key at https://dashboard.instabox.sh/api-keys and send it as &amp;quot;Authorization: Bearer &amp;lt;key&amp;gt;&amp;quot; or &amp;quot;X-API-Key: &amp;lt;key&amp;gt;&amp;quot;</code></h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="403-permission_denied-the-user-is-not-allowed-not-on-the-allowlist-or-not-the-owner-or-an-api-key-was-used-where-only-a-sign-in-session-is-missing_scope-the-api-key-lacks-the-route39s-scope-requiredscopes-names-it-older-servers-sent-insufficient_scope" class="status" data-status="4xx">403: <code>permission_denied</code>: the user is not allowed (not on the allowlist, or not the owner), or an API key was used where only a sign-in session is; <code>missing_scope</code>: the API key lacks the route's scope (<code>requiredScopes</code> names it; older servers sent <code>insufficient_scope</code>)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="404-not_found-no-such-resource-also-for-deleted-sandboxes" class="status" data-status="4xx">404: <code>not_found</code>: no such resource (also for deleted sandboxes)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="load">load</h2>
+<h3 id="get-v1orgsidgithubjobsjob" class="operation" data-method="get"><code>GET</code> /v1/orgs/{id}/github/jobs/{job}</h3>
+<p>Operation ID: <code>getGitHubJob</code>.</p>
+<p>Authentication: bearer token (<code>bearerAuth</code>) or API key in the header (<code>apiKey</code>) or API key in the cookie (<code>sessionCookie</code>).</p>
+<h4 id="parameters-1">Parameters</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>Org ID (<code>org_</code>...).</td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td><code>path</code></td>
+<td><code>integer (int64)</code></td>
+<td>Yes</td>
+<td>GitHub's job ID.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="responses-1">Responses</h4>
+<h5 id="200-the-job" class="status" data-status="2xx">200: The job</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boxCreatedAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When its own CI box was created. Absent: no box yet, or GitHub ran the job on another job's box.</td>
+</tr>
+<tr>
+<td><code>boxRunningAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When that box first ran.</td>
+</tr>
+<tr>
+<td><code>branch</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Its run's branch, from GitHub.</td>
+</tr>
+<tr>
+<td><code>commit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Its run's commit SHA, from GitHub.</td>
+</tr>
+<tr>
+<td><code>failedStep</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The first step that failed, from GitHub.</td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>job.actor</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The GitHub login that triggered its run; left out for a job recorded before it was.</td>
+</tr>
+<tr>
+<td><code>job.branch</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Its run's head branch; left out for a job recorded before it was.</td>
+</tr>
+<tr>
+<td><code>job.commit</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Its run's head commit SHA; left out for a job recorded before it was.</td>
+</tr>
+<tr>
+<td><code>job.completedAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>job.completionSource</code></td>
+<td><code>enum: webhook, runner_gone, runner_gone_timeout, github_api, access_lost</code></td>
+<td>No</td>
+<td>How instabox learned the job completed: webhook (GitHub's completed event), <code>runner_gone</code> (GitHub removed its runner and answered the job ended), <code>runner_gone_timeout</code> (GitHub removed its runner but still had the job running after instabox waited 5 minutes; the box was deleted anyway), <code>github_api</code> (GitHub's job API answered the job ended: a runner-pool job, or one whose completed event never came because its box is gone or GitHub refuses instabox its runner) or <code>access_lost</code> (GitHub refused instabox the job for 5 minutes, as after its repository is removed from the instabox GitHub App or the App is suspended or uninstalled; instabox ended it without GitHub's result and deleted its box). Left out before it completes and for jobs completed before it was recorded.</td>
+</tr>
+<tr>
+<td><code>job.conclusion</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>GitHub's conclusion once completed: success, failure, cancelled...</td>
+</tr>
+<tr>
+<td><code>job.createdAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>Yes</td>
+<td>When GitHub queued it.</td>
+</tr>
+<tr>
+<td><code>job.id</code></td>
+<td><code>integer (int64)</code></td>
+<td>Yes</td>
+<td>The GitHub workflow job ID.</td>
+</tr>
+<tr>
+<td><code>job.job</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>job.labels</code></td>
+<td><code>array of string</code></td>
+<td>Yes</td>
+<td>The job's runs-on labels.</td>
+</tr>
+<tr>
+<td><code>job.machineId</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The CI box the job runs or ran on: its own, one handed to it while it waited, or, when GitHub ran it on another runner (ranOn), that runner's box. Omitted while it has none, or when that runner's box is not known.</td>
+</tr>
+<tr>
+<td><code>job.ranOn</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The runner GitHub ran the job on.</td>
+</tr>
+<tr>
+<td><code>job.readyAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When instabox first had a runner ready for the job (its CI box's runner registered and started, or the pool runner that ran it; never before createdAt). Splits the wait: box ready (instabox's) up to it, pickup (GitHub's) from it to startedAt. Left out when not known: a job recorded before it was, or one GitHub ran on another job's box before its own runner was ready.</td>
+</tr>
+<tr>
+<td><code>job.reason</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>Why the job waits, was refused or failed.</td>
+</tr>
+<tr>
+<td><code>job.repo</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td>owner/name</td>
+</tr>
+<tr>
+<td><code>job.size</code></td>
+<td><code>enum: instabox-small, instabox-medium, instabox-large, instabox-xlarge, instabox-2xlarge, instabox-macos, ...</code></td>
+<td>No</td>
+<td>The size label among them: instabox-macos for a macOS job (runs-on: instabox-macos), instabox-macos-large for a large one (runs-on: instabox-macos-large), where the workspace runs them.</td>
+</tr>
+<tr>
+<td><code>job.snapshot</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The snapshot (name or ID, lower-case) its <code>SIZE-snapshot-&amp;lt;snapshot&amp;gt;</code> label (for example <code>instabox-medium-snapshot-acme-warm</code>) starts its box from instead of the stock <code>ci</code> template: a ready snapshot of a <code>ci</code> machine in the org the App install is linked to, else the job is refused, as is one of a public repository or of one that runs workflows of pull requests from forks. Absent: none.</td>
+</tr>
+<tr>
+<td><code>job.startedAt</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When a runner took it; the wait is from createdAt.</td>
+</tr>
+<tr>
+<td><code>job.state</code></td>
+<td><code>enum: waiting, starting, started, completed, refused, failed</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>job.wait</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>What a job no runner has taken yet waits on, when reason gives no wait of its own: <code>no runner yet: ...</code> while instabox starts a box or pool runner for it, or <code>runner ready, waiting for GitHub to assign it</code> once a runner that can take it is up (GitHub hands the job over; after 10 minutes without it instabox replaces the box). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>job.workflow</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>memMiB</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td></td>
+</tr>
+<tr>
+<td><code>vcpus</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>The machine of its size.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="401-a-credential-401-has-its-own-code-missing_key-malformed_key-invalid_key-expired_key-revoked_key-or-session_expired-with-hint-and-docs-older-servers-sent-unauthenticated-api_key_expired-or-api_key_revoked-other-401s-refresh-tokens-tickets-are-unauthenticated-for-a-missing-or-bad-api-key-or-access-token-the-message-ends-with-how-to-get-a-key-session-and-refresh-token-401s-say-to-sign-in-again-instead-for-example-create-an-api-key-at-httpsdashboardinstaboxshapi-keys-and-send-it-as-quotauthorization-bearer-ltkeygtquot-or-quotx-api-key-ltkeygtquot-1" class="status" data-status="4xx">401: A credential 401 has its own code: <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code> or <code>session_expired</code>, with <code>hint</code> and <code>docs</code> (older servers sent <code>unauthenticated</code>, <code>api_key_expired</code> or <code>api_key_revoked</code>). Other 401s (refresh tokens, tickets) are <code>unauthenticated</code>. For a missing or bad API key or access token the message ends with how to get a key (session and refresh-token 401s say to sign in again instead), for example <code>create an API key at https://dashboard.instabox.sh/api-keys and send it as &amp;quot;Authorization: Bearer &amp;lt;key&amp;gt;&amp;quot; or &amp;quot;X-API-Key: &amp;lt;key&amp;gt;&amp;quot;</code></h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="403-permission_denied-the-user-is-not-allowed-not-on-the-allowlist-or-not-the-owner-or-an-api-key-was-used-where-only-a-sign-in-session-is-missing_scope-the-api-key-lacks-the-route39s-scope-requiredscopes-names-it-older-servers-sent-insufficient_scope-1" class="status" data-status="4xx">403: <code>permission_denied</code>: the user is not allowed (not on the allowlist, or not the owner), or an API key was used where only a sign-in session is; <code>missing_scope</code>: the API key lacks the route's scope (<code>requiredScopes</code> names it; older servers sent <code>insufficient_scope</code>)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="404-not_found-no-such-resource-also-for-deleted-sandboxes-1" class="status" data-status="4xx">404: <code>not_found</code>: no such resource (also for deleted sandboxes)</h5>
+<p><code>application/json</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>object</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.at</code></td>
+<td><code>string (date-time)</code></td>
+<td>No</td>
+<td>When it happened, for a stop the platform found (a sandbox's <code>lastError</code> with code <code>host_oom</code>, <code>vmm_crashed</code> or <code>guest_reboot_loop</code>; <code>hint</code> says what to do). The next successful start clears the error. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.code</code></td>
+<td><code>enum: unauthenticated, missing_key, malformed_key, invalid_key, expired_key, revoked_key, ...</code></td>
+<td>Yes</td>
+<td>Machine-readable code. HTTP status per code is fixed.</td>
+</tr>
+<tr>
+<td><code>error.docs</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>A URL documenting the error (credential errors). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.docs_url</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>The code's entry on the errors page, on every error response: https://instabox.sh/docs/errors#&lt;code&gt; with underscores as dashes (for example #credit-exhausted): its HTTP status, whether to retry and what to do. Snake case, unlike the other fields. Absent from a failed operation's <code>error</code> and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.hint</code></td>
+<td><code>string</code></td>
+<td>No</td>
+<td>The next step that fixes the error (credential errors, a start quota's refusal). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.message</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.operationId</code></td>
+<td><code>string,null</code></td>
+<td>Yes</td>
+<td>For <code>operation_conflict</code>, the active operation.</td>
+</tr>
+<tr>
+<td><code>error.payUrl</code></td>
+<td><code>string (uri)</code></td>
+<td>No</td>
+<td>For a plan upgrade's 402 <code>payment_failed</code> with reason <code>authentication_required</code>, the Stripe page where the bank's confirmation is given and the upgrade's invoice paid; the plan changes once it is paid. Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>error.reason</code></td>
+<td><code>enum: missing_key, malformed_key, invalid_key, expired_key, revoked_key, session_expired, ...</code></td>
+<td>No</td>
+<td>The same as <code>code</code> for credential errors (401 <code>missing_key</code>, <code>malformed_key</code>, <code>invalid_key</code>, <code>expired_key</code>, <code>revoked_key</code>, <code>session_expired</code>; 403 <code>missing_scope</code>). For 409 <code>machine_cooldown</code>, the automatic abuse check whose pause locks the sandbox: <code>abuse_egress_blocklist</code> (it tried to connect to a blocked destination on the egress blocklist, not a DNS lookup), <code>abuse_network_flows</code> (scanning or attack traffic), <code>abuse_cpu</code> (mining); absent for a max-run cooldown. For a retryable 409 <code>fork_unavailable</code>, why the source's host cannot take the fork: <code>source_host_unavailable</code> (it takes no new sandboxes) or <code>source_host_full</code> (no room now). For a 409 <code>fork_unavailable</code> that is not retryable, <code>source_not_local</code> when the source is stopped and its host no longer keeps a local copy of it. For a card top-up's 402 <code>payment_failed</code>: <code>card_declined</code>, or <code>authentication_required</code> (the bank asks to confirm the payment; pay with <code>newCard</code>). For a plan upgrade's 402 <code>payment_failed</code>: <code>authentication_required</code> (confirm and pay on <code>payUrl</code>; the plan changes once it is paid). For a create's 429 <code>rate_limited</code>: <code>creates_per_day</code> when it is the workspace's plan's sandbox creates a day, which resets at 00:00 UTC; <code>starts_per_day</code>, <code>starts_per_hour</code> or <code>starts_per_minute</code> when it is the workspace's start quota in the last 24 hours, hour or minute (Retry-After: when enough creates leave the window, an hour at most; <code>hint</code> the next step); absent for its starts a minute. Absent on other errors and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.requestId</code></td>
+<td><code>string</code></td>
+<td>Yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>error.requiredScopes</code></td>
+<td><code>array of string</code></td>
+<td>No</td>
+<td>For <code>missing_scope</code>, the scopes the route accepts; the key needs one of them.</td>
+</tr>
+<tr>
+<td><code>error.retryAfterSeconds</code></td>
+<td><code>integer</code></td>
+<td>No</td>
+<td>Seconds to wait before trying again: a retryable <code>no_capacity</code> (60, as a 503 or on a failed operation's <code>error</code>), <code>rate_limited</code>, <code>machine_cooldown</code> and agent sign-up <code>quota_exceeded</code>. An error response also sends it as the <code>Retry-After</code> header; a failed operation's <code>error</code> has only this field. Absent otherwise and from older servers.</td>
+</tr>
+<tr>
+<td><code>error.retryable</code></td>
+<td><code>boolean</code></td>
+<td>Yes</td>
+<td>True if the same request may succeed later.</td>
+</tr>
+</tbody>
+</table>
+</main></div>
+<script src="../assets/search.js" defer></script></body></html>

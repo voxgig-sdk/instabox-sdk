@@ -1,0 +1,20 @@
+$kind: collection
+id: eae8c08e-3556-5dcc-bc83-fd7969f453e5
+description: |-
+  Statistics of a workspace's GitHub Actions jobs over the last seven days or a chosen range.
+
+  The **github_job_stat** entity, which belongs to a org. Its requests address one record by `{{github_job_stat_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `buckets` | array |  |  |
+  | `bySize` | array | yes |  |
+  | `days` | integer | yes |  |
+  | `jobs` | integer | yes |  |
+  | `passed` | integer | yes |  |
+  | `perDay` | array | yes |  |
+  | `ran` | integer | yes |  |
+  | `run` | object |  |  |
+  | `step` | integer |  |  |
+  | `wait` | object |  |  |
+order: 15000

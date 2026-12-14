@@ -1,0 +1,6 @@
+/dist/
+/instabox-cli
+/go-cli
+/go.work
+/go.work.sum
+.jostraca/

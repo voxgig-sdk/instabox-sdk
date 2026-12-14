@@ -1,0 +1,97 @@
+{
+  "existing": {
+    "export": {
+      "EXPORT00": {
+        "bytes": 150,
+        "createdAt": "s97",
+        "error": "s98",
+        "expiresAt": "s99",
+        "fileName": "s9a",
+        "id": "EXPORT00",
+        "machineId": "s9c",
+        "name": "s9d",
+        "orgId": "s9e",
+        "readyAt": "s9f",
+        "requestedBy": 160,
+        "savedAt": "sa1",
+        "sha256": "sa2",
+        "snapshotId": "sa3",
+        "status": "sa4",
+        "org_id": "ORG01"
+      },
+      "EXPORT01": {
+        "bytes": 300,
+        "createdAt": "s12d",
+        "error": "s12e",
+        "expiresAt": "s12f",
+        "fileName": "s130",
+        "id": "EXPORT01",
+        "machineId": "s132",
+        "name": "s133",
+        "orgId": "s134",
+        "readyAt": "s135",
+        "requestedBy": 310,
+        "savedAt": "s137",
+        "sha256": "s138",
+        "snapshotId": "s139",
+        "status": "s13a",
+        "org_id": "ORG01"
+      },
+      "EXPORT02": {
+        "bytes": 450,
+        "createdAt": "s1c3",
+        "error": "s1c4",
+        "expiresAt": "s1c5",
+        "fileName": "s1c6",
+        "id": "EXPORT02",
+        "machineId": "s1c8",
+        "name": "s1c9",
+        "orgId": "s1ca",
+        "readyAt": "s1cb",
+        "requestedBy": 460,
+        "savedAt": "s1cd",
+        "sha256": "s1ce",
+        "snapshotId": "s1cf",
+        "status": "s1d0",
+        "org_id": "ORG01"
+      }
+    }
+  },
+  "new": {
+    "export": {
+      "export_ref01": {
+        "bytes": 600,
+        "createdAt": "s259",
+        "error": "s25a",
+        "expiresAt": "s25b",
+        "fileName": "s25c",
+        "machineId": "s25e",
+        "name": "s25f",
+        "orgId": "s260",
+        "readyAt": "s261",
+        "requestedBy": 610,
+        "savedAt": "s263",
+        "sha256": "s264",
+        "snapshotId": "s265",
+        "status": "s266"
+      }
+    }
+  },
+  "requests": {
+    "POST /v1/orgs/{id}/exports": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/exports/{id}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/exports/{id}/download": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

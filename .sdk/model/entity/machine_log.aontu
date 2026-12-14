@@ -1,0 +1,155 @@
+# Entity: machine_log
+
+main: kit: entity: machine_log: {
+
+  alias: field: {}
+
+  fields: {
+    console: {
+      h: "Console"
+      n: "console"
+      r: true
+      sh: "Console output: the last `tail` lines, or with `after`, the output written since that cursor."
+      t: "`$STRING`"
+    }
+    consoleReset: {
+      h: "Console Reset"
+      n: "consoleReset"
+      r: false
+      sh: "`after` was past the end of the log because it was rotated and the kept previous 8 MiB no longer reach back to the cursor, so `console` starts again at the beginning of the current log and output in between is missing."
+      t: "`$BOOLEAN`"
+    }
+    consoleTruncated: {
+      h: "Console Truncated"
+      n: "consoleTruncated"
+      r: false
+      sh: "There is older console output than `console`: the log goes back further than `tail` lines, or than the bytes read for them (256 per line, at least 64 KiB, at most 1 MiB), so long lines give fewer than `tail`."
+      t: "`$BOOLEAN`"
+    }
+    consoleUnavailable: {
+      h: "Console Unavailable"
+      n: "consoleUnavailable"
+      r: false
+      sh: "Why there is no console output, e.g."
+      t: "`$STRING`"
+    }
+    cursor: {
+      fo: "int64"
+      h: "Cursor"
+      n: "cursor"
+      r: true
+      sh: "Where `console` ends; pass it as `after` to read only newer output."
+      t: "`$INTEGER`"
+    }
+    machineId: {
+      h: "Machine Id"
+      n: "machineId"
+      r: true
+      t: "`$STRING`"
+    }
+    operations: {
+      h: "Operations"
+      n: "operations"
+      r: true
+      sh: "The last 20 operations, oldest first."
+      t: "`$ARRAY`"
+    }
+    state: {
+      h: "State"
+      n: "state"
+      r: true
+      sh: "The sandbox's state, as on Machine."
+      t: "`$STRING`"
+    }
+  }
+
+  name: "machine_log"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/machines/{id}/logs"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "machine_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "after"
+                or: "after"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "tail"
+                or: "tail"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/machines/{id}/logs"
+          q: {
+            exist: [
+              "machine_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "machine_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "machines"
+            }
+            {
+              var: "machine_id"
+            }
+            {
+              lit: "logs"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.machine") }]
+    ]
+  }
+
+}

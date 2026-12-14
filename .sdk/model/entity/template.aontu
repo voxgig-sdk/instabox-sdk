@@ -1,0 +1,236 @@
+# Entity: template
+
+main: kit: entity: template: {
+
+  alias: field: {}
+
+  fields: {
+    arch: {
+      h: "Arch"
+      n: "arch"
+      r: true
+      t: "`$STRING`"
+    }
+    capabilities: {
+      h: "Capabilities"
+      n: "capabilities"
+      r: false
+      sh: "`identity-reset`: its sandboxes can be snapshotted."
+      t: "`$ARRAY`"
+    }
+    creatable: {
+      h: "Creatable"
+      n: "creatable"
+      r: false
+      sh: "Whether a create may name this template (`POST /v1/machines` `templateId`): false for a `hidden` one, which is refused with `400`."
+      t: "`$BOOLEAN`"
+    }
+    default: {
+      h: "Default"
+      n: "default"
+      r: false
+      sh: "This is the version a create naming neither `templateId` nor `snapshotId` gets (the `latest` agent-browser)."
+      t: "`$BOOLEAN`"
+    }
+    defaultSpec: {
+      h: "Default Spec"
+      n: "defaultSpec"
+      r: true
+      sh: "A sandbox's size."
+      t: "`$OBJECT`"
+    }
+    description: {
+      h: "Description"
+      n: "description"
+      r: false
+      t: "`$STRING`"
+    }
+    digest: {
+      h: "Digest"
+      n: "digest"
+      r: true
+      sh: "sha256:<rootfs sha>"
+      t: "`$STRING`"
+    }
+    gpu: {
+      h: "Gpu"
+      n: "gpu"
+      r: false
+      sh: "A GPU template: a create from it needs `gpu` (CreateMachineRequest), and a create with `gpu` takes only a GPU template."
+      t: "`$BOOLEAN`"
+    }
+    gpuMode: {
+      h: "Gpu Mode"
+      n: "gpuMode"
+      r: false
+      sh: "On a GPU template, how its sandboxes run: `vm` (gVisor on a cloud GPU VM) or `metal` (a VM with whole GPUs on bare metal)."
+      t: "`$STRING`"
+    }
+    gpuTypes: {
+      h: "Gpu Types"
+      n: "gpuTypes"
+      r: false
+      sh: "On a GPU template, the GPU types a create from it may ask for."
+      t: "`$ARRAY`"
+    }
+    hidden: {
+      h: "Hidden"
+      n: "hidden"
+      r: false
+      sh: "This template is no longer offered for new sandboxes: a create naming it is refused."
+      t: "`$BOOLEAN`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    kernel: {
+      h: "Kernel"
+      n: "kernel"
+      r: false
+      sh: "The guest kernel this version runs, `sha256:<hex>`: every sandbox created from it is pinned to that kernel for its whole life (cold boots, snapshots, restores and moves never use another) and is placed only on hosts that have it."
+      t: "`$STRING`"
+    }
+    latest: {
+      h: "Latest"
+      n: "latest"
+      r: false
+      sh: "This is the version a create naming this `templateId` without a `templateVersion` gets: set on one creatable version per id."
+      t: "`$BOOLEAN`"
+    }
+    minimumLease: {
+      h: "Minimum Lease"
+      n: "minimumLease"
+      r: false
+      sh: "On a macOS template: a sandbox from it leases a whole Mac to its org for at least `hours`, and a create needs `acceptMinimumLease` (CreateMachineRequest)."
+      t: "`$ANY`"
+    }
+    os: {
+      h: "Os"
+      n: "os"
+      r: false
+      sh: "The template's guest OS."
+      t: "`$STRING`"
+    }
+    ownSize: {
+      h: "Own Size"
+      n: "ownSize"
+      r: false
+      sh: "This template has its own size: `defaultSpec` is the only size a sandbox created from it gets in the org listed for (`orgId`), whatever the plan's sizes."
+      t: "`$BOOLEAN`"
+    }
+    pool: {
+      h: "Pool"
+      n: "pool"
+      r: false
+      sh: "Where every sandbox of this version runs (`mac` for macOS); its `defaultSpec` and `sizes` are then the sizes such a sandbox gets, whatever the plan's sizes and vCPU limit."
+      t: "`$STRING`"
+    }
+    preboot: {
+      h: "Preboot"
+      n: "preboot"
+      r: false
+      sh: "New sandboxes of this template version start faster: they come from an already booted copy, one per `prebootSpecs` entry (absent: its `defaultSpec`)."
+      t: "`$BOOLEAN`"
+    }
+    prebootSpecs: {
+      h: "Preboot Specs"
+      n: "prebootSpecs"
+      r: false
+      sh: "The sizes `preboot` applies to."
+      t: "`$ARRAY`"
+    }
+    restricted: {
+      h: "Restricted"
+      n: "restricted"
+      r: false
+      sh: "An internal test: only the accounts the operator listed, and admins, see it in this list or can create from it (a create by anyone else answers as for an unknown template)."
+      t: "`$BOOLEAN`"
+    }
+    runtime: {
+      h: "Runtime"
+      n: "runtime"
+      r: false
+      sh: "Software baked into the template, e.g."
+      t: "`$OBJECT`"
+    }
+    sizes: {
+      h: "Sizes"
+      n: "sizes"
+      r: false
+      sh: "A pool template's sizes besides `defaultSpec` (`vcpus` and `memMiB`; the disks are `defaultSpec`'s)."
+      t: "`$ARRAY`"
+    }
+    staged: {
+      h: "Staged"
+      n: "staged"
+      r: false
+      sh: "A new version on its way to the hosts: a create may name it with `templateVersion`."
+      t: "`$BOOLEAN`"
+    }
+    version: {
+      h: "Version"
+      n: "version"
+      r: true
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "template"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/templates"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "org_id"
+                or: "orgId"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/templates"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "templates"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.templates`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

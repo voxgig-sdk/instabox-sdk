@@ -1,0 +1,48 @@
+{
+  "existing": {
+    "machine_identity": {
+      "MACHINE_IDENTITY00": {
+        "identities": [],
+        "items": [],
+        "state": "s20",
+        "machine_id": "MACHINE01",
+        "id": "MACHINE_IDENTITY00"
+      },
+      "MACHINE_IDENTITY01": {
+        "identities": [],
+        "items": [],
+        "state": "s3e",
+        "machine_id": "MACHINE01",
+        "id": "MACHINE_IDENTITY01"
+      },
+      "MACHINE_IDENTITY02": {
+        "identities": [],
+        "items": [],
+        "state": "s5c",
+        "machine_id": "MACHINE01",
+        "id": "MACHINE_IDENTITY02"
+      }
+    }
+  },
+  "new": {
+    "machine_identity": {
+      "machine_identity_ref01": {
+        "identities": [],
+        "items": [],
+        "state": "s7a"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/machines/{id}/identities": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "PUT /v1/machines/{id}/identities": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

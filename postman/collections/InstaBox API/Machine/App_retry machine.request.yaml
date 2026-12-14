@@ -1,0 +1,15 @@
+$kind: http-request
+id: "476d378b-959a-593c-9ebc-4c467f7ba30c"
+description: |-
+  The `app_retry` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", $action: "app_retry" })`
+url: "{{base}}/v1/machines/:id/app/retry"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+order: 7000

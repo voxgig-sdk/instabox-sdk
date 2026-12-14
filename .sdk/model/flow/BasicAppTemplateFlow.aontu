@@ -1,0 +1,22 @@
+# BasicAppTemplateFlow
+
+main: kit: flow: BasicAppTemplateFlow:
+{
+  entity: "app_template",
+  kind: "basic",
+  name: "BasicAppTemplateFlow",
+  step: [
+    {
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "app_template_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicAppTemplateFlow"
+}

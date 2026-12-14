@@ -1,0 +1,305 @@
+# Entity: me
+
+main: kit: entity: me: {
+
+  alias: field: {}
+
+  fields: {
+    activated: {
+      h: "Activated"
+      n: "activated"
+      r: false
+      sh: "This account passed the invite gate (admins always have)."
+      t: "`$BOOLEAN`"
+    }
+    admin: {
+      h: "Admin"
+      n: "admin"
+      r: false
+      sh: "The user is an admin and may use the admin-only endpoints (`/v1/admin`)."
+      t: "`$BOOLEAN`"
+    }
+    adminUrl: {
+      fo: "uri"
+      h: "Admin Url"
+      n: "adminUrl"
+      r: false
+      sh: "Admins only: the origin of the admin console when it has its own (the server's `adminUrl`)."
+      t: "`$STRING`"
+    }
+    allowedSpecs: {
+      h: "Allowed Specs"
+      n: "allowedSpecs"
+      r: false
+      sh: "The sizes your new sandboxes may have in your personal org (no `rootDiskGiB`: the template's)."
+      t: "`$ARRAY`"
+    }
+    alwaysOnAllowed: {
+      h: "Always On Allowed"
+      n: "alwaysOnAllowed"
+      r: false
+      sh: "Whether 0 (off) is a choice too, on `org`'s plan (the personal org's for a sign-in session)."
+      t: "`$BOOLEAN`"
+    }
+    avatarUrl: {
+      fo: "uri"
+      h: "Avatar Url"
+      n: "avatarUrl"
+      r: false
+      t: "`$STRING`"
+    }
+    billingEnabled: {
+      h: "Billing Enabled"
+      n: "billingEnabled"
+      r: false
+      sh: "Paid plans can be subscribed: the server has Stripe configured."
+      t: "`$BOOLEAN`"
+    }
+    csrfToken: {
+      h: "Csrf Token"
+      n: "csrfToken"
+      r: false
+      sh: "Browser sessions only."
+      t: "`$STRING`"
+    }
+    directSecretRefs: {
+      h: "Direct Secret Refs"
+      n: "directSecretRefs"
+      r: false
+      sh: "This site takes direct Secret file references and renamed variables (`directSecrets`) and exec `secretEnvs`."
+      t: "`$BOOLEAN`"
+    }
+    disabled: {
+      h: "Disabled"
+      n: "disabled"
+      r: false
+      sh: "An administrator disabled the account."
+      t: "`$BOOLEAN`"
+    }
+    diskResize: {
+      h: "Disk Resize"
+      n: "diskResize"
+      r: false
+      sh: "An admin's override of disk growth (`PATCH /v1/machines/{id}` `persistentDiskGiB`, `rootDiskGiB`): `allow` grows free sandboxes' disks too, `deny` none."
+      t: "`$STRING`"
+    }
+    email: {
+      h: "Email"
+      n: "email"
+      r: false
+      sh: "The account's email, which an org invite must be sent to for it to join."
+      t: "`$STRING`"
+    }
+    emailInvites: {
+      h: "Email Invites"
+      n: "emailInvites"
+      r: false
+      sh: "This server emails workspace invites (server.json `email`)."
+      t: "`$BOOLEAN`"
+    }
+    exportOnly: {
+      h: "Export Only"
+      n: "exportOnly"
+      r: false
+      sh: "This session can only export the account's own data (docs/data-export.md, \"Disabled accounts\"): `GET /v1/orgs`, `GET` and `POST /v1/orgs/{id}/exports`, `GET /v1/exports/{id}` and its download."
+      t: "`$BOOLEAN`"
+    }
+    fixedAutoSuspendSeconds: {
+      h: "Fixed Auto Suspend Seconds"
+      n: "fixedAutoSuspendSeconds"
+      r: false
+      sh: "The idle auto-suspend every sandbox of this account gets on a server that offers no choice; absent when the account chooses (`manualLifecycle`, or `idleChoicesSeconds`)."
+      t: "`$INTEGER`"
+    }
+    idleChoicesSeconds: {
+      h: "Idle Choices Seconds"
+      n: "idleChoicesSeconds"
+      r: false
+      sh: "The idle times offered (300 to 1800, 5 to 30 minutes; docs/pricing.md): a request may send any whole minute from the first to the last."
+      t: "`$ARRAY`"
+    }
+    inviteRequired: {
+      h: "Invite Required"
+      n: "inviteRequired"
+      r: false
+      sh: "This server gates new accounts behind an invite code (docs/invites.md)."
+      t: "`$BOOLEAN`"
+    }
+    liveResize: {
+      h: "Live Resize"
+      n: "liveResize"
+      r: false
+      sh: "The `apply` this account's workspace may send with `PATCH /v1/machines/{id}` to change a running sandbox's `vcpus` and `memMiB` without a restart: `move` or `live`."
+      t: "`$STRING`"
+    }
+    login: {
+      h: "Login"
+      n: "login"
+      r: true
+      sh: "GitHub login at last sign-in (display only)."
+      t: "`$STRING`"
+    }
+    macQueue: {
+      h: "Mac Queue"
+      n: "macQueue"
+      r: false
+      sh: "The server's Mac queue is on (`macQueue`): a macOS create or start that sends `queue` waits for a Mac when none is free."
+      t: "`$BOOLEAN`"
+    }
+    machineMetrics: {
+      h: "Machine Metrics"
+      n: "machineMetrics"
+      r: false
+      sh: "Clients show this account per-sandbox metrics (the dashboard's Metrics tab, `instabox metrics`): admins always, every account once the server sets `machineMetricsForAll`."
+      t: "`$BOOLEAN`"
+    }
+    manualLifecycle: {
+      h: "Manual Lifecycle"
+      n: "manualLifecycle"
+      r: false
+      sh: "An admin let this account manage its sandboxes' lifecycle (docs/idle-suspend.md): the `autoSuspendAfterSeconds` it sends applies (0: off)."
+      t: "`$BOOLEAN`"
+    }
+    movePersonal: {
+      h: "Move Personal"
+      n: "movePersonal"
+      r: false
+      sh: "This account may move its personal plan into a workspace it owns (`POST /v1/orgs/{id}/billing/move-personal`): admins always, every account once the server sets `movePersonalForAll`."
+      t: "`$BOOLEAN`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: false
+      t: "`$STRING`"
+    }
+    networkPolicy: {
+      h: "Network Policy"
+      n: "networkPolicy"
+      r: false
+      sh: "The server offers outbound network policies to this caller: `networkPolicy` is a field of create, fork and `PATCH /v1/machines/{id}`, and clients show the feature."
+      t: "`$BOOLEAN`"
+    }
+    oauthPublishing: {
+      h: "Oauth Publishing"
+      n: "oauthPublishing"
+      r: false
+      sh: "This account may create and edit OAuth apps (`/v1/orgs/{id}/oauth/apps`): admins always, every account once publishing is open to every workspace."
+      t: "`$BOOLEAN`"
+    }
+    org: {
+      h: "Org"
+      n: "org"
+      r: false
+      sh: "The org `allowedSpecs`, `idleChoicesSeconds` and `alwaysOnAllowed` describe: your personal org, or a workspace key's workspace."
+      t: "`$ANY`"
+    }
+    orgId: {
+      h: "Org Id"
+      n: "orgId"
+      r: false
+      sh: "Set for a workspace API key: its workspace."
+      t: "`$STRING`"
+    }
+    paidActivation: {
+      h: "Paid Activation"
+      n: "paidActivation"
+      r: false
+      sh: "An account the invite gate holds back may buy a workspace (`POST /v1/orgs`) instead, and is activated once its plan takes effect (docs/invites.md)."
+      t: "`$BOOLEAN`"
+    }
+    plans: {
+      h: "Plans"
+      n: "plans"
+      r: false
+      sh: "The paid plans an org can go on (Pro, Builder, Team) as this server sells them, for plan pickers."
+      t: "`$ARRAY`"
+    }
+    resizeRestart: {
+      h: "Resize Restart"
+      n: "resizeRestart"
+      r: false
+      sh: "This server takes `PATCH /v1/machines/{id}` `apply: \"restart\"` (one stop, resize, start operation)."
+      t: "`$BOOLEAN`"
+    }
+    termsVersion: {
+      h: "Terms Version"
+      n: "termsVersion"
+      r: false
+      sh: "The version of the rules of the road (the Terms of Service's acceptable use) this account last agreed to (`PUT /v1/me/terms`)."
+      t: "`$STRING`"
+    }
+    userId: {
+      fo: "int64"
+      h: "User Id"
+      n: "userId"
+      r: true
+      sh: "Instabox user ID."
+      t: "`$INTEGER`"
+    }
+    waitlist: {
+      h: "Waitlist"
+      n: "waitlist"
+      r: false
+      sh: "The account's place in the line invite codes go out from and its referral link (docs/invites.md, \"Referrals\")."
+      t: "`$OBJECT`"
+    }
+    webhooksEnabled: {
+      h: "Webhooks Enabled"
+      n: "webhooksEnabled"
+      r: false
+      sh: "This server offers org webhooks (docs/webhooks.md)."
+      t: "`$BOOLEAN`"
+    }
+    workspaces: {
+      h: "Workspaces"
+      n: "workspaces"
+      r: false
+      sh: "Your other orgs, each with its own plan and limits (`GET /v1/usage?org=ID`, `GET /v1/orgs/{id}`)."
+      t: "`$ARRAY`"
+    }
+  }
+
+  name: "me"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/me"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          m: "GET"
+          o: "/v1/me"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "me"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "field", via: "orgId", entity: path("$.main.kit.entity.org") }]
+    ]
+  }
+
+}

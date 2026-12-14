@@ -1,0 +1,32 @@
+# BasicMachineLogFlow
+
+main: kit: flow: BasicMachineLogFlow:
+{
+  entity: "machine_log",
+  kind: "basic",
+  name: "BasicMachineLogFlow",
+  step: [
+    {
+      i: {
+        ref: "machine_log_ref01",
+        srcdatavar: "machine_log_ref01_data",
+        suffix: "_dt0"
+      }
+
+      m: {
+        id: "machine_log01"
+      }
+
+      o: "load",
+      v: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-machine_log_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicMachineLogFlow"
+}

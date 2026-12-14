@@ -1,0 +1,63 @@
+{
+  "existing": {
+    "oom_claim": {
+      "OOM_CLAIM00": {
+        "anonRssBytes": 80,
+        "at": "s51",
+        "bootId": "s52",
+        "cgroup": false,
+        "pid": 84,
+        "process": "s55",
+        "rssBytes": 86,
+        "uid": 87,
+        "machine_id": "MACHINE01",
+        "id": "OOM_CLAIM00"
+      },
+      "OOM_CLAIM01": {
+        "anonRssBytes": 160,
+        "at": "sa1",
+        "bootId": "sa2",
+        "cgroup": false,
+        "pid": 164,
+        "process": "sa5",
+        "rssBytes": 166,
+        "uid": 167,
+        "machine_id": "MACHINE01",
+        "id": "OOM_CLAIM01"
+      },
+      "OOM_CLAIM02": {
+        "anonRssBytes": 240,
+        "at": "sf1",
+        "bootId": "sf2",
+        "cgroup": false,
+        "pid": 244,
+        "process": "sf5",
+        "rssBytes": 246,
+        "uid": 247,
+        "machine_id": "MACHINE01",
+        "id": "OOM_CLAIM02"
+      }
+    }
+  },
+  "new": {
+    "oom_claim": {
+      "oom_claim_ref01": {
+        "anonRssBytes": 320,
+        "at": "s141",
+        "bootId": "s142",
+        "cgroup": false,
+        "pid": 324,
+        "process": "s145",
+        "rssBytes": 326,
+        "uid": 327
+      }
+    }
+  },
+  "requests": {
+    "POST /v1/machines/{id}/oom/claim": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

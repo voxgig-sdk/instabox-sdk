@@ -1,0 +1,82 @@
+{
+  "existing": {
+    "invite": {
+      "INVITE00": {
+        "createdAt": "s64",
+        "createdBy": 101,
+        "email": "s66",
+        "expiresAt": "s67",
+        "id": "INVITE00",
+        "orgId": "s69",
+        "redeemedAt": "s6a",
+        "redeemedBy": 107,
+        "revokedAt": "s6c",
+        "role": "s6d",
+        "org_id": "ORG01"
+      },
+      "INVITE01": {
+        "createdAt": "sc8",
+        "createdBy": 201,
+        "email": "sca",
+        "expiresAt": "scb",
+        "id": "INVITE01",
+        "orgId": "scd",
+        "redeemedAt": "sce",
+        "redeemedBy": 207,
+        "revokedAt": "sd0",
+        "role": "sd1",
+        "org_id": "ORG01"
+      },
+      "INVITE02": {
+        "createdAt": "s12c",
+        "createdBy": 301,
+        "email": "s12e",
+        "expiresAt": "s12f",
+        "id": "INVITE02",
+        "orgId": "s131",
+        "redeemedAt": "s132",
+        "redeemedBy": 307,
+        "revokedAt": "s134",
+        "role": "s135",
+        "org_id": "ORG01"
+      }
+    }
+  },
+  "new": {
+    "invite": {
+      "invite_ref01": {
+        "createdAt": "s190",
+        "createdBy": 401,
+        "email": "s192",
+        "expiresAt": "s193",
+        "orgId": "s195",
+        "redeemedAt": "s196",
+        "redeemedBy": 407,
+        "revokedAt": "s198",
+        "role": "s199"
+      }
+    }
+  },
+  "requests": {
+    "POST /v1/orgs/{id}/invites/{inviteId}/resend": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "POST /v1/orgs/{id}/invites": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/orgs/{id}/invites": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "DELETE /v1/orgs/{id}/invites/{inviteId}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

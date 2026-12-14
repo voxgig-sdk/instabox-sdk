@@ -1,0 +1,15 @@
+$kind: http-request
+id: c36961ff-df00-5799-b607-e7050f6bfd34
+description: |-
+  The `disk` action of **machine**, a route of its `load` operation.
+
+  SDK: `client.Machine().load({ "id": "ID", $action: "disk" })`
+url: "{{base}}/v1/machines/:id/disk"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+order: 12000

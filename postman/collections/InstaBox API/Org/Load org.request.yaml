@@ -1,0 +1,19 @@
+$kind: http-request
+id: "64a9b563-3be9-5bff-8618-42850d212596"
+description: |-
+  The `load` operation of **org**.
+
+  SDK: `client.Org().load({ id: "example_id" })`
+url: "{{base}}/v1/orgs/:id"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: period
+    value: ""
+    disabled: true
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this request addresses.
+order: 2000

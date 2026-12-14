@@ -1,0 +1,257 @@
+# Entity: gpu_queue
+
+main: kit: entity: gpu_queue: {
+
+  alias: field: {}
+
+  fields: {
+    cancelling: {
+      h: "Cancelling"
+      n: "cancelling"
+      r: false
+      sh: "As in `MachineQueue`."
+      t: "`$BOOLEAN`"
+    }
+    enqueuedAt: {
+      fo: "date-time"
+      h: "Enqueued At"
+      n: "enqueuedAt"
+      r: true
+      t: "`$STRING`"
+    }
+    expiresAt: {
+      fo: "date-time"
+      h: "Expires At"
+      n: "expiresAt"
+      r: true
+      t: "`$STRING`"
+    }
+    gpuType: {
+      h: "Gpu Type"
+      n: "gpuType"
+      r: true
+      t: "`$STRING`"
+    }
+    gpus: {
+      h: "Gpus"
+      n: "gpus"
+      r: true
+      t: "`$INTEGER`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    kind: {
+      h: "Kind"
+      n: "kind"
+      r: true
+      sh: "As in `MachineQueue`."
+      t: "`$STRING`"
+    }
+    machineId: {
+      h: "Machine Id"
+      n: "machineId"
+      r: true
+      t: "`$STRING`"
+    }
+    machineName: {
+      h: "Machine Name"
+      n: "machineName"
+      r: false
+      sh: "The sandbox's name; absent once it is deleted."
+      t: "`$STRING`"
+    }
+    orgId: {
+      h: "Org Id"
+      n: "orgId"
+      r: true
+      t: "`$STRING`"
+    }
+    position: {
+      h: "Position"
+      n: "position"
+      r: false
+      sh: "As in `MachineQueue`; absent unless queued."
+      t: "`$INTEGER`"
+    }
+    reason: {
+      h: "Reason"
+      n: "reason"
+      r: false
+      sh: "Why an ended entry ended: `queue_expired`; `user` (a cancel or a stop) or `machine_deleted` for a cancel; for `failed`, the refusal's error code."
+      t: "`$STRING`"
+    }
+    resolvedAt: {
+      fo: "date-time"
+      h: "Resolved At"
+      n: "resolvedAt"
+      r: false
+      sh: "When the entry ended; absent while live."
+      t: "`$STRING`"
+    }
+    state: {
+      h: "State"
+      n: "state"
+      r: true
+      sh: "`queued` and `dispatched` are live; `placed` (the sandbox ran), `expired`, `cancelled` and `failed` are ends."
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "gpu_queue"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/gpu-queue"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "cursor"
+                or: "cursor"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "org_id"
+                or: "orgId"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "state"
+                or: "state"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/gpu-queue"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "gpu-queue"
+            }
+          ]
+          t: {
+            page: {
+              cursor: "`body.nextCursor`"
+            }
+            req: "`reqdata`"
+            res: "`body.entries`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /v1/gpu-queue/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "idempotency_key"
+                or: "Idempotency-Key"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/v1/gpu-queue/{id}"
+          q: {
+            exist: [
+              "id"
+              "idempotency_key"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "gpu-queue"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "field", via: "machineId", entity: path("$.main.kit.entity.machine") }]
+      [{ kind: "field", via: "orgId", entity: path("$.main.kit.entity.org") }]
+    ]
+  }
+
+}

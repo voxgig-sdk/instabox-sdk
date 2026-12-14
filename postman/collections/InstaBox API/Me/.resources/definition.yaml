@@ -1,0 +1,46 @@
+$kind: collection
+id: "58206791-6621-5767-bec2-971de0167b51"
+description: |-
+  The account the key belongs to, with the sandbox sizes it gets.
+
+  The **me** entity. Its requests address one record by `{{me_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `activated` | boolean |  |  |
+  | `admin` | boolean |  |  |
+  | `adminUrl` | string |  |  |
+  | `allowedSpecs` | array |  |  |
+  | `alwaysOnAllowed` | boolean |  |  |
+  | `avatarUrl` | string |  |  |
+  | `billingEnabled` | boolean |  |  |
+  | `csrfToken` | string |  |  |
+  | `directSecretRefs` | boolean |  |  |
+  | `disabled` | boolean |  |  |
+  | `diskResize` | string |  |  |
+  | `email` | string |  |  |
+  | `emailInvites` | boolean |  |  |
+  | `exportOnly` | boolean |  |  |
+  | `fixedAutoSuspendSeconds` | integer |  |  |
+  | `idleChoicesSeconds` | array |  |  |
+  | `inviteRequired` | boolean |  |  |
+  | `liveResize` | string |  |  |
+  | `login` | string | yes |  |
+  | `macQueue` | boolean |  |  |
+  | `machineMetrics` | boolean |  |  |
+  | `manualLifecycle` | boolean |  |  |
+  | `movePersonal` | boolean |  |  |
+  | `name` | string |  |  |
+  | `networkPolicy` | boolean |  |  |
+  | `oauthPublishing` | boolean |  |  |
+  | `org` | any |  |  |
+  | `orgId` | string |  |  |
+  | `paidActivation` | boolean |  |  |
+  | `plans` | array |  |  |
+  | `resizeRestart` | boolean |  |  |
+  | `termsVersion` | string |  |  |
+  | `userId` | integer | yes |  |
+  | `waitlist` | object |  |  |
+  | `webhooksEnabled` | boolean |  |  |
+  | `workspaces` | array |  |  |
+order: 26000

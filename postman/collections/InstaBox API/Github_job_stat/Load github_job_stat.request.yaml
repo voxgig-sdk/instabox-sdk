@@ -1,0 +1,28 @@
+$kind: http-request
+id: "5cc1d875-d6ac-5722-b317-5a312347cf5e"
+description: |-
+  The `load` operation of **github_job_stat**.
+
+  SDK: `client.GithubJobStat().load({ org_id: "example" })`
+url: "{{base}}/v1/orgs/:id/github/stats"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: from
+    value: ""
+    disabled: true
+  - key: step
+    value: ""
+    disabled: true
+  - key: to
+    value: ""
+    disabled: true
+  - key: tz
+    value: UTC
+    disabled: true
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this github_job_stat belongs to.
+order: 1000

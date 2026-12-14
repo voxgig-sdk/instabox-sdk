@@ -1,0 +1,294 @@
+# Entity: export
+
+main: kit: entity: export: {
+
+  alias: field: {}
+
+  fields: {
+    bytes: {
+      fo: "int64"
+      h: "Bytes"
+      n: "bytes"
+      r: true
+      sh: "The archive's size, once ready."
+      t: "`$INTEGER`"
+    }
+    createdAt: {
+      fo: "date-time"
+      h: "Created At"
+      n: "createdAt"
+      r: true
+      t: "`$STRING`"
+    }
+    error: {
+      h: "Error"
+      n: "error"
+      r: false
+      t: "`$STRING`"
+    }
+    expiresAt: {
+      fo: "date-time"
+      h: "Expires At"
+      n: "expiresAt"
+      r: false
+      sh: "When a ready archive is deleted, 7 days after it was built and never after the workspace's data."
+      t: "`$STRING`"
+    }
+    fileName: {
+      h: "File Name"
+      n: "fileName"
+      r: true
+      sh: "The archive's download name: `<name>-data-<date>.tar.gz`."
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "`exp_...`"
+      t: "`$STRING`"
+    }
+    machineId: {
+      h: "Machine Id"
+      n: "machineId"
+      r: false
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: true
+      sh: "The sandbox's or snapshot's name when the export was asked for."
+      t: "`$STRING`"
+    }
+    orgId: {
+      h: "Org Id"
+      n: "orgId"
+      r: true
+      t: "`$STRING`"
+    }
+    readyAt: {
+      fo: "date-time"
+      h: "Ready At"
+      n: "readyAt"
+      r: false
+      t: "`$STRING`"
+    }
+    requestedBy: {
+      fo: "int64"
+      h: "Requested By"
+      n: "requestedBy"
+      r: false
+      t: "`$INTEGER`"
+    }
+    savedAt: {
+      fo: "date-time"
+      h: "Saved At"
+      n: "savedAt"
+      r: false
+      sh: "When the disk was saved: the sandbox's last stop or pause, or the snapshot."
+      t: "`$STRING`"
+    }
+    sha256: {
+      h: "Sha256"
+      n: "sha256"
+      r: false
+      sh: "The archive's SHA-256 (hex), once ready; also its download ETag."
+      t: "`$STRING`"
+    }
+    snapshotId: {
+      h: "Snapshot Id"
+      n: "snapshotId"
+      r: false
+      t: "`$STRING`"
+    }
+    status: {
+      h: "Status"
+      n: "status"
+      r: true
+      sh: "`ready`: download it."
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "export"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "machineId"
+            "snapshotId"
+          ]
+          co: {
+            id: "POST /v1/orgs/{id}/exports"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "org_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/orgs/{id}/exports"
+          q: {
+            exist: [
+              "org_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "org_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "exports"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/exports/{id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/exports/{id}"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "exports"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /v1/exports/{id}/download"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/exports/{id}/download"
+          q: {
+            "$action": "download"
+            exist: [
+              "id"
+            ]
+          }
+          rs: {
+            binary: true
+            kind: "raw"
+            media: "application/gzip"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "exports"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "download"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.org") }]
+      [{ kind: "field", via: "machineId", entity: path("$.main.kit.entity.machine") }]
+      [{ kind: "field", via: "snapshotId", entity: path("$.main.kit.entity.snapshot") }]
+    ]
+  }
+
+}

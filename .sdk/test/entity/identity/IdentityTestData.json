@@ -1,0 +1,77 @@
+{
+  "existing": {
+    "identity": {
+      "IDENTITY00": {
+        "audience": "s64",
+        "claimMetadata": [],
+        "createdAt": "s66",
+        "header": "s67",
+        "hosts": [],
+        "id": "IDENTITY00",
+        "name": "s6a",
+        "orgId": "s6b",
+        "updatedAt": "s6c",
+        "version": 109,
+        "org_id": "ORG01"
+      },
+      "IDENTITY01": {
+        "audience": "sc8",
+        "claimMetadata": [],
+        "createdAt": "sca",
+        "header": "scb",
+        "hosts": [],
+        "id": "IDENTITY01",
+        "name": "sce",
+        "orgId": "scf",
+        "updatedAt": "sd0",
+        "version": 209,
+        "org_id": "ORG01"
+      },
+      "IDENTITY02": {
+        "audience": "s12c",
+        "claimMetadata": [],
+        "createdAt": "s12e",
+        "header": "s12f",
+        "hosts": [],
+        "id": "IDENTITY02",
+        "name": "s132",
+        "orgId": "s133",
+        "updatedAt": "s134",
+        "version": 309,
+        "org_id": "ORG01"
+      }
+    }
+  },
+  "new": {
+    "identity": {
+      "identity_ref01": {
+        "audience": "s190",
+        "claimMetadata": [],
+        "createdAt": "s192",
+        "header": "s193",
+        "hosts": [],
+        "name": "s196",
+        "orgId": "s197",
+        "updatedAt": "s198",
+        "version": 409
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/orgs/{id}/identities": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "DELETE /v1/orgs/{id}/identities/{name}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "PUT /v1/orgs/{id}/identities/{name}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

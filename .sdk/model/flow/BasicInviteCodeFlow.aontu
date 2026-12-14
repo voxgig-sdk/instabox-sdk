@@ -1,0 +1,51 @@
+# BasicInviteCodeFlow
+
+main: kit: flow: BasicInviteCodeFlow:
+{
+  entity: "invite_code",
+  kind: "basic",
+  name: "BasicInviteCodeFlow",
+  step: [
+    {
+      i: {
+        ref: "invite_code_ref01",
+        srcdatavar: "invite_code_ref01_data",
+        suffix: "_up0",
+        textfield: "code"
+      }
+
+      o: "update",
+      s: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-invite_code_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "invite_code_ref01",
+        srcdatavar: "invite_code_ref01_data",
+        suffix: "_dt0"
+      }
+
+      m: {
+        id: "invite_code01"
+      }
+
+      o: "load",
+      v: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-invite_code_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicInviteCodeFlow"
+}

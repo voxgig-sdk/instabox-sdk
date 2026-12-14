@@ -1,0 +1,76 @@
+{
+  "existing": {
+    "usage": {
+      "USAGE00": {
+        "allocatedDiskGiB": 120,
+        "computedAt": "s79",
+        "cost": "s7a",
+        "exclusiveBytes": 123,
+        "images": 124,
+        "limits": {},
+        "logicalBytes": 126,
+        "machines": 127,
+        "org": "s80",
+        "snapshots": 129,
+        "storage": "s82",
+        "storedBytes": 131,
+        "id": "USAGE00"
+      },
+      "USAGE01": {
+        "allocatedDiskGiB": 240,
+        "computedAt": "sf1",
+        "cost": "sf2",
+        "exclusiveBytes": 243,
+        "images": 244,
+        "limits": {},
+        "logicalBytes": 246,
+        "machines": 247,
+        "org": "sf8",
+        "snapshots": 249,
+        "storage": "sfa",
+        "storedBytes": 251,
+        "id": "USAGE01"
+      },
+      "USAGE02": {
+        "allocatedDiskGiB": 360,
+        "computedAt": "s169",
+        "cost": "s16a",
+        "exclusiveBytes": 363,
+        "images": 364,
+        "limits": {},
+        "logicalBytes": 366,
+        "machines": 367,
+        "org": "s170",
+        "snapshots": 369,
+        "storage": "s172",
+        "storedBytes": 371,
+        "id": "USAGE02"
+      }
+    }
+  },
+  "new": {
+    "usage": {
+      "usage_ref01": {
+        "allocatedDiskGiB": 480,
+        "computedAt": "s1e1",
+        "cost": "s1e2",
+        "exclusiveBytes": 483,
+        "images": 484,
+        "limits": {},
+        "logicalBytes": 486,
+        "machines": 487,
+        "org": "s1e8",
+        "snapshots": 489,
+        "storage": "s1ea",
+        "storedBytes": 491
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/usage": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+# BasicGithubJobFlow
+
+main: kit: flow: BasicGithubJobFlow:
+{
+  entity: "github_job",
+  kind: "basic",
+  name: "BasicGithubJobFlow",
+  step: [
+    {
+      m: {
+        org_id: "org01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "github_job_ref01"
+          }
+        }
+      ]
+    }
+
+    {
+      i: {
+        ref: "github_job_ref01",
+        srcdatavar: "github_job_ref01_data",
+        suffix: "_dt0"
+      }
+
+      m: {
+        id: "github_job01",
+        org_id: "org01"
+      }
+
+      o: "load",
+      v: [
+        {
+          apply: "TextFieldMark",
+          def: {
+            mark: "Mark01-github_job_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicGithubJobFlow"
+}

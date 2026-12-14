@@ -1,0 +1,24 @@
+$kind: http-request
+id: "0e201882-fcec-5929-b8d5-042ac349502c"
+description: |-
+  The `desktop` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", $action: "desktop" })`
+url: "{{base}}/v1/machines/:id/desktop"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "action": "status",
+      "height": 1,
+      "width": 1
+    }
+order: 10000

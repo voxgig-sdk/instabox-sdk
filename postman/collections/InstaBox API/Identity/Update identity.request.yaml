@@ -1,0 +1,32 @@
+$kind: http-request
+id: "2d1a06f9-1364-5a6a-9910-db469ed5eb7a"
+description: |-
+  The `update` operation of **identity**.
+
+  SDK: `client.Identity().update({ id: "example", org_id: "example", audience: "example" })`
+url: "{{base}}/v1/orgs/:id/identities/:name"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this identity belongs to.
+  - key: name
+    value: "{{identity_id}}"
+    description: The identity this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "audience": "example",
+      "claimMetadata": [
+        "example"
+      ],
+      "header": "example",
+      "hosts": [
+        "example"
+      ]
+    }
+order: 2000

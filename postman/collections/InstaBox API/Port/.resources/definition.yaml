@@ -1,0 +1,23 @@
+$kind: collection
+id: d5d44802-1246-5ae8-9781-774e54edfdbb
+description: |-
+  An HTTP port of a sandbox given an HTTPS URL, public or private.
+
+  The **port** entity, which belongs to a machine. Its requests address one record by `{{port_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `access` | string | yes |  |
+  | `address` | string |  |  |
+  | `createdAt` | string | yes |  |
+  | `expiresAt` | null |  |  |
+  | `id` | string | yes |  |
+  | `machineId` | string | yes |  |
+  | `name` | string | yes |  |
+  | `port` | integer | yes |  |
+  | `protocol` | string |  |  |
+  | `rotateToken` | boolean |  |  |
+  | `token` | string |  |  |
+  | `tokenUrl` | string |  |  |
+  | `url` | string | yes |  |
+order: 30000

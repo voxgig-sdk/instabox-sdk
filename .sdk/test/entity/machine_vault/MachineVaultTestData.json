@@ -1,0 +1,72 @@
+{
+  "existing": {
+    "machine_vault": {
+      "MACHINE_VAULT00": {
+        "applied": "s5a",
+        "at": "s5b",
+        "enabled": true,
+        "env": [],
+        "error": "s5e",
+        "files": [],
+        "items": [],
+        "kept": [],
+        "removed": [],
+        "machine_id": "MACHINE01",
+        "id": "MACHINE_VAULT00"
+      },
+      "MACHINE_VAULT01": {
+        "applied": "sb4",
+        "at": "sb5",
+        "enabled": true,
+        "env": [],
+        "error": "sb8",
+        "files": [],
+        "items": [],
+        "kept": [],
+        "removed": [],
+        "machine_id": "MACHINE01",
+        "id": "MACHINE_VAULT01"
+      },
+      "MACHINE_VAULT02": {
+        "applied": "s10e",
+        "at": "s10f",
+        "enabled": true,
+        "env": [],
+        "error": "s112",
+        "files": [],
+        "items": [],
+        "kept": [],
+        "removed": [],
+        "machine_id": "MACHINE01",
+        "id": "MACHINE_VAULT02"
+      }
+    }
+  },
+  "new": {
+    "machine_vault": {
+      "machine_vault_ref01": {
+        "applied": "s168",
+        "at": "s169",
+        "enabled": true,
+        "env": [],
+        "error": "s16c",
+        "files": [],
+        "items": [],
+        "kept": [],
+        "removed": []
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/machines/{id}/vault": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "POST /v1/machines/{id}/vault": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

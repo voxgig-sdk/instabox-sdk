@@ -1,0 +1,101 @@
+{
+  "existing": {
+    "ssh_token": {
+      "SSH_TOKEN00": {
+        "background": true,
+        "backgroundActive": false,
+        "command": "sa2",
+        "createdAt": "sa3",
+        "expiresAt": "sa4",
+        "host": "sa5",
+        "hostKeyFingerprint": "sa6",
+        "id": "SSH_TOKEN00",
+        "machineId": "sa8",
+        "moshCommand": "sa9",
+        "name": "saa",
+        "noExpiry": false,
+        "port": 172,
+        "revokedAt": "sad",
+        "token": "sae",
+        "ttlSeconds": 175,
+        "machine_id": "MACHINE01"
+      },
+      "SSH_TOKEN01": {
+        "background": true,
+        "backgroundActive": false,
+        "command": "s142",
+        "createdAt": "s143",
+        "expiresAt": "s144",
+        "host": "s145",
+        "hostKeyFingerprint": "s146",
+        "id": "SSH_TOKEN01",
+        "machineId": "s148",
+        "moshCommand": "s149",
+        "name": "s14a",
+        "noExpiry": false,
+        "port": 332,
+        "revokedAt": "s14d",
+        "token": "s14e",
+        "ttlSeconds": 335,
+        "machine_id": "MACHINE01"
+      },
+      "SSH_TOKEN02": {
+        "background": true,
+        "backgroundActive": false,
+        "command": "s1e2",
+        "createdAt": "s1e3",
+        "expiresAt": "s1e4",
+        "host": "s1e5",
+        "hostKeyFingerprint": "s1e6",
+        "id": "SSH_TOKEN02",
+        "machineId": "s1e8",
+        "moshCommand": "s1e9",
+        "name": "s1ea",
+        "noExpiry": false,
+        "port": 492,
+        "revokedAt": "s1ed",
+        "token": "s1ee",
+        "ttlSeconds": 495,
+        "machine_id": "MACHINE01"
+      }
+    }
+  },
+  "new": {
+    "ssh_token": {
+      "ssh_token_ref01": {
+        "background": true,
+        "backgroundActive": false,
+        "command": "s282",
+        "createdAt": "s283",
+        "expiresAt": "s284",
+        "host": "s285",
+        "hostKeyFingerprint": "s286",
+        "machineId": "s288",
+        "moshCommand": "s289",
+        "name": "s28a",
+        "noExpiry": false,
+        "port": 652,
+        "revokedAt": "s28d",
+        "token": "s28e",
+        "ttlSeconds": 655
+      }
+    }
+  },
+  "requests": {
+    "POST /v1/machines/{id}/ssh-tokens": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/machines/{id}/ssh-tokens": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "DELETE /v1/machines/{id}/ssh-tokens/{tokenID}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

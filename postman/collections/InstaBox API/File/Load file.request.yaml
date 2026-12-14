@@ -1,0 +1,19 @@
+$kind: http-request
+id: "03de62ee-5bcc-5103-a150-5945069d90d4"
+description: |-
+  The `load` operation of **file**.
+
+  SDK: `client.File().load({ machine_id: "example" })`
+url: "{{base}}/v1/machines/:id/files"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: path
+    value: ""
+    disabled: true
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this file belongs to.
+order: 3000

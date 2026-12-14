@@ -1,0 +1,18 @@
+$kind: collection
+id: "6ba1d4f1-cf55-52fa-be71-995b845b833a"
+description: |-
+  A sandbox's serial console log and its recent operations, to see why it did not boot or cannot be reached.
+
+  The **machine_log** entity, which belongs to a machine. Its requests address one record by `{{machine_log_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `console` | string | yes |  |
+  | `consoleReset` | boolean |  |  |
+  | `consoleTruncated` | boolean |  |  |
+  | `consoleUnavailable` | string |  |  |
+  | `cursor` | integer | yes |  |
+  | `machineId` | string | yes |  |
+  | `operations` | array | yes |  |
+  | `state` | string | yes |  |
+order: 22000

@@ -1,0 +1,108 @@
+{
+  "existing": {
+    "exec_history_entry": {
+      "EXEC_HISTORY_ENTRY00": {
+        "command": "sbe",
+        "cwd": "sbf",
+        "durationMs": 192,
+        "endedAt": "sc1",
+        "exitCode": 194,
+        "id": "EXEC_HISTORY_ENTRY00",
+        "machineId": "sc4",
+        "outputTruncated": false,
+        "signal": "sc6",
+        "startedAt": "sc7",
+        "status": "sc8",
+        "stderr": "sc9",
+        "stderrBytes": 202,
+        "stdout": "scb",
+        "stdoutBytes": 204,
+        "streamed": false,
+        "timedOut": true,
+        "truncated": false,
+        "userId": 208,
+        "machine_id": "MACHINE01"
+      },
+      "EXEC_HISTORY_ENTRY01": {
+        "command": "s17c",
+        "cwd": "s17d",
+        "durationMs": 382,
+        "endedAt": "s17f",
+        "exitCode": 384,
+        "id": "EXEC_HISTORY_ENTRY01",
+        "machineId": "s182",
+        "outputTruncated": false,
+        "signal": "s184",
+        "startedAt": "s185",
+        "status": "s186",
+        "stderr": "s187",
+        "stderrBytes": 392,
+        "stdout": "s189",
+        "stdoutBytes": 394,
+        "streamed": false,
+        "timedOut": true,
+        "truncated": false,
+        "userId": 398,
+        "machine_id": "MACHINE01"
+      },
+      "EXEC_HISTORY_ENTRY02": {
+        "command": "s23a",
+        "cwd": "s23b",
+        "durationMs": 572,
+        "endedAt": "s23d",
+        "exitCode": 574,
+        "id": "EXEC_HISTORY_ENTRY02",
+        "machineId": "s240",
+        "outputTruncated": false,
+        "signal": "s242",
+        "startedAt": "s243",
+        "status": "s244",
+        "stderr": "s245",
+        "stderrBytes": 582,
+        "stdout": "s247",
+        "stdoutBytes": 584,
+        "streamed": false,
+        "timedOut": true,
+        "truncated": false,
+        "userId": 588,
+        "machine_id": "MACHINE01"
+      }
+    }
+  },
+  "new": {
+    "exec_history_entry": {
+      "exec_history_entry_ref01": {
+        "command": "s2f8",
+        "cwd": "s2f9",
+        "durationMs": 762,
+        "endedAt": "s2fb",
+        "exitCode": 764,
+        "machineId": "s2fe",
+        "outputTruncated": false,
+        "signal": "s300",
+        "startedAt": "s301",
+        "status": "s302",
+        "stderr": "s303",
+        "stderrBytes": 772,
+        "stdout": "s305",
+        "stdoutBytes": 774,
+        "streamed": false,
+        "timedOut": true,
+        "truncated": false,
+        "userId": 778
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/machines/{id}/history": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/machines/{id}/history/{execId}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

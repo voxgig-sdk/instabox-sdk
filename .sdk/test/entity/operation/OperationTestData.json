@@ -1,0 +1,80 @@
+{
+  "existing": {
+    "operation": {
+      "OPERATION00": {
+        "createdAt": "s8c",
+        "error": "s8d",
+        "forkInherited": true,
+        "forkMade": "s8f",
+        "id": "OPERATION00",
+        "machine": "s91",
+        "machineId": "s92",
+        "phase": "s93",
+        "scheduledAt": "s94",
+        "state": "s95",
+        "trigger": "s96",
+        "twin": "s97",
+        "type": "s98",
+        "updatedAt": "s99"
+      },
+      "OPERATION01": {
+        "createdAt": "s118",
+        "error": "s119",
+        "forkInherited": true,
+        "forkMade": "s11b",
+        "id": "OPERATION01",
+        "machine": "s11d",
+        "machineId": "s11e",
+        "phase": "s11f",
+        "scheduledAt": "s120",
+        "state": "s121",
+        "trigger": "s122",
+        "twin": "s123",
+        "type": "s124",
+        "updatedAt": "s125"
+      },
+      "OPERATION02": {
+        "createdAt": "s1a4",
+        "error": "s1a5",
+        "forkInherited": true,
+        "forkMade": "s1a7",
+        "id": "OPERATION02",
+        "machine": "s1a9",
+        "machineId": "s1aa",
+        "phase": "s1ab",
+        "scheduledAt": "s1ac",
+        "state": "s1ad",
+        "trigger": "s1ae",
+        "twin": "s1af",
+        "type": "s1b0",
+        "updatedAt": "s1b1"
+      }
+    }
+  },
+  "new": {
+    "operation": {
+      "operation_ref01": {
+        "createdAt": "s230",
+        "error": "s231",
+        "forkInherited": true,
+        "forkMade": "s233",
+        "machine": "s235",
+        "machineId": "s236",
+        "phase": "s237",
+        "scheduledAt": "s238",
+        "state": "s239",
+        "trigger": "s23a",
+        "twin": "s23b",
+        "type": "s23c",
+        "updatedAt": "s23d"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/operations/{id}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

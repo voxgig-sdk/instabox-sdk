@@ -1,0 +1,15 @@
+# SDK Targets.
+
+
+@"./postman.aontu"
+@"./csharp.aontu"
+@"./go.aontu"
+@"./go-cli.aontu"
+@"./go-mcp.aontu"
+@"./lua.aontu"
+@"./php.aontu"
+@"./py.aontu"
+@"./rb.aontu"
+@"./swift.aontu"
+@"./ts.aontu"
+@"./zig.aontu"

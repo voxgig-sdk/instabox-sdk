@@ -1,0 +1,90 @@
+{
+  "existing": {
+    "org": {
+      "ORG00": {
+        "allowedSpecs": [],
+        "billing": {},
+        "cardMissingAt": "s8e",
+        "createdAt": "s8f",
+        "disabledAt": "s90",
+        "id": "ORG00",
+        "kind": "s92",
+        "limits": {},
+        "name": "s94",
+        "personal": false,
+        "purgeAt": "s96",
+        "role": "s97",
+        "tier": "s98",
+        "usage": {}
+      },
+      "ORG01": {
+        "allowedSpecs": [],
+        "billing": {},
+        "cardMissingAt": "s11a",
+        "createdAt": "s11b",
+        "disabledAt": "s11c",
+        "id": "ORG01",
+        "kind": "s11e",
+        "limits": {},
+        "name": "s120",
+        "personal": false,
+        "purgeAt": "s122",
+        "role": "s123",
+        "tier": "s124",
+        "usage": {}
+      },
+      "ORG02": {
+        "allowedSpecs": [],
+        "billing": {},
+        "cardMissingAt": "s1a6",
+        "createdAt": "s1a7",
+        "disabledAt": "s1a8",
+        "id": "ORG02",
+        "kind": "s1aa",
+        "limits": {},
+        "name": "s1ac",
+        "personal": false,
+        "purgeAt": "s1ae",
+        "role": "s1af",
+        "tier": "s1b0",
+        "usage": {}
+      }
+    }
+  },
+  "new": {
+    "org": {
+      "org_ref01": {
+        "allowedSpecs": [],
+        "billing": {},
+        "cardMissingAt": "s232",
+        "createdAt": "s233",
+        "disabledAt": "s234",
+        "kind": "s236",
+        "limits": {},
+        "name": "s238",
+        "personal": false,
+        "purgeAt": "s23a",
+        "role": "s23b",
+        "tier": "s23c",
+        "usage": {}
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/orgs": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/orgs/{id}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "PATCH /v1/orgs/{id}": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

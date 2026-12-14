@@ -1,0 +1,51 @@
+{
+  "existing": {
+    "export_source": {
+      "EXPORT_SOURCE00": {
+        "dataSizeBytes": 60,
+        "export": {},
+        "exportable": true,
+        "id": "EXPORT_SOURCE00",
+        "kind": "s40",
+        "name": "s41",
+        "org_id": "ORG01"
+      },
+      "EXPORT_SOURCE01": {
+        "dataSizeBytes": 120,
+        "export": {},
+        "exportable": true,
+        "id": "EXPORT_SOURCE01",
+        "kind": "s7c",
+        "name": "s7d",
+        "org_id": "ORG01"
+      },
+      "EXPORT_SOURCE02": {
+        "dataSizeBytes": 180,
+        "export": {},
+        "exportable": true,
+        "id": "EXPORT_SOURCE02",
+        "kind": "sb8",
+        "name": "sb9",
+        "org_id": "ORG01"
+      }
+    }
+  },
+  "new": {
+    "export_source": {
+      "export_source_ref01": {
+        "dataSizeBytes": 240,
+        "export": {},
+        "exportable": true,
+        "kind": "sf4",
+        "name": "sf5"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/orgs/{id}/exports": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

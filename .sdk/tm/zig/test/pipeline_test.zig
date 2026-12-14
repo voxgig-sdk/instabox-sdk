@@ -1,0 +1,967 @@
+// Direct unit tests for the operation-pipeline utilities (mirrors
+// tm/rust/tests/pipeline_test.rs and tm/go/test/pipeline_test.go). The
+// generated entity tests exercise the happy path; these drive the error and
+// edge branches (missing spec/response/result, 4xx handling, transport
+// failures, feature-add semantics, auth header shaping) that a normal
+// success-path op never reaches.
+
+const std = @import("std");
+const sdk = @import("sdk");
+const fh = @import("fh.zig");
+const h = sdk.h;
+const Value = sdk.Value;
+const testing = std.testing;
+
+fn vnull() Value {
+    return Value{ .null = {} };
+}
+
+// plCtx: a load context on the given client/utility (mirrors rust pl_ctx).
+fn plCtx(client: *sdk.SDK, utility: *sdk.Utility, ctrl: ?Value) *sdk.Context {
+    return utility.make_context(sdk.CtxSpec{
+        .opname = "load",
+        .client = client,
+        .utility = utility,
+        .ctrl = ctrl,
+    }, client.get_root_ctx());
+}
+
+fn reqSpec() *sdk.Spec {
+    return sdk.Spec.make(h.jo(&.{
+        .{ "base", h.vstr("http://h") },
+        .{ "path", h.vstr("a") },
+        .{ "method", h.vstr("GET") },
+        .{ "headers", h.omap() },
+        .{ "step", h.vstr("s") },
+    }));
+}
+
+// A minimal fake entity for the list-wrap test: data() records each call and
+// echoes the argument back.
+const FakeEntity = struct {
+    made: *i64,
+    fn getName(_: *anyopaque) []const u8 {
+        return "x";
+    }
+    fn makeFn(p: *anyopaque) sdk.Entity {
+        const self: *FakeEntity = @ptrCast(@alignCast(p));
+        return newEnt(self.made);
+    }
+    fn dataFn(p: *anyopaque, args: ?Value) Value {
+        const self: *FakeEntity = @ptrCast(@alignCast(p));
+        if (args) |a| {
+            if (!h.is_noval(a)) {
+                self.made.* += 1;
+                return a;
+            }
+        }
+        return vnull();
+    }
+    fn matchvFn(_: *anyopaque, _: ?Value) Value {
+        return vnull();
+    }
+    const vt = sdk.Entity.VTable{ .get_name = getName, .make = makeFn, .data = dataFn, .matchv = matchvFn };
+    fn newEnt(made: *i64) sdk.Entity {
+        const s = h.A().create(FakeEntity) catch unreachable;
+        s.* = .{ .made = made };
+        return .{ .ptr = @ptrCast(s), .vtable = &vt };
+    }
+};
+
+// Named base feature + ordering options, for the feature-add ordering test.
+fn named(name: []const u8, opts: ?Value) sdk.Feature {
+    const f = sdk.BaseFeature.make();
+    const bf: *sdk.BaseFeature = @ptrCast(@alignCast(f.ptr));
+    bf.name = name;
+    if (opts) |o| bf.add_opts = o;
+    return f;
+}
+fn names(client: *sdk.SDK) []const u8 {
+    var buf: std.ArrayList(u8) = .empty;
+    for (client.features.items, 0..) |f, i| {
+        if (i != 0) buf.append(h.A(), ',') catch {};
+        buf.appendSlice(h.A(), f.name()) catch {};
+    }
+    return buf.toOwnedSlice(h.A()) catch "";
+}
+
+// =====================================================================
+// make_response
+// =====================================================================
+
+test "pipeline make_response: guards missing spec/response/result" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+
+    var ctx = plCtx(client, utility, null);
+    ctx.spec = null;
+    ctx.response = sdk.Response.make(h.omap());
+    ctx.result = sdk.SdkResult.make(h.omap());
+    _ = utility.make_response(ctx) catch {};
+    try testing.expect(std.mem.eql(u8, ctx.pending_err.?.code, "response_no_spec"));
+
+    ctx = plCtx(client, utility, null);
+    ctx.spec = sdk.Spec.make(h.jo(&.{.{ "step", h.vstr("s") }}));
+    ctx.response = null;
+    ctx.result = sdk.SdkResult.make(h.omap());
+    _ = utility.make_response(ctx) catch {};
+    try testing.expect(std.mem.eql(u8, ctx.pending_err.?.code, "response_no_response"));
+
+    ctx = plCtx(client, utility, null);
+    ctx.spec = sdk.Spec.make(h.jo(&.{.{ "step", h.vstr("s") }}));
+    ctx.response = sdk.Response.make(h.omap());
+    ctx.result = null;
+    _ = utility.make_response(ctx) catch {};
+    try testing.expect(std.mem.eql(u8, ctx.pending_err.?.code, "response_no_result"));
+}
+
+test "pipeline test mode: the mock offers no text" {
+    const failing = h.jo(&.{.{ "net", h.jo(&.{ .{ "failTimes", h.vnum(1) }, .{ "failStatus", h.vnum(503) } }) }});
+    for ([_]Value{ vnull(), failing }) |testopts| {
+        const client = sdk.test_sdk(testopts, vnull());
+        const res = client.direct(h.jo(&.{.{ "path", h.vstr("/ping") }}));
+        try testing.expect(h.is_noval(h.getp(res, "text")));
+    }
+}
+
+test "pipeline make_response: 4xx sets result err and copies headers" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, null);
+    ctx.spec = sdk.Spec.make(h.jo(&.{.{ "step", h.vstr("s") }}));
+    ctx.response = sdk.Response.make(fh.fh_response(404, vnull(), h.jo(&.{.{ "x-a", h.vstr("1") }})));
+    ctx.result = sdk.SdkResult.make(h.omap());
+    _ = utility.make_response(ctx) catch {};
+    const r = ctx.result.?;
+    try testing.expect(r.err != null);
+    try testing.expect(r.status == 404);
+    try testing.expect(h.veq(h.getp(r.headers, "x-a"), h.vstr("1")));
+}
+
+test "pipeline make_response: 2xx parses body and marks ok" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, null);
+    ctx.spec = sdk.Spec.make(h.jo(&.{.{ "step", h.vstr("s") }}));
+    ctx.response = sdk.Response.make(fh.fh_response(200, h.jo(&.{.{ "v", h.vnum(1) }}), vnull()));
+    ctx.result = sdk.SdkResult.make(h.omap());
+    _ = utility.make_response(ctx) catch {};
+    const r = ctx.result.?;
+    try testing.expect(r.ok);
+    try testing.expect(h.veq(h.getp(r.body, "v"), h.vnum(1)));
+}
+
+test "pipeline make_response: records to ctrl explain" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, h.jo(&.{.{ "explain", h.omap() }}));
+    ctx.spec = sdk.Spec.make(h.jo(&.{.{ "step", h.vstr("s") }}));
+    ctx.response = sdk.Response.make(fh.fh_response(200, h.jo(&.{.{ "v", h.vnum(2) }}), vnull()));
+    ctx.result = sdk.SdkResult.make(h.omap());
+    _ = utility.make_response(ctx) catch {};
+    try testing.expect(!h.is_noval(h.getp(ctx.ctrl.explain, "result")));
+}
+
+// =====================================================================
+// make_result
+// =====================================================================
+
+test "pipeline make_result: guards missing spec/result" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+
+    var ctx = plCtx(client, utility, null);
+    ctx.spec = null;
+    ctx.result = sdk.SdkResult.make(h.omap());
+    _ = utility.make_result(ctx) catch {};
+    try testing.expect(std.mem.eql(u8, ctx.pending_err.?.code, "result_no_spec"));
+
+    ctx = plCtx(client, utility, null);
+    ctx.spec = sdk.Spec.make(h.jo(&.{.{ "step", h.vstr("s") }}));
+    ctx.result = null;
+    _ = utility.make_result(ctx) catch {};
+    try testing.expect(std.mem.eql(u8, ctx.pending_err.?.code, "result_no_result"));
+}
+
+test "pipeline make_result: list op wraps resdata into entities" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    var made: i64 = 0;
+
+    const ctx = plCtx(client, utility, null);
+    ctx.op = sdk.Operation.make(h.jo(&.{ .{ "entity", h.vstr("x") }, .{ "name", h.vstr("list") } }));
+    ctx.entity = FakeEntity.newEnt(&made);
+    ctx.spec = sdk.Spec.make(h.jo(&.{.{ "step", h.vstr("s") }}));
+    ctx.result = sdk.SdkResult.make(h.jo(&.{.{ "resdata", h.ja(&.{
+        h.jo(&.{.{ "a", h.vnum(1) }}),
+        h.jo(&.{.{ "a", h.vnum(2) }}),
+    }) }}));
+
+    _ = utility.make_result(ctx) catch {};
+    try testing.expect(h.sizeOf(ctx.result.?.resdata) == 2);
+    try testing.expect(made == 2);
+}
+
+test "pipeline make_result: empty list yields empty resdata" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    var made: i64 = 0;
+
+    const ctx = plCtx(client, utility, null);
+    ctx.op = sdk.Operation.make(h.jo(&.{ .{ "entity", h.vstr("x") }, .{ "name", h.vstr("list") } }));
+    ctx.entity = FakeEntity.newEnt(&made);
+    ctx.spec = sdk.Spec.make(h.jo(&.{.{ "step", h.vstr("s") }}));
+    ctx.result = sdk.SdkResult.make(h.jo(&.{.{ "resdata", h.olist() }}));
+
+    _ = utility.make_result(ctx) catch {};
+    try testing.expect(ctx.result.?.resdata == .array);
+    try testing.expect(h.sizeOf(ctx.result.?.resdata) == 0);
+}
+
+// =====================================================================
+// make_request
+// =====================================================================
+
+test "pipeline make_request: guards missing spec" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    utility.fetcher = fh.Recorder.new(null).fetcher();
+    const ctx = plCtx(client, utility, null);
+    ctx.spec = null;
+    _ = utility.make_request(ctx) catch {};
+    try testing.expect(std.mem.eql(u8, ctx.pending_err.?.code, "request_no_spec"));
+}
+
+test "pipeline make_request: transport error carried on response" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const srv = fh.ErrServer.new();
+    utility.fetcher = srv.fetcher();
+    const ctx = plCtx(client, utility, null);
+    ctx.spec = reqSpec();
+    _ = utility.make_request(ctx) catch {};
+    const resp = ctx.response.?;
+    try testing.expect(resp.err != null);
+    try testing.expect(std.mem.eql(u8, resp.err.?.code, "boom"));
+}
+
+test "pipeline make_request: nil transport result becomes response error" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const srv = fh.NilThenOkServer.new(100);
+    utility.fetcher = srv.fetcher();
+    const ctx = plCtx(client, utility, null);
+    ctx.spec = reqSpec();
+    _ = utility.make_request(ctx) catch {};
+    try testing.expect(ctx.response.?.err != null);
+}
+
+test "pipeline make_request: normal transport response wrapped" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    utility.fetcher = fh.Recorder.new(null).fetcher();
+    const ctx = plCtx(client, utility, null);
+    ctx.spec = reqSpec();
+    _ = utility.make_request(ctx) catch {};
+    try testing.expect(ctx.response.?.status == 200);
+}
+
+test "pipeline make_request: records fetchdef to ctrl explain" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    utility.fetcher = fh.Recorder.new(null).fetcher();
+    const ctx = plCtx(client, utility, h.jo(&.{.{ "explain", h.omap() }}));
+    ctx.spec = reqSpec();
+    _ = utility.make_request(ctx) catch {};
+    try testing.expect(!h.is_noval(h.getp(ctx.ctrl.explain, "fetchdef")));
+}
+
+test "pipeline done: the cleaned explain record keeps the body size, never a sensitive field" {
+    const field = "CANARY-PW-j4k8m2n6p0";
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const rec = fh.Recorder.new(null);
+    utility.fetcher = rec.fetcher();
+    const ctx = plCtx(client, utility, h.jo(&.{.{ "explain", h.omap() }}));
+    const spec = reqSpec();
+    spec.method = "POST";
+    spec.body = h.jo(&.{ .{ "password", h.vstr(field) }, .{ "title", h.vstr("t") } });
+    ctx.spec = spec;
+    _ = utility.make_request(ctx) catch {};
+    h.setp(ctx.ctrl.explain, "spec", spec.to_value());
+    ctx.result = sdk.SdkResult.make(h.jo(&.{.{ "ok", h.vbool(true) }}));
+    _ = utility.done(ctx) catch unreachable;
+    const sent = h.get_str(fh.rec_fetchdef(rec, 0), "body") orelse "";
+    try testing.expect(std.mem.indexOf(u8, sent, field) != null);
+    const text = h.jsonify_compact(ctx.ctrl.explain);
+    try testing.expect(std.mem.indexOf(u8, text, field) == null);
+    const fetchdef = h.getp(ctx.ctrl.explain, "fetchdef");
+    try testing.expect(h.veq(h.getp(fetchdef, "bodySize"), h.vnum(@intCast(sent.len))));
+    try testing.expect(h.is_noval(h.getp(fetchdef, "body")));
+    try testing.expect(h.veq(h.getp(fetchdef, "method"), h.vstr("POST")));
+}
+
+// =====================================================================
+// done / make_error
+// =====================================================================
+
+test "pipeline done: returns resdata on success" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, null);
+    ctx.result = sdk.SdkResult.make(h.jo(&.{
+        .{ "ok", h.vbool(true) },
+        .{ "resdata", h.jo(&.{.{ "id", h.vstr("i1") }}) },
+    }));
+    const out = utility.done(ctx) catch unreachable;
+    try testing.expect(h.veq(h.getp(out, "id"), h.vstr("i1")));
+}
+
+test "pipeline done: errors when not ok" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, h.omap());
+    ctx.result = sdk.SdkResult.make(h.jo(&.{.{ "ok", h.vbool(false) }}));
+    try testing.expectError(error.Sdk, utility.done(ctx));
+}
+
+test "pipeline make_error: returns resdata when throw false" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, h.omap());
+    ctx.ctrl.throw = false;
+    ctx.result = sdk.SdkResult.make(h.jo(&.{
+        .{ "ok", h.vbool(false) },
+        .{ "resdata", h.vstr("fallback") },
+    }));
+    ctx.pending_err = ctx.make_error("test_code", "test message");
+    const out = utility.make_error(ctx) catch unreachable;
+    try testing.expect(h.veq(out, h.vstr("fallback")));
+}
+
+test "pipeline make_error: records to ctrl explain" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, h.jo(&.{.{ "explain", h.omap() }}));
+    ctx.ctrl.throw = false;
+    ctx.result = sdk.SdkResult.make(h.jo(&.{.{ "ok", h.vbool(false) }}));
+    ctx.pending_err = ctx.make_error("x", "x");
+    _ = utility.make_error(ctx) catch {};
+    try testing.expect(!h.is_noval(h.getp(ctx.ctrl.explain, "err")));
+}
+
+// =====================================================================
+// feature add
+// =====================================================================
+
+test "pipeline feature_add: appends by default" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, null);
+    const start = client.features.items.len;
+    utility.feature_add(ctx, sdk.BaseFeature.make());
+    try testing.expect(client.features.items.len == start + 1);
+    const last = client.features.items[client.features.items.len - 1];
+    try testing.expect(std.mem.eql(u8, last.name(), "base"));
+}
+
+test "pipeline feature_add: ordering before after replace" {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, null);
+    client.features.clearRetainingCapacity();
+
+    utility.feature_add(ctx, named("a", null));
+    utility.feature_add(ctx, named("b", null));
+    try testing.expect(std.mem.eql(u8, names(client), "a,b"));
+
+    utility.feature_add(ctx, named("z1", h.jo(&.{.{ "__before__", h.vstr("b") }})));
+    try testing.expect(std.mem.eql(u8, names(client), "a,z1,b"));
+
+    utility.feature_add(ctx, named("z2", h.jo(&.{.{ "__after__", h.vstr("a") }})));
+    try testing.expect(std.mem.eql(u8, names(client), "a,z2,z1,b"));
+
+    utility.feature_add(ctx, named("z3", h.jo(&.{.{ "__replace__", h.vstr("z1") }})));
+    try testing.expect(std.mem.eql(u8, names(client), "a,z2,z3,b"));
+
+    // An ordering option naming no existing feature falls back to append.
+    utility.feature_add(ctx, named("z4", h.jo(&.{.{ "__before__", h.vstr("missing") }})));
+    try testing.expect(std.mem.eql(u8, names(client), "a,z2,z3,b,z4"));
+}
+
+// =====================================================================
+// prepare_auth
+// =====================================================================
+
+// Where this SDK's prepare_auth puts the credential. The API's own scheme
+// decides the container and the name, so the cases read them from a probe
+// run instead of assuming the authorization header. `pair` is the
+// `<scheme>=` lead-in of a cookie credential, which rides the header bag
+// under "cookie"; it is empty for a header or query credential.
+const PlCred = struct {
+    query: bool,
+    name: []const u8,
+    value: Value,
+    pair: []const u8,
+};
+
+// The options auth block every case passes. `basic: false` is explicit: an
+// HTTP Basic API's config carries `auth.basic: true`, whose branch needs a
+// secret as well and writes nothing without one, which the probe would read
+// as a public API.
+fn plAuth(prefix: []const u8) Value {
+    return h.jo(&.{ .{ "prefix", h.vstr(prefix) }, .{ "basic", h.vbool(false) } });
+}
+
+fn plBags() *sdk.Spec {
+    return sdk.Spec.make(h.jo(&.{
+        .{ "headers", h.omap() },
+        .{ "query", h.omap() },
+        .{ "step", h.vstr("s") },
+    }));
+}
+
+fn plBag(spec: *sdk.Spec, query: bool) Value {
+    return if (query) spec.query else spec.headers;
+}
+
+// A cookie credential as prepare_auth writes it for the probe key: one
+// `<scheme>=K` pair and nothing else.
+fn plCookiePair(text: []const u8) bool {
+    const eq = std.mem.indexOfScalar(u8, text, '=') orelse return false;
+    return 0 < eq and null == std.mem.indexOfScalar(u8, text, ';') and
+        std.mem.eql(u8, text[eq + 1 ..], "K");
+}
+
+// Runs prepare_auth once over empty headers and query, and reports which it
+// wrote to, and under what name. Null is a public API, a legitimate shape.
+fn plAuthProbe(sdkopts: Value) ?PlCred {
+    const client = sdk.test_sdk(vnull(), sdkopts);
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, null);
+    const spec = plBags();
+    ctx.spec = spec;
+    _ = utility.prepare_auth(ctx) catch return null;
+    for ([_]bool{ false, true }) |query| {
+        const bag = plBag(spec, query);
+        if (bag != .object) continue;
+        var it = bag.object.iterator();
+        const kv = it.next() orelse continue;
+        const name = kv.key_ptr.*;
+        const value = kv.value_ptr.*;
+        var pair: []const u8 = "";
+        if (!query and std.mem.eql(u8, name, "cookie") and value == .string and
+            plCookiePair(value.string))
+        {
+            pair = value.string[0 .. value.string.len - 1];
+        }
+        return .{ .query = query, .name = name, .value = value, .pair = pair };
+    }
+    return null;
+}
+
+// A client that signs leaves the credential to the hmac feature, so these
+// cases run on the scheme fh.keyed pins, and skip where the API declares none.
+fn plAuthKeyed() !void {
+    if (null == fh.keyed(vnull())) {
+        std.debug.print("\n  SKIP pipeline prepare_auth: {s}\n", .{fh.UNKEYED});
+        return error.SkipZigTest;
+    }
+}
+
+fn plAuthCredential() ?PlCred {
+    return plAuthProbe(fh.keyed(h.jo(&.{ .{ "apikey", h.vstr("K") }, .{ "auth", plAuth("Bearer") } })) orelse return null);
+}
+
+// Every credential this SDK could place: both credentials and Basic switched
+// on, so whichever branch the API has, something lands unless it is public.
+fn plAuthAnyCredential() ?PlCred {
+    return plAuthProbe(fh.keyed(h.jo(&.{
+        .{ "apikey", h.vstr("K") },
+        .{ "secret", h.vstr("S") },
+        .{ "auth", h.jo(&.{ .{ "prefix", h.vstr("Bearer") }, .{ "basic", h.vbool(true) } }) },
+    })) orelse return null);
+}
+
+// Runs prepare_auth over fresh bags, seeding the credential's slot first
+// when there is a seed, and returns what is left there: null when nothing.
+fn plAuthPlaced(sdkopts: Value, seed: ?[]const u8) ?Value {
+    const cred = plAuthCredential() orelse return null;
+    const client = sdk.test_sdk(vnull(), fh.keyed(sdkopts) orelse return null);
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, null);
+    const spec = plBags();
+    if (seed) |s| {
+        // cred.pair keeps a cookie seed from reading as a stranger's cookie.
+        const seeded = std.mem.concat(h.A(), u8, &.{ cred.pair, s }) catch unreachable;
+        h.setp(plBag(spec, cred.query), cred.name, h.vstr(seeded));
+    }
+    ctx.spec = spec;
+    _ = utility.prepare_auth(ctx) catch {};
+    const left = h.getp(plBag(spec, cred.query), cred.name);
+    return if (h.is_noval(left)) null else left;
+}
+
+test "pipeline prepare_auth: guards missing spec" {
+    const client = sdk.test_sdk(vnull(), h.jo(&.{.{ "apikey", h.vstr("K") }}));
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, null);
+    ctx.spec = null;
+    _ = utility.prepare_auth(ctx) catch {};
+    try testing.expect(std.mem.eql(u8, ctx.pending_err.?.code, "auth_no_spec"));
+}
+
+// Without this the cases below cannot fail for an SDK whose credential the
+// probe misses: every one of them takes the public-API path instead.
+test "pipeline prepare_auth: the probe finds the credential this SDK places" {
+    try plAuthKeyed();
+    try testing.expectEqual(plAuthAnyCredential() == null, plAuthCredential() == null);
+}
+
+test "pipeline prepare_auth: apikey placed where this api puts it" {
+    try plAuthKeyed();
+    const cred = plAuthCredential() orelse {
+        const opts = h.jo(&.{ .{ "apikey", h.vstr("K") }, .{ "auth", plAuth("Bearer") } });
+        try testing.expect(null == plAuthPlaced(opts, null));
+        return;
+    };
+    if (0 < cred.pair.len) {
+        // A cookie credential is a `<scheme>=<key>` pair, with no room for a prefix.
+        try testing.expect(cred.value == .string and plCookiePair(cred.value.string));
+        return;
+    }
+    // A header credential is prefix-joined; a query credential is the raw key.
+    try testing.expect(h.veq(cred.value, h.vstr(if (cred.query) "K" else "Bearer K")));
+}
+
+test "pipeline prepare_auth: raw apikey empty prefix as is" {
+    try plAuthKeyed();
+    const placed = plAuthPlaced(h.jo(&.{ .{ "apikey", h.vstr("K") }, .{ "auth", plAuth("") } }), null);
+    const cred = plAuthCredential() orelse {
+        try testing.expect(null == placed);
+        return;
+    };
+    const want = std.mem.concat(h.A(), u8, &.{ cred.pair, "K" }) catch unreachable;
+    try testing.expect(placed != null and h.veq(placed.?, h.vstr(want)));
+}
+
+test "pipeline prepare_auth: empty apikey drops the credential" {
+    try plAuthKeyed();
+    const opts = h.jo(&.{ .{ "apikey", h.vstr("") }, .{ "auth", plAuth("Bearer") } });
+    try testing.expect(null == plAuthPlaced(opts, "stale"));
+}
+
+test "pipeline prepare_auth: missing apikey drops the credential" {
+    try plAuthKeyed();
+    const client = sdk.test_sdk(vnull(), h.jo(&.{.{ "auth", plAuth("Bearer") }}));
+    // Skip if this SDK's options happen to carry a configured apikey.
+    if (h.get_str(client.options_map(), "apikey")) |k| {
+        if (k.len != 0) return;
+    }
+    try testing.expect(null == plAuthPlaced(h.jo(&.{.{ "auth", plAuth("Bearer") }}), "stale"));
+}
+
+test "pipeline prepare_auth: public api no auth block drops the credential" {
+    try plAuthKeyed();
+    const client = sdk.test_sdk(vnull(), h.jo(&.{.{ "apikey", h.vstr("K") }}));
+    // Option validation supplies an auth shape for this SDK, so a truly
+    // auth-less client cannot be constructed here — mirror the rust skip.
+    if (!h.is_noval(h.getp(client.options_map(), "auth"))) return;
+    try testing.expect(null == plAuthPlaced(h.jo(&.{.{ "apikey", h.vstr("K") }}), "stale"));
+}
+
+// --- feature order (array form + test-first default) ------------------------
+
+// The config declares each feature named here: make_options refuses any other.
+fn makeOptsFeature(feature: Value) Value {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = utility.make_context(sdk.CtxSpec{
+        .utility = utility,
+        .options = h.jo(&.{.{ "feature", feature }}),
+        .config = h.jo(&.{
+            .{ "options", h.omap() },
+            .{ "feature", h.jo(&.{
+                .{ "cache", h.omap() },
+                .{ "metrics", h.omap() },
+                .{ "retry", h.omap() },
+                .{ "test", h.omap() },
+            }) },
+        }),
+    }, null);
+    return utility.make_options(ctx) catch unreachable;
+}
+
+fn orderJoin(opts: Value) []const u8 {
+    const order = h.getpath(&.{ "__derived__", "featureorder" }, opts);
+    var out: std.ArrayList(u8) = .empty;
+    if (order == .array) {
+        for (order.array.data.items, 0..) |v, i| {
+            if (i > 0) out.appendSlice(h.A(), ",") catch {};
+            if (v == .string) out.appendSlice(h.A(), v.string) catch {};
+        }
+    }
+    return out.toOwnedSlice(h.A()) catch "";
+}
+
+test "pipeline feature order: map is test-first" {
+    const opts = makeOptsFeature(h.jo(&.{
+        .{ "metrics", h.jo(&.{.{ "active", h.vbool(true) }}) },
+        .{ "test", h.jo(&.{.{ "active", h.vbool(true) }}) },
+    }));
+    try testing.expect(std.mem.eql(u8, orderJoin(opts), "test,metrics"));
+}
+
+test "pipeline feature order: array is explicit" {
+    const opts = makeOptsFeature(h.ja(&.{
+        h.jo(&.{ .{ "name", h.vstr("metrics") }, .{ "active", h.vbool(true) } }),
+        h.jo(&.{ .{ "name", h.vstr("test") }, .{ "active", h.vbool(true) } }),
+    }));
+    try testing.expect(std.mem.eql(u8, orderJoin(opts), "metrics,test"));
+    // the list is normalized to a map for merge/init, opts preserved.
+    try testing.expect(h.veq(h.getpath(&.{ "feature", "metrics", "active" }, opts), h.vbool(true)));
+    try testing.expect(h.veq(h.getpath(&.{ "feature", "test", "active" }, opts), h.vbool(true)));
+}
+
+test "pipeline feature order: map without test is sorted" {
+    const opts = makeOptsFeature(h.jo(&.{
+        .{ "retry", h.jo(&.{.{ "active", h.vbool(true) }}) },
+        .{ "cache", h.jo(&.{.{ "active", h.vbool(true) }}) },
+    }));
+    try testing.expect(std.mem.eql(u8, orderJoin(opts), "cache,retry"));
+}
+
+// The point make_point chooses under an allow list, or the error code.
+fn akPoint(allow: []const u8, reqmatch: Value, points: Value) []const u8 {
+    const client = sdk.test_sdk(vnull(), vnull());
+    const utility = client.get_utility();
+    const ctx = plCtx(client, utility, null);
+    ctx.op = sdk.Operation.make(h.jo(&.{
+        .{ "entity", h.vstr("episode") },
+        .{ "name", h.vstr("load") },
+        .{ "input", h.vstr("match") },
+        .{ "points", points },
+    }));
+    ctx.options = h.jo(&.{.{ "allow", h.jo(&.{.{ "op", h.vstr(allow) }}) }});
+    ctx.reqmatch = reqmatch;
+    ctx.mtch = h.omap();
+    const point = utility.make_point(ctx) catch return ctx.pending_err.?.code;
+    return if (h.is_noval(h.getp(h.getp(point, "select"), "$action"))) "plain" else "audio";
+}
+
+test "pipeline make_point: an allow list entry may name an action" {
+    const exist = h.ja(&.{h.vstr("id")});
+    const plain = h.jo(&.{
+        .{ "method", h.vstr("GET") },
+        .{ "parts", h.ja(&.{ h.vstr("episode"), h.vstr("{id}") }) },
+        .{ "select", h.jo(&.{.{ "exist", exist }}) },
+    });
+    const audio = h.jo(&.{
+        .{ "method", h.vstr("GET") },
+        .{ "parts", h.ja(&.{ h.vstr("episode"), h.vstr("{id}"), h.vstr("audio") }) },
+        .{ "select", h.jo(&.{ .{ "exist", exist }, .{ "$action", h.vstr("audio") } }) },
+    });
+    const points = h.ja(&.{ plain, audio });
+    const a = h.jo(&.{ .{ "$action", h.vstr("audio") }, .{ "id", h.vstr("e1") } });
+    const r = h.jo(&.{.{ "id", h.vstr("e1") }});
+    try testing.expectEqualStrings("audio", akPoint("episode.load:audio", a, points));
+    try testing.expectEqualStrings("point_op_allow", akPoint("episode.load:audio", r, points));
+    try testing.expectEqualStrings("audio", akPoint("Episode.Load:AUDIO", a, points));
+    try testing.expectEqualStrings("point_op_allow", akPoint("episode.load:video", a, points));
+    try testing.expectEqualStrings("audio", akPoint("episode.load", a, points));
+    try testing.expectEqualStrings("audio", akPoint("load", a, points));
+    try testing.expectEqualStrings("plain", akPoint("load", r, points));
+    try testing.expectEqualStrings("point_op_allow", akPoint("list", r, points));
+}
+
+// ---- construction: a client built with no credential --------------------
+
+// A base of its own, so the client takes the first scheme, not a server's.
+const KEYLESS_BASE = "https://keyless.example.test";
+
+// Records each request, [url, fetchdef], and answers 200.
+const KeylessFetch = struct {
+    calls: std.ArrayList(Value),
+    fn call(p: *anyopaque, _: std.mem.Allocator, arg: Value) anyerror!Value {
+        const self: *KeylessFetch = @ptrCast(@alignCast(p));
+        self.calls.append(h.A(), arg) catch {};
+        return fh.fh_response(200, h.omap(), h.jo(&.{.{ "content-type", h.vstr("application/json") }}));
+    }
+};
+
+// A value that begins with the word basic or bearer, in any case.
+fn keylessPrefixed(value: []const u8) bool {
+    for ([_][]const u8{ "basic", "bearer" }) |word| {
+        if (value.len < word.len or !std.ascii.eqlIgnoreCase(value[0..word.len], word)) continue;
+        if (value.len == word.len) return true;
+        const next = value[word.len];
+        if (!(std.ascii.isAlphanumeric(next) or next == '_')) return true;
+    }
+    return false;
+}
+
+fn keylessQueryHas(url: []const u8, name: []const u8) bool {
+    const q = std.mem.indexOfScalar(u8, url, '?') orelse return false;
+    var it = std.mem.splitScalar(u8, url[q + 1 ..], '&');
+    while (it.next()) |pair| {
+        const key = pair[0 .. std.mem.indexOfScalar(u8, pair, '=') orelse pair.len];
+        if (std.mem.eql(u8, key, name)) return true;
+    }
+    return false;
+}
+
+// A client built with no credential, outside test mode, as this SDK's config
+// describes it: created, with its one request carrying none, unless the
+// project requires the credential, when construction is refused.
+test "construction keyless" {
+    const config = sdk.make_config();
+    const options = h.getp(config, "options");
+    const schemes = h.getp(config, "schemes");
+    const scheme = if (schemes == .array and schemes.array.data.items.len > 0) schemes.array.data.items[0] else h.vnull();
+    const credential = if (h.getp(scheme, "credential") == .array) h.getp(scheme, "credential") else h.getp(config, "credential");
+    const auth = if (h.getp(scheme, "auth") == .object) h.getp(scheme, "auth") else h.getp(options, "auth");
+    if (std.mem.eql(u8, h.get_str(scheme, "kind") orelse "", "hmac")) {
+        std.debug.print("keyless: skipped, the first scheme signs, which the hmac feature does\n", .{});
+        return error.SkipZigTest;
+    }
+    for ([_][]const u8{ "apikey", "secret" }) |name| {
+        const set: []const u8 = h.get_str(options, name) orelse "";
+        if (set.len > 0) {
+            std.debug.print("keyless: skipped, this SDK's config sets a credential\n", .{});
+            return error.SkipZigTest;
+        }
+    }
+
+    const rec = h.A().create(KeylessFetch) catch unreachable;
+    rec.* = .{ .calls = .empty };
+    const opts = h.jo(&.{
+        .{ "base", h.vstr(KEYLESS_BASE) },
+        .{ "system", h.jo(&.{.{ "fetch", h.callable(@ptrCast(rec), KeylessFetch.call) }}) },
+    });
+
+    const listed: []const Value = if (credential == .array) credential.array.data.items else &.{};
+    if (listed.len > 0) {
+        switch (sdk.SDK.new(opts)) {
+            .ok => return error.KeylessClientCreated,
+            .err => |e| {
+                try testing.expectEqualStrings("auth_required", e.code);
+                var line: std.ArrayList(u8) = .empty;
+                try line.appendSlice(h.A(), "keyless: refused without ");
+                for (listed, 0..) |name, i| {
+                    const text: []const u8 = if (name == .string) name.string else "";
+                    try testing.expect(std.mem.indexOf(u8, e.msg, text) != null);
+                    if (i > 0) try line.appendSlice(h.A(), ", ");
+                    try line.appendSlice(h.A(), text);
+                }
+                try testing.expect(std.mem.indexOf(u8, e.msg, ".auth = null") != null);
+                try testing.expectEqual(@as(usize, 0), rec.calls.items.len);
+                std.debug.print("{s}\n", .{line.items});
+            },
+        }
+        return;
+    }
+
+    const client = switch (sdk.SDK.new(opts)) {
+        .ok => |c| c,
+        .err => |e| {
+            std.debug.print("a client built without a credential was refused: {s}\n", .{e.msg});
+            return error.KeylessClientRefused;
+        },
+    };
+    const res = client.direct(h.jo(&.{ .{ "path", h.vstr("/keyless") }, .{ "method", h.vstr("GET") } }));
+    try testing.expect(h.veq(h.getp(res, "ok"), h.vbool(true)));
+    try testing.expectEqual(@as(usize, 1), rec.calls.items.len);
+
+    const url: []const u8 = switch (h.get_elem(rec.calls.items[0], h.vnum(0), h.vnull())) {
+        .string => |s| s,
+        else => "",
+    };
+    const headers = h.getp(h.get_elem(rec.calls.items[0], h.vnum(1), h.vnull()), "headers");
+    const name: []const u8 = h.get_str(auth, "name") orelse "";
+    const where_in: []const u8 = h.get_str(auth, "in") orelse "";
+    const where: []const u8 = if (where_in.len == 0) "header" else where_in;
+    if (headers == .object) {
+        var it = headers.object.iterator();
+        while (it.next()) |kv| {
+            const header = kv.key_ptr.*;
+            const credential_header = std.ascii.eqlIgnoreCase(header, "authorization") or
+                std.ascii.eqlIgnoreCase(header, "cookie") or
+                (std.mem.eql(u8, where, "header") and name.len > 0 and std.ascii.eqlIgnoreCase(header, name));
+            if (credential_header) std.debug.print("keyless: the header {s} was sent\n", .{header});
+            try testing.expect(!credential_header);
+            const value: []const u8 = switch (kv.value_ptr.*) {
+                .string => |s| s,
+                else => "",
+            };
+            try testing.expect(!keylessPrefixed(value));
+        }
+    }
+    if (std.mem.eql(u8, where, "query") and name.len > 0) {
+        try testing.expect(!keylessQueryHas(url, name));
+    }
+    std.debug.print("keyless: sent 1 request, no credential\n", .{});
+}
+
+// Answers every request 401, with a JSON body of {}, and keeps the headers
+// it was given last.
+const Keyless401Fetch = struct {
+    given: Value,
+    fn call(p: *anyopaque, _: std.mem.Allocator, arg: Value) anyerror!Value {
+        const self: *Keyless401Fetch = @ptrCast(@alignCast(p));
+        self.given = h.getp(h.get_elem(arg, h.vnum(1), h.vnull()), "headers");
+        const res = fh.fh_response(401, h.omap(), h.jo(&.{.{ "content-type", h.vstr("application/json") }}));
+        h.setp(res, "statusText", h.vstr("Unauthorized"));
+        return res;
+    }
+};
+
+// The error message a client built with the extra options gets, its request
+// answered 401 through the steps an operation takes from its point to its
+// response.
+fn keylessAnswer(rec: *Keyless401Fetch, extra: []const h.Pair) ![]const u8 {
+    const opts = h.jo(&.{
+        .{ "base", h.vstr(KEYLESS_BASE) },
+        .{ "system", h.jo(&.{.{ "fetch", h.callable(@ptrCast(rec), Keyless401Fetch.call) }}) },
+    });
+    for (extra) |pair| h.setp(opts, pair[0], pair[1]);
+    const client = switch (sdk.SDK.new(opts)) {
+        .ok => |c| c,
+        .err => |e| {
+            std.debug.print("a client for the 401 was refused: {s}\n", .{e.msg});
+            return error.KeylessClientRefused;
+        },
+    };
+    const utility = client.get_utility();
+    const ctx = utility.make_context(sdk.CtxSpec{
+        .opname = "list",
+        .point = h.jo(&.{
+            .{ "parts", h.olist() },
+            .{ "args", h.jo(&.{.{ "params", h.olist() }}) },
+            .{ "params", h.olist() },
+            .{ "alias", h.omap() },
+            .{ "transform", h.omap() },
+        }),
+    }, client.get_root_ctx());
+    _ = try utility.make_spec(ctx);
+    _ = try utility.make_request(ctx);
+    _ = try utility.make_response(ctx);
+    const res = ctx.result orelse return error.KeylessNoResult;
+    const e = res.err orelse return error.KeylessNoError;
+    try testing.expectEqualStrings("request_status", e.code);
+    try testing.expectEqual(@as(i64, 401), res.status);
+    return e.msg;
+}
+
+// The keyless client's request answered 401, through the steps an operation
+// takes from its point to its response: the error names the options the
+// scheme takes that the client has not set, and only those. With auth
+// switched off it says that, and with a credential it reads as it always has.
+test "construction keyless 401" {
+    const config = sdk.make_config();
+    const options = h.getp(config, "options");
+    const schemes = h.getp(config, "schemes");
+    const scheme = if (schemes == .array and schemes.array.data.items.len > 0) schemes.array.data.items[0] else h.vnull();
+    const credential = if (h.getp(scheme, "credential") == .array) h.getp(scheme, "credential") else h.getp(config, "credential");
+    const listed = if (h.getp(scheme, "needs") == .array) h.getp(scheme, "needs") else h.getp(config, "needs");
+    if (std.mem.eql(u8, h.get_str(scheme, "kind") orelse "", "hmac")) {
+        std.debug.print("keyless: skipped, the first scheme signs, which the hmac feature does\n", .{});
+        return error.SkipZigTest;
+    }
+    for ([_][]const u8{ "apikey", "secret" }) |name| {
+        const set: []const u8 = h.get_str(options, name) orelse "";
+        if (set.len > 0) {
+            std.debug.print("keyless: skipped, this SDK's config sets a credential\n", .{});
+            return error.SkipZigTest;
+        }
+    }
+
+    const needs: []const Value = if (listed == .array) listed.array.data.items else &.{};
+    const ncred: usize = if (credential == .array) credential.array.data.items.len else 0;
+    var joined: std.ArrayList(u8) = .empty;
+    for (needs, 0..) |name, i| {
+        if (i > 0) try joined.appendSlice(h.A(), " and ");
+        try joined.appendSlice(h.A(), if (name == .string) name.string else "");
+    }
+    const bare = "request: 401: Unauthorized";
+    const rec = h.A().create(Keyless401Fetch) catch unreachable;
+    rec.* = .{ .given = h.vnull() };
+
+    if (ncred == 0) {
+        const want: []const u8 = if (needs.len == 0) bare else try std.fmt.allocPrint(h.A(), "{s}: the {s} {s} not set", .{ bare, joined.items, if (needs.len > 1) "options are" else "option is" });
+        try testing.expectEqualStrings(want, try keylessAnswer(rec, &.{}));
+        std.debug.print("keyless: 401 names {s}\n", .{if (needs.len == 0) "no option" else joined.items});
+        if (needs.len > 1) {
+            // Only the options the client has not set are named.
+            var others: std.ArrayList(u8) = .empty;
+            var only: std.ArrayList(h.Pair) = .empty;
+            for (needs[1..], 0..) |name, i| {
+                if (i > 0) try others.appendSlice(h.A(), " and ");
+                try others.appendSlice(h.A(), if (name == .string) name.string else "");
+                try only.append(h.A(), .{ if (name == .string) name.string else "", h.vstr("k1") });
+            }
+            const first: []const u8 = if (needs[0] == .string) needs[0].string else "";
+            const one = try std.fmt.allocPrint(h.A(), "{s}: the {s} option is not set", .{ bare, first });
+            try testing.expectEqualStrings(one, try keylessAnswer(rec, only.items));
+            std.debug.print("keyless: 401 with {s} set names {s}\n", .{ others.items, first });
+        }
+    }
+    if (needs.len > 0) {
+        try testing.expectEqualStrings(bare ++ ": auth is switched off for this client", try keylessAnswer(rec, &.{.{ "auth", h.vnull() }}));
+        std.debug.print("keyless: 401 with auth off says so\n", .{});
+    }
+    var keyed_opts: std.ArrayList(h.Pair) = .empty;
+    if (needs.len == 0) try keyed_opts.append(h.A(), .{ "apikey", h.vstr("k1") });
+    for (needs) |name| try keyed_opts.append(h.A(), .{ if (name == .string) name.string else "", h.vstr("k1") });
+    const keyed = try keylessAnswer(rec, keyed_opts.items);
+    try testing.expectEqualStrings(bare, keyed);
+    std.debug.print("keyless: 401 with a credential reads {s}\n", .{keyed});
+    if (ncred > 0) return;
+
+    // The caller's own header under the scheme's name, its first letter upper
+    // case: where it went out, the refusal names no option.
+    const auth = if (h.getp(scheme, "auth") == .object) h.getp(scheme, "auth") else h.getp(options, "auth");
+    // The config omits the name where it is the default.
+    const declared: []const u8 = h.get_str(auth, "name") orelse "";
+    const name: []const u8 = if (declared.len == 0 and needs.len > 0) "authorization" else declared;
+    const where_in: []const u8 = h.get_str(auth, "in") orelse "";
+    if (!(where_in.len == 0 or std.mem.eql(u8, where_in, "header")) or name.len == 0) {
+        std.debug.print("keyless: 401 with the caller's own header: none, the scheme places no header\n", .{});
+        return;
+    }
+    const own = try std.ascii.allocLowerString(h.A(), name);
+    own[0] = std.ascii.toUpper(own[0]);
+    var sent: usize = 0;
+    var read: usize = 0;
+    var removed: usize = 0;
+    for ([_]bool{ false, true }) |off| {
+        var extra: std.ArrayList(h.Pair) = .empty;
+        try extra.append(h.A(), .{ "headers", h.jo(&.{.{ own, h.vstr("OWN01") }}) });
+        if (off) try extra.append(h.A(), .{ "auth", h.vnull() });
+        const said = try keylessAnswer(rec, extra.items);
+        if (keylessWent(rec.given, name)) {
+            sent += 1;
+            if (!std.mem.eql(u8, bare, said)) std.debug.print("{s} went out, yet the refusal reads: {s}\n", .{ own, said });
+            try testing.expectEqualStrings(bare, said);
+            read += 1;
+        } else {
+            removed += 1;
+            try testing.expect(needs.len == 0 or std.mem.startsWith(u8, said, bare ++ ": "));
+        }
+    }
+    const tail: []const u8 = if (removed > 0) try std.fmt.allocPrint(h.A(), ", removed {d}", .{removed}) else "";
+    std.debug.print("keyless: 401 with the caller's own header: sent {d}, bare {d}{s}\n", .{ sent, read, tail });
+}
+
+// Whether the headers carry OWN01 under the name, in any case.
+fn keylessWent(headers: Value, name: []const u8) bool {
+    if (headers != .object) return false;
+    var it = headers.object.iterator();
+    while (it.next()) |kv| {
+        const value: []const u8 = switch (kv.value_ptr.*) {
+            .string => |s| s,
+            else => "",
+        };
+        if (std.ascii.eqlIgnoreCase(kv.key_ptr.*, name) and std.mem.eql(u8, value, "OWN01")) return true;
+    }
+    return false;
+}

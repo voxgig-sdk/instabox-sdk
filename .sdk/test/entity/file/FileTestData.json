@@ -1,0 +1,96 @@
+{
+  "existing": {
+    "file": {
+      "FILE00": {
+        "binary": true,
+        "content": "s83",
+        "created": true,
+        "entries": [],
+        "modTime": "s86",
+        "mode": "s87",
+        "name": "s88",
+        "path": "s89",
+        "sha256": "s8a",
+        "size": 139,
+        "target": "s8c",
+        "truncated": false,
+        "type": "s8e",
+        "machine_id": "MACHINE01",
+        "snapshot_id": "SNAPSHOT01",
+        "id": "FILE00"
+      },
+      "FILE01": {
+        "binary": true,
+        "content": "s105",
+        "created": true,
+        "entries": [],
+        "modTime": "s108",
+        "mode": "s109",
+        "name": "s10a",
+        "path": "s10b",
+        "sha256": "s10c",
+        "size": 269,
+        "target": "s10e",
+        "truncated": false,
+        "type": "s110",
+        "machine_id": "MACHINE01",
+        "snapshot_id": "SNAPSHOT01",
+        "id": "FILE01"
+      },
+      "FILE02": {
+        "binary": true,
+        "content": "s187",
+        "created": true,
+        "entries": [],
+        "modTime": "s18a",
+        "mode": "s18b",
+        "name": "s18c",
+        "path": "s18d",
+        "sha256": "s18e",
+        "size": 399,
+        "target": "s190",
+        "truncated": false,
+        "type": "s192",
+        "machine_id": "MACHINE01",
+        "snapshot_id": "SNAPSHOT01",
+        "id": "FILE02"
+      }
+    }
+  },
+  "new": {
+    "file": {
+      "file_ref01": {
+        "binary": true,
+        "content": "s209",
+        "created": true,
+        "entries": [],
+        "modTime": "s20c",
+        "mode": "s20d",
+        "name": "s20e",
+        "path": "s20f",
+        "sha256": "s210",
+        "size": 529,
+        "target": "s212",
+        "truncated": false,
+        "type": "s214"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/machines/{id}/files": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/snapshots/{id}/files": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "PUT /v1/machines/{id}/files": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+$kind: collection
+id: e616d61c-00ac-5fa6-9e95-4c0227c89db6
+description: |-
+  The account's storage use, limits, this month's cost and credit balance.
+
+  The **usage** entity. Its requests address one record by `{{usage_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `allocatedDiskGiB` | integer |  |  |
+  | `computedAt` | string | yes |  |
+  | `cost` | any |  |  |
+  | `exclusiveBytes` | integer | yes |  |
+  | `images` | integer | yes |  |
+  | `limits` | object | yes |  |
+  | `logicalBytes` | integer | yes |  |
+  | `machines` | integer | yes |  |
+  | `org` | any |  |  |
+  | `snapshots` | integer | yes |  |
+  | `storage` | any |  |  |
+  | `storedBytes` | integer | yes |  |
+order: 37000

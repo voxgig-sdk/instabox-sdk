@@ -1,0 +1,282 @@
+# Entity: usage_machine
+
+main: kit: entity: usage_machine: {
+
+  alias: field: {}
+
+  fields: {
+    computeUSD: {
+      h: "Compute Usd"
+      n: "computeUSD"
+      r: true
+      sh: "vCPU and memory at list prices, before the plan's allowance; 0 for a free sandbox."
+      t: "`$NUMBER`"
+    }
+    deletedAt: {
+      fo: "date-time"
+      h: "Deleted At"
+      n: "deletedAt"
+      r: false
+      sh: "When the sandbox was deleted; absent for a live one."
+      t: "`$STRING`"
+    }
+    diskGiBSeconds: {
+      fo: "int64"
+      h: "Disk Gi B Seconds"
+      n: "diskGiBSeconds"
+      r: true
+      sh: "Disk (`/data`) size times the seconds the sandbox existed at that size in the window."
+      t: "`$INTEGER`"
+    }
+    diskUSD: {
+      h: "Disk Usd"
+      n: "diskUSD"
+      r: true
+      sh: "That disk at the list price per GiB-hour, before the plan's included disk; 0 for a free sandbox and on the free plan."
+      t: "`$NUMBER`"
+    }
+    egressBytes: {
+      fo: "int64"
+      h: "Egress Bytes"
+      n: "egressBytes"
+      r: true
+      sh: "Bytes the sandbox sent to the public internet, by whole hour: every hour from the one `from` falls in up to `to`."
+      t: "`$INTEGER`"
+    }
+    egressUSD: {
+      h: "Egress Usd"
+      n: "egressUSD"
+      r: true
+      sh: "Those bytes at the list price per GiB, before the plan's free egress; 0 for a free sandbox."
+      t: "`$NUMBER`"
+    }
+    free: {
+      h: "Free"
+      n: "free"
+      r: true
+      sh: "A free sandbox; its compute, disk and egress are not billed."
+      t: "`$BOOLEAN`"
+    }
+    gpuSeconds: {
+      fo: "int64"
+      h: "Gpu Seconds"
+      n: "gpuSeconds"
+      r: false
+      sh: "GPUs times running seconds in the window; absent without GPUs."
+      t: "`$INTEGER`"
+    }
+    gpuType: {
+      h: "Gpu Type"
+      n: "gpuType"
+      r: false
+      sh: "Their GPU type; absent without one."
+      t: "`$STRING`"
+    }
+    gpuUSD: {
+      h: "Gpu Usd"
+      n: "gpuUSD"
+      r: false
+      sh: "Its GPU time at the type's price per GPU-hour; absent without GPUs."
+      t: "`$NUMBER`"
+    }
+    gpus: {
+      h: "Gpus"
+      n: "gpus"
+      r: false
+      sh: "The sandbox's GPUs; absent without one."
+      t: "`$INTEGER`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    memGiBSeconds: {
+      h: "Mem Gi B Seconds"
+      n: "memGiBSeconds"
+      r: true
+      sh: "Memory GiB times running seconds."
+      t: "`$NUMBER`"
+    }
+    metadata: {
+      h: "Metadata"
+      n: "metadata"
+      r: true
+      sh: "The sandbox's metadata; `{}` without any."
+      t: "`$OBJECT`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: true
+      sh: "The sandbox's name; null for a sandbox since moved to another workspace."
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    runningSeconds: {
+      fo: "int64"
+      h: "Running Seconds"
+      n: "runningSeconds"
+      r: true
+      sh: "Seconds the sandbox was running in the window."
+      t: "`$INTEGER`"
+    }
+    vcpuSeconds: {
+      fo: "int64"
+      h: "Vcpu Seconds"
+      n: "vcpuSeconds"
+      r: true
+      sh: "vCPUs times running seconds."
+      t: "`$INTEGER`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "usage_machine"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/usage/machines"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "from"
+                or: "from"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                ex: 20
+                explode: true
+                k: "query"
+                n: "limit"
+                or: "limit"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "metadata"
+                or: "metadata"
+                r: false
+                style: "form"
+                t: "`$ARRAY`"
+              }
+              {
+                ex: 0
+                explode: true
+                k: "query"
+                n: "offset"
+                or: "offset"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "desc"
+                explode: true
+                k: "query"
+                n: "order"
+                or: "order"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "org"
+                or: "org"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "q"
+                or: "q"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                ex: "computeUSD"
+                explode: true
+                k: "query"
+                n: "sort"
+                or: "sort"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "to"
+                or: "to"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/usage/machines"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "usage"
+            }
+            {
+              lit: "machines"
+            }
+          ]
+          t: {
+            page: {
+              total: "`body.total`"
+            }
+            req: "`reqdata`"
+            res: "`body.machines`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: {
+    ancestors: [
+      [{ kind: "segment", entity: path("$.main.kit.entity.usage") }]
+    ]
+  }
+
+}

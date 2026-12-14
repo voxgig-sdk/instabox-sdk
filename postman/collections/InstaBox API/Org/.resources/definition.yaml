@@ -1,0 +1,24 @@
+$kind: collection
+id: a85be842-67f0-5653-b62d-15d844ea6d7f
+description: |-
+  A workspace (an org) you belong to, with its limits and this month's usage.
+
+  The **org** entity. Its requests address one record by `{{org_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `allowedSpecs` | array |  |  |
+  | `billing` | object |  |  |
+  | `cardMissingAt` | string |  |  |
+  | `createdAt` | string | yes |  |
+  | `disabledAt` | string |  |  |
+  | `id` | string | yes |  |
+  | `kind` | string | yes |  |
+  | `limits` | object |  |  |
+  | `name` | string | yes |  |
+  | `personal` | boolean | yes |  |
+  | `purgeAt` | string |  |  |
+  | `role` | string |  |  |
+  | `tier` | string | yes |  |
+  | `usage` | object |  |  |
+order: 5000

@@ -1,0 +1,4 @@
+$kind: collection
+id: cd22f275-1979-5ac9-a32e-1c3e6cf763c4
+description: "The `BasicGpuQueueFlow` flow of **gpu_queue**."
+order: 15000

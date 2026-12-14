@@ -1,0 +1,9 @@
+# BasicMacQueueFlow
+
+main: kit: flow: BasicMacQueueFlow:
+{
+  entity: "mac_queue",
+  kind: "basic",
+  name: "BasicMacQueueFlow",
+  "key$": "BasicMacQueueFlow"
+}

@@ -1,0 +1,87 @@
+{
+  "existing": {
+    "delivery": {
+      "DELIVERY00": {
+        "attemptLog": [],
+        "attempts": 131,
+        "createdAt": "s84",
+        "eventId": "s85",
+        "eventType": "s86",
+        "id": "DELIVERY00",
+        "lastAttemptAt": "s88",
+        "lastError": "s89",
+        "lastStatus": 138,
+        "nextAttemptAt": "s8b",
+        "payload": {},
+        "retryable": false,
+        "state": "s8e",
+        "org_id": "ORG01",
+        "webhook_id": "WEBHOOK01"
+      },
+      "DELIVERY01": {
+        "attemptLog": [],
+        "attempts": 261,
+        "createdAt": "s106",
+        "eventId": "s107",
+        "eventType": "s108",
+        "id": "DELIVERY01",
+        "lastAttemptAt": "s10a",
+        "lastError": "s10b",
+        "lastStatus": 268,
+        "nextAttemptAt": "s10d",
+        "payload": {},
+        "retryable": false,
+        "state": "s110",
+        "org_id": "ORG01",
+        "webhook_id": "WEBHOOK01"
+      },
+      "DELIVERY02": {
+        "attemptLog": [],
+        "attempts": 391,
+        "createdAt": "s188",
+        "eventId": "s189",
+        "eventType": "s18a",
+        "id": "DELIVERY02",
+        "lastAttemptAt": "s18c",
+        "lastError": "s18d",
+        "lastStatus": 398,
+        "nextAttemptAt": "s18f",
+        "payload": {},
+        "retryable": false,
+        "state": "s192",
+        "org_id": "ORG01",
+        "webhook_id": "WEBHOOK01"
+      }
+    }
+  },
+  "new": {
+    "delivery": {
+      "delivery_ref01": {
+        "attemptLog": [],
+        "attempts": 521,
+        "createdAt": "s20a",
+        "eventId": "s20b",
+        "eventType": "s20c",
+        "lastAttemptAt": "s20e",
+        "lastError": "s20f",
+        "lastStatus": 528,
+        "nextAttemptAt": "s211",
+        "payload": {},
+        "retryable": false,
+        "state": "s214"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/orgs/{id}/webhooks/{webhookId}/deliveries": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "POST /v1/orgs/{id}/webhooks/{webhookId}/deliveries/{deliveryId}/retry": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

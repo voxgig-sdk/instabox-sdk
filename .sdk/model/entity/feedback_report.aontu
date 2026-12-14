@@ -1,0 +1,194 @@
+# Entity: feedback_report
+
+main: kit: entity: feedback_report: {
+
+  alias: field: {}
+
+  fields: {
+    area: {
+      h: "Area"
+      n: "area"
+      r: false
+      t: "`$STRING`"
+    }
+    client_version: {
+      h: "Client Version"
+      n: "client_version"
+      r: false
+      t: "`$STRING`"
+    }
+    command: {
+      h: "Command"
+      n: "command"
+      r: false
+      t: "`$STRING`"
+    }
+    component: {
+      h: "Component"
+      n: "component"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    detail: {
+      h: "Detail"
+      n: "detail"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    doc_ref: {
+      h: "Doc Ref"
+      n: "doc_ref"
+      r: false
+      t: "`$STRING`"
+    }
+    error: {
+      h: "Error"
+      n: "error"
+      r: false
+      t: "`$STRING`"
+    }
+    expected: {
+      h: "Expected"
+      n: "expected"
+      r: false
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    os: {
+      h: "Os"
+      n: "os"
+      r: false
+      t: "`$STRING`"
+    }
+    sandbox: {
+      h: "Sandbox"
+      n: "sandbox"
+      r: false
+      t: "`$STRING`"
+    }
+    severity: {
+      h: "Severity"
+      n: "severity"
+      r: false
+      t: "`$STRING`"
+    }
+    status: {
+      h: "Status"
+      n: "status"
+      r: true
+      t: "`$STRING`"
+    }
+    ticket: {
+      h: "Ticket"
+      n: "ticket"
+      r: false
+      t: "`$OBJECT`"
+    }
+    title: {
+      h: "Title"
+      n: "title"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    type: {
+      h: "Type"
+      n: "type"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    workaround: {
+      h: "Workaround"
+      n: "workaround"
+      r: false
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "feedback_report"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "area"
+            "client_version"
+            "command"
+            "component"
+            "detail"
+            "doc_ref"
+            "error"
+            "expected"
+            "os"
+            "sandbox"
+            "severity"
+            "title"
+            "type"
+            "workaround"
+          ]
+          co: {
+            id: "POST /v1/feedback"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          m: "POST"
+          o: "/v1/feedback"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "feedback"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

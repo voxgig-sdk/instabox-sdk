@@ -1,0 +1,22 @@
+$kind: http-request
+id: "9a9d5d26-ff29-5632-8e0a-835b63891e3c"
+description: |-
+  The `update` operation of **org**.
+
+  SDK: `client.Org().update({ id: "example", name: "example" })`
+url: "{{base}}/v1/orgs/:id"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "name": "example"
+    }
+order: 3000

@@ -1,0 +1,33 @@
+$kind: http-request
+id: "32e488c5-a0b4-50bc-bdfa-25bd43602918"
+description: |-
+  The `create` operation of **export**.
+
+  SDK: `client.Export().create({ org_id: "example" })`
+url: "{{base}}/v1/orgs/:id/exports"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this export belongs to.
+body:
+  type: json
+  content: |-
+    {
+      "machineId": "example",
+      "snapshotId": "example"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const body = (() => { try { return pm.response.json() } catch (e) { return null } })()
+      const at = (rec, path) => path.split(".").reduce((n, k) => null == n ? n : n[k], rec)
+      const rec = body
+      if (pm.response.code < 300 && null != rec) {
+        if (null != at(rec, "id")) pm.collectionVariables.set("export_id", String(at(rec, "id")))
+      }
+    language: text/javascript
+order: 2000

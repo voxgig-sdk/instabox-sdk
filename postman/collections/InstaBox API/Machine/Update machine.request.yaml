@@ -1,0 +1,42 @@
+$kind: http-request
+id: e98aa84c-7a9f-5f25-b55c-8f5020d2c26a
+description: |-
+  The `update` operation of **machine**.
+
+  SDK: `client.Machine().update({ id: "example", apply: "example" })`
+url: "{{base}}/v1/machines/:id"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Idempotency-Key: "{{idempotency_key}}"
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "apply": "restart",
+      "autoSuspendAfterSeconds": 1,
+      "cancelScheduled": true,
+      "maxRunMinutes": 1,
+      "memMiB": 1,
+      "metadata": {},
+      "name": "example",
+      "networkPolicy": {
+        "allowCidrs": [
+          "example"
+        ],
+        "allowDomains": [
+          "example"
+        ],
+        "outbound": "restricted"
+      },
+      "persistentDiskGiB": 1,
+      "rootDiskGiB": 1,
+      "vault": true,
+      "vcpus": 1
+    }
+order: 4000

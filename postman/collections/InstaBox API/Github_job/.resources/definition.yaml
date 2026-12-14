@@ -1,0 +1,31 @@
+$kind: collection
+id: b5e0db6c-96c5-5fef-b1e4-2a6721525fd7
+description: |-
+  A GitHub Actions job run on a workspace's CI sandboxes, with its state, its wait and its outcome.
+
+  The **github_job** entity, which belongs to a org. Its requests address one record by `{{github_job_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `actor` | string |  |  |
+  | `branch` | string |  |  |
+  | `commit` | string |  |  |
+  | `completedAt` | string |  |  |
+  | `completionSource` | string |  |  |
+  | `conclusion` | string |  |  |
+  | `createdAt` | string | yes |  |
+  | `id` | integer | yes |  |
+  | `job` | string |  |  |
+  | `labels` | array | yes |  |
+  | `machineId` | string |  |  |
+  | `ranOn` | string |  |  |
+  | `readyAt` | string |  |  |
+  | `reason` | string |  |  |
+  | `repo` | string | yes |  |
+  | `size` | string |  |  |
+  | `snapshot` | string |  |  |
+  | `startedAt` | string |  |  |
+  | `state` | string | yes |  |
+  | `wait` | string |  |  |
+  | `workflow` | string |  |  |
+order: 14000

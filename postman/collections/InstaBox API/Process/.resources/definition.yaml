@@ -1,0 +1,17 @@
+$kind: collection
+id: "5e719a28-013a-5b8a-bb5c-c187f6970542"
+description: |-
+  A process in a sandbox, live or as last seen.
+
+  The **process** entity, which belongs to a machine. Its requests address one record by `{{process_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `command` | string | yes |  |
+  | `cpuPercent` | number | yes |  |
+  | `elapsedSeconds` | integer | yes |  |
+  | `memPercent` | number | yes |  |
+  | `pid` | integer | yes |  |
+  | `ppid` | integer | yes |  |
+  | `user` | string | yes |  |
+order: 31000

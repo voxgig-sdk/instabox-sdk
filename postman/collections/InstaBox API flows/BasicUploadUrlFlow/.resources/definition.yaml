@@ -1,0 +1,4 @@
+$kind: collection
+id: "6047aae0-9203-5ec6-8011-15d0578db64b"
+description: "The `BasicUploadUrlFlow` flow of **upload_url**."
+order: 30000

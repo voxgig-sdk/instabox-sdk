@@ -1,0 +1,85 @@
+$kind: collection
+id: e20242ef-4511-57f8-9f0b-e02ce56555d6
+description: |-
+  A sandbox: a cloud machine that keeps its files and software between runs. Its lifecycle calls (create, start, stop, suspend, resume, fork, restore, remove) answer an operation; its other actions run commands (exec), issue SSH certificates and desktop links, and report its disk, usage and connection details.
+
+  The **machine** entity. Its requests address one record by `{{machine_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `abuseLock` | object |  |  |
+  | `acceptMinimumLease` | boolean |  |  |
+  | `appServices` | array |  |  |
+  | `appTemplateId` | string |  |  |
+  | `apply` | string |  |  |
+  | `archiveAt` | string |  |  |
+  | `archiveSeconds` | integer |  |  |
+  | `autoSuspendAfterSeconds` | integer | yes |  |
+  | `autoSuspendedAt` | string |  |  |
+  | `cancelScheduled` | boolean |  |  |
+  | `ciJob` | object |  |  |
+  | `cooldownReason` | string |  |  |
+  | `cooldownUntil` | string | yes |  |
+  | `createdAt` | string | yes |  |
+  | `createdByApp` | object |  |  |
+  | `deleteAfterSeconds` | integer |  |  |
+  | `deleteAt` | string |  |  |
+  | `desiredState` | string | yes |  |
+  | `directSecrets` | array |  |  |
+  | `earlyAllowanceEnded` | boolean |  | read-only |
+  | `env` | object |  |  |
+  | `envNames` | array |  |  |
+  | `envSecrets` | array |  |  |
+  | `error` | any |  |  |
+  | `failFast` | boolean |  |  |
+  | `forkInherited` | boolean |  |  |
+  | `forkMade` | string |  |  |
+  | `free` | boolean |  | read-only |
+  | `gpu` | string |  |  |
+  | `gpuRuntimeExpiredMinutes` | integer |  | read-only |
+  | `guestUser` | string | yes | read-only |
+  | `id` | string | yes |  |
+  | `identities` | array |  |  |
+  | `image` | any |  |  |
+  | `imageId` | string |  |  |
+  | `lastError` | object |  |  |
+  | `lastOom` | object |  |  |
+  | `lease` | any |  |  |
+  | `machine` | any |  |  |
+  | `machineId` | string |  |  |
+  | `maxRunMinutes` | integer | yes |  |
+  | `memMiB` | integer |  |  |
+  | `metadata` | object | yes |  |
+  | `model` | string |  |  |
+  | `name` | string | yes |  |
+  | `networkPolicy` | object |  |  |
+  | `oomKills` | integer |  | read-only |
+  | `operationId` | string | yes |  |
+  | `orgId` | string | yes | read-only |
+  | `persistentDiskGiB` | integer |  |  |
+  | `phase` | string |  |  |
+  | `pool` | string |  |  |
+  | `queue` | object |  |  |
+  | `readyAt` | string |  | read-only |
+  | `revision` | integer | yes |  |
+  | `rootDiskGiB` | integer |  |  |
+  | `runStartedAt` | string | yes |  |
+  | `runtime` | object | yes |  |
+  | `scheduledAt` | string |  |  |
+  | `secrets` | any |  |  |
+  | `snapshot` | object |  |  |
+  | `snapshotId` | string |  |  |
+  | `spec` | object | yes |  |
+  | `state` | string | yes |  |
+  | `storage` | object | yes |  |
+  | `suspendable` | boolean |  |  |
+  | `template` | object | yes |  |
+  | `templateId` | string |  |  |
+  | `templateVersion` | string |  |  |
+  | `trigger` | string |  |  |
+  | `twin` | any |  |  |
+  | `type` | string |  |  |
+  | `updatedAt` | string | yes |  |
+  | `vault` | boolean | yes |  |
+  | `vcpus` | integer |  |  |
+order: 1000

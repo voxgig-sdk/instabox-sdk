@@ -1,0 +1,60 @@
+{
+  "existing": {
+    "invite_code": {
+      "INVITE_CODE00": {
+        "code": "s3c",
+        "createdAt": "s3d",
+        "maxUses": 62,
+        "redeemers": [],
+        "state": "s40",
+        "useCount": 65,
+        "org_id": "ORG01",
+        "id": "INVITE_CODE00"
+      },
+      "INVITE_CODE01": {
+        "code": "s78",
+        "createdAt": "s79",
+        "maxUses": 122,
+        "redeemers": [],
+        "state": "s7c",
+        "useCount": 125,
+        "org_id": "ORG01",
+        "id": "INVITE_CODE01"
+      },
+      "INVITE_CODE02": {
+        "code": "sb4",
+        "createdAt": "sb5",
+        "maxUses": 182,
+        "redeemers": [],
+        "state": "sb8",
+        "useCount": 185,
+        "org_id": "ORG01",
+        "id": "INVITE_CODE02"
+      }
+    }
+  },
+  "new": {
+    "invite_code": {
+      "invite_code_ref01": {
+        "code": "sf0",
+        "createdAt": "sf1",
+        "maxUses": 242,
+        "redeemers": [],
+        "state": "sf4",
+        "useCount": 245
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/orgs/{id}/invite-code": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "POST /v1/orgs/{id}/invite-code/regenerate": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

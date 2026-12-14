@@ -1,0 +1,22 @@
+$kind: http-request
+id: ebc22605-73ce-5076-bc99-e5774bcc735a
+description: |-
+  The `app_open` action of **machine**, a route of its `create` operation.
+
+  SDK: `client.Machine().create({ "id": "ID", $action: "app_open" })`
+url: "{{base}}/v1/machines/:id/app/open"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this request addresses.
+body:
+  type: json
+  content: |-
+    {
+      "service": "example"
+    }
+order: 6000

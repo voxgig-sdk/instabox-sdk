@@ -1,0 +1,16 @@
+$kind: collection
+id: "0c5d58f2-960a-547e-b376-a24171968424"
+description: |-
+  A paid workspace's invite code for people outside it; the regenerate action replaces it with a new code.
+
+  The **invite_code** entity, which belongs to a org. Its requests address one record by `{{invite_code_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `code` | string | yes |  |
+  | `createdAt` | string | yes |  |
+  | `maxUses` | integer | yes |  |
+  | `redeemers` | array | yes |  |
+  | `state` | string | yes |  |
+  | `useCount` | integer | yes |  |
+order: 19000

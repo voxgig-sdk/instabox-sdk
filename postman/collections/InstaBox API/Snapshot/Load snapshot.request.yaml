@@ -1,0 +1,15 @@
+$kind: http-request
+id: "569c4d97-42e2-518c-a116-3b363728cbef"
+description: |-
+  The `load` operation of **snapshot**.
+
+  SDK: `client.Snapshot().load({ id: "example_id" })`
+url: "{{base}}/v1/snapshots/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{snapshot_id}}"
+    description: The snapshot this request addresses.
+order: 2000

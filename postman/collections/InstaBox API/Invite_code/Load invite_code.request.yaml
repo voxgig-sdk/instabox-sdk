@@ -1,0 +1,15 @@
+$kind: http-request
+id: "2fe55733-b4ed-5e14-8716-67362b71cb47"
+description: |-
+  The `load` operation of **invite_code**.
+
+  SDK: `client.InviteCode().load({ org_id: "example" })`
+url: "{{base}}/v1/orgs/:id/invite-code"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{org_id}}"
+    description: The org this invite_code belongs to.
+order: 1000

@@ -1,0 +1,14 @@
+name: instabox
+values:
+  - key: base
+    value: https://api.instabox.sh
+    enabled: true
+  - key: apikey
+    value: ""
+    enabled: true
+  - key: access_token
+    value: ""
+    enabled: true
+  - key: idempotency_key
+    value: ""
+    enabled: true

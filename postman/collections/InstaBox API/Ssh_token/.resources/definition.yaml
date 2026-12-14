@@ -1,0 +1,26 @@
+$kind: collection
+id: "5371036d-9dc9-5885-a127-1c3f5d0f4942"
+description: |-
+  A token for a plain ssh command into a sandbox, without a key. remove revokes one; the sandbox's remove with the action ssh_tokens revokes them all.
+
+  The **ssh_token** entity, which belongs to a machine. Its requests address one record by `{{ssh_token_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `background` | boolean |  |  |
+  | `backgroundActive` | boolean |  |  |
+  | `command` | string |  |  |
+  | `createdAt` | string |  |  |
+  | `expiresAt` | string |  |  |
+  | `host` | string |  |  |
+  | `hostKeyFingerprint` | string |  |  |
+  | `id` | string | yes |  |
+  | `machineId` | string |  |  |
+  | `moshCommand` | string |  |  |
+  | `name` | string | yes |  |
+  | `noExpiry` | boolean |  |  |
+  | `port` | integer |  |  |
+  | `revokedAt` | string |  |  |
+  | `token` | string |  |  |
+  | `ttlSeconds` | integer |  |  |
+order: 34000

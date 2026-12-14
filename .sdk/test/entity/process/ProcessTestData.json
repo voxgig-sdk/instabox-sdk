@@ -1,0 +1,56 @@
+{
+  "existing": {
+    "process": {
+      "PROCESS00": {
+        "command": "s46",
+        "cpuPercent": 71,
+        "elapsedSeconds": 72,
+        "memPercent": 73,
+        "pid": 74,
+        "ppid": 75,
+        "user": "s4c",
+        "machine_id": "MACHINE01"
+      },
+      "PROCESS01": {
+        "command": "s8c",
+        "cpuPercent": 141,
+        "elapsedSeconds": 142,
+        "memPercent": 143,
+        "pid": 144,
+        "ppid": 145,
+        "user": "s92",
+        "machine_id": "MACHINE01"
+      },
+      "PROCESS02": {
+        "command": "sd2",
+        "cpuPercent": 211,
+        "elapsedSeconds": 212,
+        "memPercent": 213,
+        "pid": 214,
+        "ppid": 215,
+        "user": "sd8",
+        "machine_id": "MACHINE01"
+      }
+    }
+  },
+  "new": {
+    "process": {
+      "process_ref01": {
+        "command": "s118",
+        "cpuPercent": 281,
+        "elapsedSeconds": 282,
+        "memPercent": 283,
+        "pid": 284,
+        "ppid": 285,
+        "user": "s11e"
+      }
+    }
+  },
+  "requests": {
+    "GET /v1/machines/{id}/processes": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    }
+  }
+}

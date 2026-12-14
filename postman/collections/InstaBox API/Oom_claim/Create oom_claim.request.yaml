@@ -1,0 +1,33 @@
+$kind: http-request
+id: d8bf712e-72fd-5c70-9494-e7efa5202cf2
+description: |-
+  The `create` operation of **oom_claim**.
+
+  SDK: `client.OomClaim().create({ machine_id: "example", bootId: "example", cgroup: true })`
+url: "{{base}}/v1/machines/:id/oom/claim"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this oom_claim belongs to.
+body:
+  type: json
+  content: |-
+    {
+      "bootId": "example",
+      "cgroup": "example"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const body = (() => { try { return pm.response.json() } catch (e) { return null } })()
+      const at = (rec, path) => path.split(".").reduce((n, k) => null == n ? n : n[k], rec)
+      const rec = body?.["oomKill"]
+      if (pm.response.code < 300 && null != rec) {
+        if (null != at(rec, "id")) pm.collectionVariables.set("oom_claim_id", String(at(rec, "id")))
+      }
+    language: text/javascript
+order: 1000

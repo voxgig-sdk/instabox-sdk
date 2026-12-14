@@ -1,0 +1,25 @@
+$kind: http-request
+id: "08642ca5-1d44-54f2-9c1f-92ed62ff388d"
+description: |-
+  The `remove` operation of **ssh_token**.
+
+  SDK: `client.SshToken().remove({ id: "example_id", machine_id: "example" })`
+url: "{{base}}/v1/machines/:id/ssh-tokens/:tokenID"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this ssh_token belongs to.
+  - key: tokenID
+    value: "{{ssh_token_id}}"
+    description: The ssh_token this request addresses.
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code < 300) {
+        pm.collectionVariables.unset("ssh_token_id")
+      }
+    language: text/javascript
+order: 3000

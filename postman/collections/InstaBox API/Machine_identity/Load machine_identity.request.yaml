@@ -1,0 +1,15 @@
+$kind: http-request
+id: "2baa96f4-8cbb-5c86-ab3a-f305576e5085"
+description: |-
+  The `load` operation of **machine_identity**.
+
+  SDK: `client.MachineIdentity().load({ machine_id: "example" })`
+url: "{{base}}/v1/machines/:id/identities"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{machine_id}}"
+    description: The machine this machine_identity belongs to.
+order: 1000

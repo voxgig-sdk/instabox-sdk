@@ -1,0 +1,16 @@
+$kind: collection
+id: "39f165b2-271f-5bbf-9e4a-0e1fd24d24d2"
+description: |-
+  A member of a workspace, with their role. remove takes a member out; your own user ID leaves the workspace.
+
+  The **member** entity, which belongs to a org. Its requests address one record by `{{member_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `createdAt` | string | yes |  |
+  | `email` | string |  |  |
+  | `id` | string |  |  |
+  | `login` | string | yes |  |
+  | `role` | string | yes |  |
+  | `userId` | integer | yes |  |
+order: 27000

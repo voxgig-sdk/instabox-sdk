@@ -1,0 +1,10 @@
+$kind: collection
+id: a79440ad-6cca-524b-8b2d-0f047bf5ec7b
+description: |-
+  The preparation status of the app a sandbox runs (null when it runs none).
+
+  The **app** entity, which belongs to a machine. Its requests address one record by `{{app_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+order: 3000

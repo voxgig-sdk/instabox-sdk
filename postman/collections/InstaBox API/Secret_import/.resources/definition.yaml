@@ -1,0 +1,14 @@
+$kind: collection
+id: b9e09735-0d09-5ad3-b82d-451fc61c7860
+description: |-
+  A batch of workspace secrets created or replaced in one call.
+
+  The **secret_import** entity, which belongs to a org. Its requests address one record by `{{secret_import_id}}`, which a list or a create remembers.
+
+  | field | type | required | |
+  |---|---|---|---|
+  | `delivery` | string |  |  |
+  | `hosts` | array |  |  |
+  | `items` | array | yes |  |
+  | `values` | object |  |  |
+order: 33000
